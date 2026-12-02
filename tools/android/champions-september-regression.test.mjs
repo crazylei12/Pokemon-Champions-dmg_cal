@@ -169,18 +169,18 @@ test('generated Android engine applies Air Balloon immunity', () => {
   assert.ok(damage({move: 'Earthquake', defenderItem: 'Air Balloon', battle: {isMagicRoom: true}}) > 0);
 });
 
-test('terrain seeds use manual stat stages without automatically adding another boost', () => {
-  for (const [defenderItem, terrain, move] of [
-    ['Electric Seed', 'Electric', 'Slash'], ['Grassy Seed', 'Grassy', 'Slash'],
-    ['Misty Seed', 'Misty', 'Surf'], ['Psychic Seed', 'Psychic', 'Surf'],
+test('terrain seeds follow upstream automatic activation and stage stacking', () => {
+  for (const [defenderItem, terrain, move, stat] of [
+    ['Electric Seed', 'Electric', 'Slash', 'def'], ['Grassy Seed', 'Grassy', 'Slash', 'def'],
+    ['Misty Seed', 'Misty', 'Surf', 'spd'], ['Psychic Seed', 'Psychic', 'Surf', 'spd'],
   ]) {
-    assert.equal(damage({defenderItem, move, battle: {terrain}}), damage({move, battle: {terrain}}), `${defenderItem} must not auto-boost`);
-    const defenderStatStages = move === 'Slash' ? {def: 1} : {spd: 1};
-    const manual = damage({defenderItem, move, defenderStatStages, battle: {terrain}});
-    assert.ok(manual < damage({defenderItem, move, battle: {terrain}}), `${defenderItem} manual stage applies`);
-    assert.equal(manual, damage({move, defenderStatStages, battle: {terrain}}), `${defenderItem} must not double-count manual stage`);
-    assert.equal(damage({defenderItem, move}), damage({move}), `${defenderItem} without terrain`);
-    assert.equal(damage({defenderItem, move, battle: {terrain, isMagicRoom: true}}), damage({move, battle: {terrain, isMagicRoom: true}}), `${defenderItem} in Magic Room`);
+    const active = damage({defenderItem, move, battle: {terrain}});
+    assert.ok(active < damage({move, battle: {terrain}}), defenderItem + ' auto-boosts');
+    assert.equal(active, damage({move, defenderStatStages: {[stat]: 1}, battle: {terrain}}));
+    const stacked = damage({defenderItem, move, defenderStatStages: {[stat]: 1}, battle: {terrain}});
+    assert.equal(stacked, damage({move, defenderStatStages: {[stat]: 2}, battle: {terrain}}), defenderItem + ' adds to the supplied stage');
+    assert.equal(damage({defenderItem, move}), damage({move}), defenderItem + ' without terrain');
+    assert.equal(damage({defenderItem, move, battle: {terrain, isMagicRoom: true}}), damage({move, battle: {terrain, isMagicRoom: true}}), defenderItem + ' in Magic Room');
   }
 });
 

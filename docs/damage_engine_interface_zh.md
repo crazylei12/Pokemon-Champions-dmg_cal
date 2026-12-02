@@ -124,3 +124,14 @@ moveResult.assumptions
 - `actualStats` 会被转换成一次性的 base-stat override，用于让底层计算器接近指定实际能力值；OCR 保存队伍时优先使用 `actualStats`，`statPoints` 只作为可选校验/导入字段。
 - 防守方没有配置时，适配器会生成一个空的 `MANUAL_CURRENT` 模板，保证 GUI 能得到明确 warning 而不是直接崩溃。
 - 如果方向为我方承伤但没有选择对方招式，接口应返回明确输入错误或 warning，GUI 不能展示一个没有招式前提的承伤结果。
+
+## 4. 2026-12-02 内核升级
+
+- 标准版使用 @smogon/calc 0.12.0，上游固定提交 a47b552c30c132c692c57e848691ffebaf17639b（2026-11-29）。
+- 删除 tools/android/smogon-champions-field-ability-patch.mjs 及构建插件。Champions 伤害公式与 Field/Side 模型直接使用上游实现，不再注入本地机制补丁。
+- 保留 DamageEngineFacade、中文 ID、实际能力值和 Android JSON 接口；保留 prepare-champions-calc.mjs 的客户端 v18 物种/招式/道具/特性目录兼容层。此次不是客户端名单或 Showdown 快照升级。
+- 行为以本次固定的上游为准：场地种子在对应场地自动增加一级能力等级，并与输入 statStages 叠加。若输入已计入种子效果，应移除已消耗的种子，避免再次触发。
+- 删除的机制补丁包括队友 Battery/Power Spot/Steely Spirit/Flower Gift、气场破坏、灾祸场地及队友紧张感修正；这些条件的接口字段仍兼容旧请求，但当前上游 Champions 内核不应用相应额外修正。钢之意志持有者等上游已经实现的效果继续生效。
+- 适配层原有天气压制、化学变化气体、重定向及队友优先度保护等请求转换仍保留；不把它们视为本次上游新增功能。
+- Showdown 2026-12-02 的 1.3.0 数据和 Special Order 等更新属于另一个仓库；本次固定的独立计算器仍使用旧的超级席多蓝恩/超级米立龙特性定义，且本地 v18 可选名单尚未包含它们。
+- 验证：npm test 包含 damage-kernel-regression.test.mjs，直接比较打包引擎与未注入机制补丁的上游计算结果。更新上游时同步调整该测试的固定提交与第三方声明，不恢复已删除的补丁。

@@ -14,7 +14,7 @@ The project MIT License applies only to material the project copyright holder ha
 
 - Upstream: <https://github.com/smogon/damage-calc>
 - Location: `external/smogon-damage-calc/` Git submodule
-- Pinned revision: `111407c919c2c886688db704ae97376e768b72e4`
+- Pinned revision: `a47b552c30c132c692c57e848691ffebaf17639b`
 - License: MIT
 - License copy: `third_party/licenses/smogon-damage-calc-MIT.txt`
 

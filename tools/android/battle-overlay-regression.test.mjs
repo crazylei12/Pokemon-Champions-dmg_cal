@@ -34,9 +34,10 @@ test('Champions preset asset is complete enough for the battle overlay', async (
   assert.equal(presets.learnsetRulesetVersion, 'client-v18-c004f8dda044');
   assert.equal(presets.learnsetPoolSource, 'CHAMPIONS_SNAPSHOT');
   assert.equal(presets.learnsetDataDate, '2026-09-09');
-  assert.ok(presets.speciesCount >= 160);
+  assert.ok(presets.speciesCount > 0);
   const upstream = {};
   vm.runInNewContext(await readFile(path.join(repoRoot, 'external/smogon-damage-calc/src/js/data/sets/champions.js'), 'utf8'), upstream);
+  assert.equal(presets.speciesCount, Object.keys(upstream.SETDEX_CHAMPIONS).length);
   assert.equal(presets.profileCount, Object.values(upstream.SETDEX_CHAMPIONS).reduce((count, profiles) => count + Object.keys(profiles).length, 0));
   assert.ok(presets.formGroupCount >= 90);
   assert.ok(presets.speciesFormCount >= 300);
