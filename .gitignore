@@ -32,6 +32,7 @@ __pycache__/
 
 # Android and IDE state
 /android-app/.gradle/
+/android-app/.kotlin/
 /android-app/local.properties
 /android-app/build/
 /android-app/app/build/

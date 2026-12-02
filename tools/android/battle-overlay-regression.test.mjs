@@ -29,11 +29,13 @@ function selectedProfile(profile) {
 test('Champions preset asset is complete enough for the battle overlay', async () => {
   const presets = await readJson('src', 'data', 'damage', 'champions-presets.json');
   assert.equal(presets.schemaVersion, 6);
-  assert.equal(presets.learnsetSource, 'Champions client Master Data v18 waza_learn + waza.available');
+  assert.equal(presets.learnsetSource, 'Verified client v18 baseline + reviewed Showdown named learnset deltas');
   assert.equal(presets.learnsetVersion, 'c004f8dda04407d4e641a5f881120174cdfa69b659af658bbb5f50a5d5218bea');
-  assert.equal(presets.learnsetRulesetVersion, 'client-v18-c004f8dda044');
+  assert.equal(presets.learnsetRulesetVersion, 'client-v18-c004f8dda044-showdown-fa76963dc18f');
   assert.equal(presets.learnsetPoolSource, 'CHAMPIONS_SNAPSHOT');
-  assert.equal(presets.learnsetDataDate, '2026-09-09');
+  assert.equal(presets.learnsetDataDate, '2026-12-02');
+  assert.equal(presets.upstreamUpdate.pendingMasterDataVersion, 20);
+  assert.equal(presets.upstreamUpdate.clientMappingVerified, false);
   assert.ok(presets.speciesCount > 0);
   const upstream = {};
   vm.runInNewContext(await readFile(path.join(repoRoot, 'external/smogon-damage-calc/src/js/data/sets/champions.js'), 'utf8'), upstream);

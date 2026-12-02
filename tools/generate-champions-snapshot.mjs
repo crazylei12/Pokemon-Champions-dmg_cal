@@ -14,6 +14,9 @@ if (execFileSync('git', ['status', '--porcelain'], {cwd: checkout, encoding: 'ut
   throw new Error('Showdown snapshot requires a clean checkout.');
 }
 const revision = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: checkout, encoding: 'utf8'}).trim();
+const dataDate = execFileSync('git', ['show', '-s', '--format=%cs', 'HEAD'], {cwd: checkout, encoding: 'utf8'}).trim();
+const packages = require('../package.json').devDependencies;
+if (packages['@pkmn/dex'] !== packages['@pkmn/mods']) throw new Error('Mismatched @pkmn package versions.');
 function read(relative, key) {
   const source = fs.readFileSync(path.join(checkout, relative), 'utf8');
   const sandbox = {module: {exports: {}}};
@@ -34,6 +37,11 @@ const patch = {};
 for (const [key, table] of Object.entries(tables)) {
   const previous = JSON.parse(JSON.stringify(baseline[key] || {}));
   patch[key] = Object.fromEntries(Object.entries(table).filter(([id, row]) => JSON.stringify(row) !== JSON.stringify(previous[id])));
+  // An override removed upstream must also be removed from the older package
+  // baseline (e.g. Assault Vest/Conversion previously marked Past).
+  for (const id of Object.keys(previous)) {
+    if (!Object.hasOwn(table, id)) patch[key][id] = {inherit: true};
+  }
 }
 patch.Pokedex = Object.fromEntries(legalSpecies.filter(id => pokedex[id]).map(id => [id, {...pokedex[id], isNonstandard: null}]));
 for (const row of Object.values(patch.Pokedex)) {
@@ -44,10 +52,10 @@ for (const row of Object.values(patch.Pokedex)) {
 }
 const output = {
   schemaVersion: 1,
-  dataDate: '2026-09-09',
+  dataDate,
   source: 'https://github.com/smogon/pokemon-showdown',
   revision,
-  basePackages: '0.10.11',
+  basePackages: packages['@pkmn/dex'],
   legalSpecies,
   mod: patch,
 };

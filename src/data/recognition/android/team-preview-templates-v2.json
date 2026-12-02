@@ -9,8 +9,8 @@
     24,
     16
   ],
-  "templateCount": 1084,
-  "catalogTemplateCount": 718,
+  "templateCount": 1148,
+  "catalogTemplateCount": 782,
   "labeledTemplateCount": 366,
   "labeledSlotCount": 366,
   "weights": {
@@ -49,15 +49,15 @@
   },
   "binary": {
     "path": "src/data/recognition/android/team-preview-templates-v2.bin",
-    "bytes": 13391707,
-    "sha256": "956ec142aa40982fc2811341648fa29ac5b60506153cb6cbc287921e214c310b"
+    "bytes": 14180993,
+    "sha256": "0e1e5c30190d600df285bd4251d210fb340752396e96ff8bcc1ed3f8a6a125f4"
   },
   "verification": null,
   "catalogRefresh": {
     "method": "REBUILD_CATALOG_PRESERVE_COMPILED_LABELED_RECORDS",
-    "sourceBinarySha256": "0bde8c79d76b9e8ff55d77f45e2c8d974703c342faf12fc2bb9220b68e87460f",
+    "sourceBinarySha256": "956ec142aa40982fc2811341648fa29ac5b60506153cb6cbc287921e214c310b",
     "retainedLabeledRecords": 366,
-    "coveredCatalogSpecies": 359,
+    "coveredCatalogSpecies": 391,
     "previousCorpusVerification": {
       "total": 366,
       "top1Accuracy": 0.9726775956284153,

@@ -3,7 +3,8 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
-import {championsDex as learnsetDex, snapshot, officialMoves, clientMoveIds, clientSpeciesData} from '../champions-data.mjs';
+import {championsDex as learnsetDex, snapshot, officialMoves} from '../champions-data.mjs';
+import {selectableMoveIds, selectableSpeciesData, currentUpdate} from '../champions-current-data.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..', '..');
@@ -39,7 +40,7 @@ if (
 ) {
   throw new Error('@pkmn/dex and @pkmn/mods must be pinned to the same exact version');
 }
-const learnsetRulesetVersion = `client-v18-${officialMoves.sourceSha256['waza_learn.json'].slice(0, 12)}`;
+const learnsetRulesetVersion = `client-v18-${officialMoves.sourceSha256['waza_learn.json'].slice(0, 12)}-showdown-${snapshot.revision.slice(0, 12)}`;
 const learnsetDataDate = snapshot.dataDate || {
   '0.10.11': '2026-06-18',
 }[pkmnModsVersion];
@@ -143,7 +144,7 @@ for (const entry of localization.filter(item => item.entityType === 'species')) 
   const dexSpecies = learnsetDex.species.get(speciesData.name);
   const familyName = speciesData.baseSpecies || speciesData.name;
   const familyId = normalize(familyName);
-  const learnableMoves = clientMoveIds(speciesData.name).map(moveId => {
+  const learnableMoves = selectableMoveIds(speciesData.name).map(moveId => {
     const moveData = championsGeneration.moves.get(moveId);
     if (!moveData) throw new Error(`Missing calculator move ${moveId} for ${speciesData.name}; cannot drop a client move.`);
     return {
@@ -153,7 +154,7 @@ for (const entry of localization.filter(item => item.entityType === 'species')) 
       category: moveData.category || 'Status',
     };
   }).sort((left, right) => left.move.displayName.localeCompare(right.move.displayName, 'zh-Hans'));
-  const abilityNames = clientSpeciesData(speciesData.name).abilities;
+  const abilityNames = selectableSpeciesData(speciesData.name).abilities;
   const abilities = [...new Map(abilityNames.map(name => [normalize(name), entity('ability', name)])).values()];
   const configurationSources = battleOnlySources(speciesData.name, dexSpecies);
   const configurationShareGroupId = configurationSources.length > 0
@@ -244,14 +245,16 @@ const species = Object.entries(setDex).map(([upstreamSpeciesName, profiles]) => 
 const output = {
   schemaVersion: 6,
   source: 'external/smogon-damage-calc/src/js/data/sets/champions.js',
-  learnsetSource: 'Champions client Master Data v18 waza_learn + waza.available',
+  learnsetSource: 'Verified client v18 baseline + reviewed Showdown named learnset deltas',
+  upstreamUpdate: {revision: currentUpdate.revision, dataDate: currentUpdate.dataDate,
+    pendingMasterDataVersion: currentUpdate.pendingMasterDataVersion, clientMappingVerified: false},
   learnsetClientCatalog: {masterDataVersion: 18, availableMoves: officialMoves.entries.length, forms: officialMoves.forms.length, sourceSha256: officialMoves.sourceSha256},
   learnsetVersion: officialMoves.sourceSha256['waza_learn.json'],
   learnsetBasePackageVersion: pkmnModsVersion,
   learnsetRulesetVersion,
   learnsetPoolSource: 'CHAMPIONS_SNAPSHOT',
   learnsetDataDate,
-  learnsetPolicy: 'Exact client form learnset intersected with client available moves. Missing calculator or Chinese entries fail export.',
+  learnsetPolicy: 'Verified client baseline plus explicitly reviewed upstream deltas. Named additions do not imply verified client numeric IDs. Missing calculator or Chinese entries fail export.',
   licenseAssets: [
     'licenses/smogon-damage-calc-MIT.txt',
     'licenses/pkmn-ps-MIT.txt',

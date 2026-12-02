@@ -1,11 +1,12 @@
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
+import {selectableMoveIds, selectableSpeciesNames, currentUpdate} from '../champions-current-data.mjs';
 
 const require = createRequire(import.meta.url);
 const normalize = name => name.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-export function validateMoveCoverage({official, generation, localization, presets, numericMap}) {
+export function validateMoveCoverage({official, generation, localization, presets, numericMap, selectableLearnsets}) {
   const errors = [];
   const names = new Map(localization.filter(row => row.entityType === 'move').map(row => [normalize(row.showdownId), row]));
   const clientNames = new Map(official.entries.map(row => [row.number, row.showdownId]));
@@ -24,11 +25,12 @@ export function validateMoveCoverage({official, generation, localization, preset
   for (const client of official.forms) {
     const form = forms.get(normalize(client.showdownId));
     if (!form) { errors.push(`Missing selectable client form: ${client.clientFormId} ${client.showdownId}`); continue; }
-    const expected = client.moveNumbers.map(number => {
+    const clientExpected = client.moveNumbers.map(number => {
       const name = clientNames.get(number);
       if (!name) errors.push(`Unavailable client move: ${client.clientFormId} ${number}`);
       return name && normalize(name);
     });
+    const expected = selectableLearnsets?.[normalize(client.showdownId)] || clientExpected;
     const actual = form.learnableMoves.map(row => normalize(row.move.showdownId));
     for (const id of expected) if (!actual.includes(id)) errors.push(`Missing learnable move: ${client.showdownId} ${id}`);
     for (const id of actual) if (!expected.includes(id)) errors.push(`Unexpected learnable move: ${client.showdownId} ${id}`);
@@ -53,6 +55,8 @@ export function loadMoveCoverageInputs() {
     localization: read('src/data/localization/zh-Hans.json'),
     presets: read('src/data/damage/champions-presets.json'),
     numericMap: read('tools/team-code-resolver/data/champions-entity-map.v18.json'),
+    currentUpdate,
+    selectableLearnsets: Object.fromEntries(selectableSpeciesNames.map(name => [normalize(name), selectableMoveIds(name)])),
   };
 }
 

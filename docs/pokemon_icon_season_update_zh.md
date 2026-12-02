@@ -2,6 +2,8 @@
 
 本文是游戏版本或赛季更新后的项目维护入口，说明需要复核的功能面、队伍预览头像资源链路，以及新增宝可梦或形态时的处理步骤。不要因为某一项测试通过，就默认其他数据、协议或界面仍兼容。
 
+2026-12-02 的命名实体增量已按最新 Showdown 同步；官方接口报告 v20，但用户暂缓设备步骤，客户端数字映射仍为已验证 v18。新增表明确标记尚未完成客户端映射验证，具体内容、重建顺序及后续验收见 [1.3.0 同步记录](game_resource_update_2026-12-02_zh.md)。不得把旧目录计数或该命名补充表当作 v20 全量客户端验收。
+
 2026-09-15 扩展全量检查到特性、道具、形态参数、性格、属性、内置配置及图标/识别实体与中文标签。`android:assets` 会执行 `validate-champions-catalogs.mjs`；新增形态或实体必须同时满足客户端清单和运行目录关联。形态映射的三项历史纠错、完整重建顺序及验证边界见[实体目录审计](catalog_audit_2026-09-15_zh.md)。
 
 2026-09-09 的标准版执行结果、固定来源提交和暂缓的实机项目见 [本次更新记录](game_resource_update_2026-09-09_zh.md)。先更新 Smogon 子模块，再用 `tools/generate-champions-snapshot.mjs` 固定 Showdown 元数据；`npm run android:assets` 会从未修改的核心源码重建，再应用 Champions 补充数据。不要直接编辑被编译覆盖的 `calc/dist`。
@@ -180,7 +182,9 @@ python tools/recognition/pokemon-vision-pipeline.py evaluate --refresh-template-
 - 游戏客户端版本：作为官方请求中的 `clV`。它不等于本项目 `package.json` 的 App 版本，不能跟随 App 发版号机械修改。
 - 官方 Master Data 版本：作为请求中的 `mdV`，也决定队伍码数字映射文件的版本后缀。
 
-当前已验证基线是官方客户端参数 `1.1.5`、Master Data `v17`；最终表包含 `361` 个宝可梦形态、`500` 个招式、`200` 个特性、`148` 个道具和 `25` 个性格。数字映射分为：
+当前已验证的客户端数字目录是游戏 `1.2.0`、Master Data `v18`：396 个形态、526 个兼容招式编号（512 个可用招式）、216 个兼容特性编号（215 个实际分配）、166 个道具和25个性格。2026-12-02 接口报告的 `v20` 尚待客户端全表复核；Showdown 命名补充不改变这一数字目录基线。
+
+下面的 `v17` 路径是历史映射示例（当时为361形态、500招式、200特性、148道具）；正式构建当前使用对应的 `v18` 文件，不应重新切回这些旧文件。数字映射分为：
 
 - `tools/team-code-resolver/data/champions-species-forms.v17.json`
   - 保存官方 `(pokemonNumber, formNumber)` 到项目 `speciesId` 的映射。

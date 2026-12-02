@@ -1247,6 +1247,23 @@
   },
   {
     "entityType": "species",
+    "canonicalId": "species.cobalion",
+    "showdownId": "Cobalion",
+    "englishName": "Cobalion",
+    "localizedNames": {
+      "zh-Hans": [
+        "勾帕路翁"
+      ],
+      "en": [
+        "Cobalion"
+      ]
+    },
+    "aliases": [
+      "Cobalion"
+    ]
+  },
+  {
+    "entityType": "species",
     "canonicalId": "species.cofagrigus",
     "showdownId": "Cofagrigus",
     "englishName": "Cofagrigus",
@@ -1328,6 +1345,23 @@
     },
     "aliases": [
       "Crabominable-Mega"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.cryogonal",
+    "showdownId": "Cryogonal",
+    "englishName": "Cryogonal",
+    "localizedNames": {
+      "zh-Hans": [
+        "几何雪花"
+      ],
+      "en": [
+        "Cryogonal"
+      ]
+    },
+    "aliases": [
+      "Cryogonal"
     ]
   },
   {
@@ -1448,6 +1482,23 @@
     },
     "aliases": [
       "Ditto"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.dondozo",
+    "showdownId": "Dondozo",
+    "englishName": "Dondozo",
+    "localizedNames": {
+      "zh-Hans": [
+        "吃吼霸"
+      ],
+      "en": [
+        "Dondozo"
+      ]
+    },
+    "aliases": [
+      "Dondozo"
     ]
   },
   {
@@ -1843,6 +1894,23 @@
   },
   {
     "entityType": "species",
+    "canonicalId": "species.flamigo",
+    "showdownId": "Flamigo",
+    "englishName": "Flamigo",
+    "localizedNames": {
+      "zh-Hans": [
+        "缠红鹤"
+      ],
+      "en": [
+        "Flamigo"
+      ]
+    },
+    "aliases": [
+      "Flamigo"
+    ]
+  },
+  {
+    "entityType": "species",
     "canonicalId": "species.flapple",
     "showdownId": "Flapple",
     "englishName": "Flapple",
@@ -1924,6 +1992,23 @@
     },
     "aliases": [
       "Florges"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.flygon",
+    "showdownId": "Flygon",
+    "englishName": "Flygon",
+    "localizedNames": {
+      "zh-Hans": [
+        "沙漠蜻蜓"
+      ],
+      "en": [
+        "Flygon"
+      ]
+    },
+    "aliases": [
+      "Flygon"
     ]
   },
   {
@@ -2491,6 +2576,23 @@
   },
   {
     "entityType": "species",
+    "canonicalId": "species.grafaiai",
+    "showdownId": "Grafaiai",
+    "englishName": "Grafaiai",
+    "localizedNames": {
+      "zh-Hans": [
+        "涂标客"
+      ],
+      "en": [
+        "Grafaiai"
+      ]
+    },
+    "aliases": [
+      "Grafaiai"
+    ]
+  },
+  {
+    "entityType": "species",
     "canonicalId": "species.grapploct",
     "showdownId": "Grapploct",
     "englishName": "Grapploct",
@@ -2525,6 +2627,23 @@
   },
   {
     "entityType": "species",
+    "canonicalId": "species.greninjabond",
+    "showdownId": "Greninja-Bond",
+    "englishName": "Greninja-Bond",
+    "localizedNames": {
+      "zh-Hans": [
+        "甲贺忍蛙-牵绊变身特性"
+      ],
+      "en": [
+        "Greninja-Bond"
+      ]
+    },
+    "aliases": [
+      "Greninja-Bond"
+    ]
+  },
+  {
+    "entityType": "species",
     "canonicalId": "species.greninjamega",
     "showdownId": "Greninja-Mega",
     "englishName": "Greninja-Mega",
@@ -2555,6 +2674,23 @@
     },
     "aliases": [
       "Grimmsnarl"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.grumpig",
+    "showdownId": "Grumpig",
+    "englishName": "Grumpig",
+    "localizedNames": {
+      "zh-Hans": [
+        "噗噗猪"
+      ],
+      "en": [
+        "Grumpig"
+      ]
+    },
+    "aliases": [
+      "Grumpig"
     ]
   },
   {
@@ -2640,6 +2776,40 @@
     },
     "aliases": [
       "Hawlucha-Mega"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.heatran",
+    "showdownId": "Heatran",
+    "englishName": "Heatran",
+    "localizedNames": {
+      "zh-Hans": [
+        "席多蓝恩"
+      ],
+      "en": [
+        "Heatran"
+      ]
+    },
+    "aliases": [
+      "Heatran"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.heatranmega",
+    "showdownId": "Heatran-Mega",
+    "englishName": "Heatran-Mega",
+    "localizedNames": {
+      "zh-Hans": [
+        "超级席多蓝恩"
+      ],
+      "en": [
+        "Heatran-Mega"
+      ]
+    },
+    "aliases": [
+      "Heatran-Mega"
     ]
   },
   {
@@ -2933,6 +3103,23 @@
   },
   {
     "entityType": "species",
+    "canonicalId": "species.kecleon",
+    "showdownId": "Kecleon",
+    "englishName": "Kecleon",
+    "localizedNames": {
+      "zh-Hans": [
+        "变隐龙"
+      ],
+      "en": [
+        "Kecleon"
+      ]
+    },
+    "aliases": [
+      "Kecleon"
+    ]
+  },
+  {
+    "entityType": "species",
     "canonicalId": "species.kingambit",
     "showdownId": "Kingambit",
     "englishName": "Kingambit",
@@ -3014,6 +3201,74 @@
     },
     "aliases": [
       "Krookodile"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.latias",
+    "showdownId": "Latias",
+    "englishName": "Latias",
+    "localizedNames": {
+      "zh-Hans": [
+        "拉帝亚斯"
+      ],
+      "en": [
+        "Latias"
+      ]
+    },
+    "aliases": [
+      "Latias"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.latiasmega",
+    "showdownId": "Latias-Mega",
+    "englishName": "Latias-Mega",
+    "localizedNames": {
+      "zh-Hans": [
+        "超级拉帝亚斯"
+      ],
+      "en": [
+        "Latias-Mega"
+      ]
+    },
+    "aliases": [
+      "Latias-Mega"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.latios",
+    "showdownId": "Latios",
+    "englishName": "Latios",
+    "localizedNames": {
+      "zh-Hans": [
+        "拉帝欧斯"
+      ],
+      "en": [
+        "Latios"
+      ]
+    },
+    "aliases": [
+      "Latios"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.latiosmega",
+    "showdownId": "Latios-Mega",
+    "englishName": "Latios-Mega",
+    "localizedNames": {
+      "zh-Hans": [
+        "超级拉帝欧斯"
+      ],
+      "en": [
+        "Latios-Mega"
+      ]
+    },
+    "aliases": [
+      "Latios-Mega"
     ]
   },
   {
@@ -4144,6 +4399,23 @@
   },
   {
     "entityType": "species",
+    "canonicalId": "species.porygonz",
+    "showdownId": "Porygon-Z",
+    "englishName": "Porygon-Z",
+    "localizedNames": {
+      "zh-Hans": [
+        "多边兽Ｚ"
+      ],
+      "en": [
+        "Porygon-Z"
+      ]
+    },
+    "aliases": [
+      "Porygon-Z"
+    ]
+  },
+  {
+    "entityType": "species",
     "canonicalId": "species.primarina",
     "showdownId": "Primarina",
     "englishName": "Primarina",
@@ -4313,6 +4585,108 @@
     },
     "aliases": [
       "Rampardos"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.regice",
+    "showdownId": "Regice",
+    "englishName": "Regice",
+    "localizedNames": {
+      "zh-Hans": [
+        "雷吉艾斯"
+      ],
+      "en": [
+        "Regice"
+      ]
+    },
+    "aliases": [
+      "Regice"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.regidrago",
+    "showdownId": "Regidrago",
+    "englishName": "Regidrago",
+    "localizedNames": {
+      "zh-Hans": [
+        "雷吉铎拉戈"
+      ],
+      "en": [
+        "Regidrago"
+      ]
+    },
+    "aliases": [
+      "Regidrago"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.regieleki",
+    "showdownId": "Regieleki",
+    "englishName": "Regieleki",
+    "localizedNames": {
+      "zh-Hans": [
+        "雷吉艾勒奇"
+      ],
+      "en": [
+        "Regieleki"
+      ]
+    },
+    "aliases": [
+      "Regieleki"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.regigigas",
+    "showdownId": "Regigigas",
+    "englishName": "Regigigas",
+    "localizedNames": {
+      "zh-Hans": [
+        "雷吉奇卡斯"
+      ],
+      "en": [
+        "Regigigas"
+      ]
+    },
+    "aliases": [
+      "Regigigas"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.regirock",
+    "showdownId": "Regirock",
+    "englishName": "Regirock",
+    "localizedNames": {
+      "zh-Hans": [
+        "雷吉洛克"
+      ],
+      "en": [
+        "Regirock"
+      ]
+    },
+    "aliases": [
+      "Regirock"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.registeel",
+    "showdownId": "Registeel",
+    "englishName": "Registeel",
+    "localizedNames": {
+      "zh-Hans": [
+        "雷吉斯奇鲁"
+      ],
+      "en": [
+        "Registeel"
+      ]
+    },
+    "aliases": [
+      "Registeel"
     ]
   },
   {
@@ -4825,6 +5199,23 @@
     },
     "aliases": [
       "Serperior"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.seviper",
+    "showdownId": "Seviper",
+    "englishName": "Seviper",
+    "localizedNames": {
+      "zh-Hans": [
+        "饭匙蛇"
+      ],
+      "en": [
+        "Seviper"
+      ]
+    },
+    "aliases": [
+      "Seviper"
     ]
   },
   {
@@ -5462,6 +5853,111 @@
   },
   {
     "entityType": "species",
+    "canonicalId": "species.tatsugiri",
+    "showdownId": "Tatsugiri",
+    "englishName": "Tatsugiri",
+    "localizedNames": {
+      "zh-Hans": [
+        "米立龙-上弓姿势",
+        "米立龙"
+      ],
+      "en": [
+        "Tatsugiri"
+      ]
+    },
+    "aliases": [
+      "米粒龙",
+      "Tatsugiri"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.tatsugiricurlymega",
+    "showdownId": "Tatsugiri-Curly-Mega",
+    "englishName": "Tatsugiri-Curly-Mega",
+    "localizedNames": {
+      "zh-Hans": [
+        "超级米立龙-上弓姿势"
+      ],
+      "en": [
+        "Tatsugiri-Curly-Mega"
+      ]
+    },
+    "aliases": [
+      "超级米粒龙",
+      "Tatsugiri-Curly-Mega"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.tatsugiridroopy",
+    "showdownId": "Tatsugiri-Droopy",
+    "englishName": "Tatsugiri-Droopy",
+    "localizedNames": {
+      "zh-Hans": [
+        "米立龙-下垂姿势"
+      ],
+      "en": [
+        "Tatsugiri-Droopy"
+      ]
+    },
+    "aliases": [
+      "Tatsugiri-Droopy"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.tatsugiridroopymega",
+    "showdownId": "Tatsugiri-Droopy-Mega",
+    "englishName": "Tatsugiri-Droopy-Mega",
+    "localizedNames": {
+      "zh-Hans": [
+        "超级米立龙-下垂姿势"
+      ],
+      "en": [
+        "Tatsugiri-Droopy-Mega"
+      ]
+    },
+    "aliases": [
+      "Tatsugiri-Droopy-Mega"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.tatsugiristretchy",
+    "showdownId": "Tatsugiri-Stretchy",
+    "englishName": "Tatsugiri-Stretchy",
+    "localizedNames": {
+      "zh-Hans": [
+        "米立龙-平挺姿势"
+      ],
+      "en": [
+        "Tatsugiri-Stretchy"
+      ]
+    },
+    "aliases": [
+      "Tatsugiri-Stretchy"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.tatsugiristretchymega",
+    "showdownId": "Tatsugiri-Stretchy-Mega",
+    "englishName": "Tatsugiri-Stretchy-Mega",
+    "localizedNames": {
+      "zh-Hans": [
+        "超级米立龙-平挺姿势"
+      ],
+      "en": [
+        "Tatsugiri-Stretchy-Mega"
+      ]
+    },
+    "aliases": [
+      "Tatsugiri-Stretchy-Mega"
+    ]
+  },
+  {
+    "entityType": "species",
     "canonicalId": "species.tauros",
     "showdownId": "Tauros",
     "englishName": "Tauros",
@@ -5526,6 +6022,23 @@
     },
     "aliases": [
       "Tauros-Paldea-Combat"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.terrakion",
+    "showdownId": "Terrakion",
+    "englishName": "Terrakion",
+    "localizedNames": {
+      "zh-Hans": [
+        "代拉基翁"
+      ],
+      "en": [
+        "Terrakion"
+      ]
+    },
+    "aliases": [
+      "Terrakion"
     ]
   },
   {
@@ -5940,6 +6453,23 @@
   },
   {
     "entityType": "species",
+    "canonicalId": "species.virizion",
+    "showdownId": "Virizion",
+    "englishName": "Virizion",
+    "localizedNames": {
+      "zh-Hans": [
+        "毕力吉翁"
+      ],
+      "en": [
+        "Virizion"
+      ]
+    },
+    "aliases": [
+      "Virizion"
+    ]
+  },
+  {
+    "entityType": "species",
     "canonicalId": "species.vivillon",
     "showdownId": "Vivillon",
     "englishName": "Vivillon",
@@ -6089,6 +6619,23 @@
     },
     "aliases": [
       "Wyrdeer"
+    ]
+  },
+  {
+    "entityType": "species",
+    "canonicalId": "species.zangoose",
+    "showdownId": "Zangoose",
+    "englishName": "Zangoose",
+    "localizedNames": {
+      "zh-Hans": [
+        "猫鼬斩"
+      ],
+      "en": [
+        "Zangoose"
+      ]
+    },
+    "aliases": [
+      "Zangoose"
     ]
   },
   {
@@ -7539,6 +8086,40 @@
   },
   {
     "entityType": "move",
+    "canonicalId": "move.conversion",
+    "showdownId": "Conversion",
+    "englishName": "Conversion",
+    "localizedNames": {
+      "zh-Hans": [
+        "纹理"
+      ],
+      "en": [
+        "Conversion"
+      ]
+    },
+    "aliases": [
+      "Conversion"
+    ]
+  },
+  {
+    "entityType": "move",
+    "canonicalId": "move.conversion2",
+    "showdownId": "Conversion 2",
+    "englishName": "Conversion 2",
+    "localizedNames": {
+      "zh-Hans": [
+        "纹理２"
+      ],
+      "en": [
+        "Conversion 2"
+      ]
+    },
+    "aliases": [
+      "Conversion 2"
+    ]
+  },
+  {
+    "entityType": "move",
     "canonicalId": "move.copycat",
     "showdownId": "Copycat",
     "englishName": "Copycat",
@@ -7756,6 +8337,23 @@
     },
     "aliases": [
       "Crush Claw"
+    ]
+  },
+  {
+    "entityType": "move",
+    "canonicalId": "move.crushgrip",
+    "showdownId": "Crush Grip",
+    "englishName": "Crush Grip",
+    "localizedNames": {
+      "zh-Hans": [
+        "捏碎"
+      ],
+      "en": [
+        "Crush Grip"
+      ]
+    },
+    "aliases": [
+      "Crush Grip"
     ]
   },
   {
@@ -7981,6 +8579,23 @@
   },
   {
     "entityType": "move",
+    "canonicalId": "move.doodle",
+    "showdownId": "Doodle",
+    "englishName": "Doodle",
+    "localizedNames": {
+      "zh-Hans": [
+        "描绘"
+      ],
+      "en": [
+        "Doodle"
+      ]
+    },
+    "aliases": [
+      "Doodle"
+    ]
+  },
+  {
+    "entityType": "move",
     "canonicalId": "move.doublehit",
     "showdownId": "Double Hit",
     "englishName": "Double Hit",
@@ -8130,6 +8745,23 @@
     },
     "aliases": [
       "Dragon Darts"
+    ]
+  },
+  {
+    "entityType": "move",
+    "canonicalId": "move.dragonenergy",
+    "showdownId": "Dragon Energy",
+    "englishName": "Dragon Energy",
+    "localizedNames": {
+      "zh-Hans": [
+        "巨龙威能"
+      ],
+      "en": [
+        "Dragon Energy"
+      ]
+    },
+    "aliases": [
+      "Dragon Energy"
     ]
   },
   {
@@ -10718,6 +11350,23 @@
   },
   {
     "entityType": "move",
+    "canonicalId": "move.lusterpurge",
+    "showdownId": "Luster Purge",
+    "englishName": "Luster Purge",
+    "localizedNames": {
+      "zh-Hans": [
+        "洁净光芒"
+      ],
+      "en": [
+        "Luster Purge"
+      ]
+    },
+    "aliases": [
+      "Luster Purge"
+    ]
+  },
+  {
+    "entityType": "move",
     "canonicalId": "move.machpunch",
     "showdownId": "Mach Punch",
     "englishName": "Mach Punch",
@@ -10765,6 +11414,23 @@
     },
     "aliases": [
       "Magic Room"
+    ]
+  },
+  {
+    "entityType": "move",
+    "canonicalId": "move.magmastorm",
+    "showdownId": "Magma Storm",
+    "englishName": "Magma Storm",
+    "localizedNames": {
+      "zh-Hans": [
+        "熔岩风暴"
+      ],
+      "en": [
+        "Magma Storm"
+      ]
+    },
+    "aliases": [
+      "Magma Storm"
     ]
   },
   {
@@ -11054,6 +11720,23 @@
     },
     "aliases": [
       "Mirror Coat"
+    ]
+  },
+  {
+    "entityType": "move",
+    "canonicalId": "move.mistball",
+    "showdownId": "Mist Ball",
+    "englishName": "Mist Ball",
+    "localizedNames": {
+      "zh-Hans": [
+        "薄雾球"
+      ],
+      "en": [
+        "Mist Ball"
+      ]
+    },
+    "aliases": [
+      "Mist Ball"
     ]
   },
   {
@@ -11377,6 +12060,23 @@
     },
     "aliases": [
       "Octolock"
+    ]
+  },
+  {
+    "entityType": "move",
+    "canonicalId": "move.orderup",
+    "showdownId": "Order Up",
+    "englishName": "Order Up",
+    "localizedNames": {
+      "zh-Hans": [
+        "上菜"
+      ],
+      "en": [
+        "Order Up"
+      ]
+    },
+    "aliases": [
+      "Order Up"
     ]
   },
   {
@@ -14220,6 +14920,23 @@
   },
   {
     "entityType": "move",
+    "canonicalId": "move.thundercage",
+    "showdownId": "Thunder Cage",
+    "englishName": "Thunder Cage",
+    "localizedNames": {
+      "zh-Hans": [
+        "雷电囚笼"
+      ],
+      "en": [
+        "Thunder Cage"
+      ]
+    },
+    "aliases": [
+      "Thunder Cage"
+    ]
+  },
+  {
+    "entityType": "move",
     "canonicalId": "move.thunderfang",
     "showdownId": "Thunder Fang",
     "englishName": "Thunder Fang",
@@ -15410,6 +16127,40 @@
   },
   {
     "entityType": "ability",
+    "canonicalId": "ability.colorchange",
+    "showdownId": "Color Change",
+    "englishName": "Color Change",
+    "localizedNames": {
+      "zh-Hans": [
+        "变色"
+      ],
+      "en": [
+        "Color Change"
+      ]
+    },
+    "aliases": [
+      "Color Change"
+    ]
+  },
+  {
+    "entityType": "ability",
+    "canonicalId": "ability.commander",
+    "showdownId": "Commander",
+    "englishName": "Commander",
+    "localizedNames": {
+      "zh-Hans": [
+        "发号施令"
+      ],
+      "en": [
+        "Commander"
+      ]
+    },
+    "aliases": [
+      "Commander"
+    ]
+  },
+  {
+    "entityType": "ability",
     "canonicalId": "ability.competitive",
     "showdownId": "Competitive",
     "englishName": "Competitive",
@@ -15474,6 +16225,23 @@
     },
     "aliases": [
       "Corrosion"
+    ]
+  },
+  {
+    "entityType": "ability",
+    "canonicalId": "ability.costar",
+    "showdownId": "Costar",
+    "englishName": "Costar",
+    "localizedNames": {
+      "zh-Hans": [
+        "同台共演"
+      ],
+      "en": [
+        "Costar"
+      ]
+    },
+    "aliases": [
+      "Costar"
     ]
   },
   {
@@ -15594,6 +16362,40 @@
     },
     "aliases": [
       "Disguise"
+    ]
+  },
+  {
+    "entityType": "ability",
+    "canonicalId": "ability.download",
+    "showdownId": "Download",
+    "englishName": "Download",
+    "localizedNames": {
+      "zh-Hans": [
+        "下载"
+      ],
+      "en": [
+        "Download"
+      ]
+    },
+    "aliases": [
+      "Download"
+    ]
+  },
+  {
+    "entityType": "ability",
+    "canonicalId": "ability.dragonsmaw",
+    "showdownId": "Dragon's Maw",
+    "englishName": "Dragon's Maw",
+    "localizedNames": {
+      "zh-Hans": [
+        "龙颚"
+      ],
+      "en": [
+        "Dragon's Maw"
+      ]
+    },
+    "aliases": [
+      "Dragon's Maw"
     ]
   },
   {
@@ -17876,6 +18678,23 @@
   },
   {
     "entityType": "ability",
+    "canonicalId": "ability.slowstart",
+    "showdownId": "Slow Start",
+    "englishName": "Slow Start",
+    "localizedNames": {
+      "zh-Hans": [
+        "慢启动"
+      ],
+      "en": [
+        "Slow Start"
+      ]
+    },
+    "aliases": [
+      "Slow Start"
+    ]
+  },
+  {
+    "entityType": "ability",
     "canonicalId": "ability.slushrush",
     "showdownId": "Slush Rush",
     "englishName": "Slush Rush",
@@ -17991,6 +18810,26 @@
     },
     "aliases": [
       "Soundproof"
+    ]
+  },
+  {
+    "entityType": "ability",
+    "canonicalId": "ability.specialorder",
+    "showdownId": "Special Order",
+    "englishName": "Special Order",
+    "localizedNames": {
+      "zh-Hans": [
+        "特级"
+      ],
+      "en": [
+        "Special Order"
+      ]
+    },
+    "aliases": [
+      "特級",
+      "特上",
+      "Premium Grade",
+      "Special Order"
     ]
   },
   {
@@ -18195,6 +19034,23 @@
     },
     "aliases": [
       "Sticky Hold"
+    ]
+  },
+  {
+    "entityType": "ability",
+    "canonicalId": "ability.stormdrain",
+    "showdownId": "Storm Drain",
+    "englishName": "Storm Drain",
+    "localizedNames": {
+      "zh-Hans": [
+        "引水"
+      ],
+      "en": [
+        "Storm Drain"
+      ]
+    },
+    "aliases": [
+      "Storm Drain"
     ]
   },
   {
@@ -18522,6 +19378,23 @@
   },
   {
     "entityType": "ability",
+    "canonicalId": "ability.toxicboost",
+    "showdownId": "Toxic Boost",
+    "englishName": "Toxic Boost",
+    "localizedNames": {
+      "zh-Hans": [
+        "中毒激升"
+      ],
+      "en": [
+        "Toxic Boost"
+      ]
+    },
+    "aliases": [
+      "Toxic Boost"
+    ]
+  },
+  {
+    "entityType": "ability",
     "canonicalId": "ability.toxicdebris",
     "showdownId": "Toxic Debris",
     "englishName": "Toxic Debris",
@@ -18552,6 +19425,23 @@
     },
     "aliases": [
       "Trace"
+    ]
+  },
+  {
+    "entityType": "ability",
+    "canonicalId": "ability.transistor",
+    "showdownId": "Transistor",
+    "englishName": "Transistor",
+    "localizedNames": {
+      "zh-Hans": [
+        "电晶体"
+      ],
+      "en": [
+        "Transistor"
+      ]
+    },
+    "aliases": [
+      "Transistor"
     ]
   },
   {
@@ -18709,6 +19599,40 @@
   },
   {
     "entityType": "ability",
+    "canonicalId": "ability.watercompaction",
+    "showdownId": "Water Compaction",
+    "englishName": "Water Compaction",
+    "localizedNames": {
+      "zh-Hans": [
+        "遇水凝固"
+      ],
+      "en": [
+        "Water Compaction"
+      ]
+    },
+    "aliases": [
+      "Water Compaction"
+    ]
+  },
+  {
+    "entityType": "ability",
+    "canonicalId": "ability.waterveil",
+    "showdownId": "Water Veil",
+    "englishName": "Water Veil",
+    "localizedNames": {
+      "zh-Hans": [
+        "水幕"
+      ],
+      "en": [
+        "Water Veil"
+      ]
+    },
+    "aliases": [
+      "Water Veil"
+    ]
+  },
+  {
+    "entityType": "ability",
     "canonicalId": "ability.weakarmor",
     "showdownId": "Weak Armor",
     "englishName": "Weak Armor",
@@ -18808,6 +19732,23 @@
     },
     "aliases": [
       "Absolite Z"
+    ]
+  },
+  {
+    "entityType": "item",
+    "canonicalId": "item.adrenalineorb",
+    "showdownId": "Adrenaline Orb",
+    "englishName": "Adrenaline Orb",
+    "localizedNames": {
+      "zh-Hans": [
+        "胆怯球"
+      ],
+      "en": [
+        "Adrenaline Orb"
+      ]
+    },
+    "aliases": [
+      "Adrenaline Orb"
     ]
   },
   {
@@ -18927,6 +19868,23 @@
     },
     "aliases": [
       "Aspear Berry"
+    ]
+  },
+  {
+    "entityType": "item",
+    "canonicalId": "item.assaultvest",
+    "showdownId": "Assault Vest",
+    "englishName": "Assault Vest",
+    "localizedNames": {
+      "zh-Hans": [
+        "突击背心"
+      ],
+      "en": [
+        "Assault Vest"
+      ]
+    },
+    "aliases": [
+      "Assault Vest"
     ]
   },
   {
@@ -19339,6 +20297,23 @@
   },
   {
     "entityType": "item",
+    "canonicalId": "item.choiceband",
+    "showdownId": "Choice Band",
+    "englishName": "Choice Band",
+    "localizedNames": {
+      "zh-Hans": [
+        "讲究头带"
+      ],
+      "en": [
+        "Choice Band"
+      ]
+    },
+    "aliases": [
+      "Choice Band"
+    ]
+  },
+  {
+    "entityType": "item",
     "canonicalId": "item.choicescarf",
     "showdownId": "Choice Scarf",
     "englishName": "Choice Scarf",
@@ -19352,6 +20327,23 @@
     },
     "aliases": [
       "Choice Scarf"
+    ]
+  },
+  {
+    "entityType": "item",
+    "canonicalId": "item.choicespecs",
+    "showdownId": "Choice Specs",
+    "englishName": "Choice Specs",
+    "localizedNames": {
+      "zh-Hans": [
+        "讲究眼镜"
+      ],
+      "en": [
+        "Choice Specs"
+      ]
+    },
+    "aliases": [
+      "Choice Specs"
     ]
   },
   {
@@ -19697,6 +20689,23 @@
   },
   {
     "entityType": "item",
+    "canonicalId": "item.flameorb",
+    "showdownId": "Flame Orb",
+    "englishName": "Flame Orb",
+    "localizedNames": {
+      "zh-Hans": [
+        "火焰宝珠"
+      ],
+      "en": [
+        "Flame Orb"
+      ]
+    },
+    "aliases": [
+      "Flame Orb"
+    ]
+  },
+  {
+    "entityType": "item",
     "canonicalId": "item.floettite",
     "showdownId": "Floettite",
     "englishName": "Floettite",
@@ -20038,6 +21047,23 @@
   },
   {
     "entityType": "item",
+    "canonicalId": "item.heatranite",
+    "showdownId": "Heatranite",
+    "englishName": "Heatranite",
+    "localizedNames": {
+      "zh-Hans": [
+        "席多蓝恩进化石"
+      ],
+      "en": [
+        "Heatranite"
+      ]
+    },
+    "aliases": [
+      "Heatranite"
+    ]
+  },
+  {
+    "entityType": "item",
     "canonicalId": "item.heracronite",
     "showdownId": "Heracronite",
     "englishName": "Heracronite",
@@ -20170,6 +21196,40 @@
     },
     "aliases": [
       "King's Rock"
+    ]
+  },
+  {
+    "entityType": "item",
+    "canonicalId": "item.latiasite",
+    "showdownId": "Latiasite",
+    "englishName": "Latiasite",
+    "localizedNames": {
+      "zh-Hans": [
+        "拉帝亚斯进化石"
+      ],
+      "en": [
+        "Latiasite"
+      ]
+    },
+    "aliases": [
+      "Latiasite"
+    ]
+  },
+  {
+    "entityType": "item",
+    "canonicalId": "item.latiosite",
+    "showdownId": "Latiosite",
+    "englishName": "Latiosite",
+    "localizedNames": {
+      "zh-Hans": [
+        "拉帝欧斯进化石"
+      ],
+      "en": [
+        "Latiosite"
+      ]
+    },
+    "aliases": [
+      "Latiosite"
     ]
   },
   {
@@ -20545,6 +21605,23 @@
     },
     "aliases": [
       "Miracle Seed"
+    ]
+  },
+  {
+    "entityType": "item",
+    "canonicalId": "item.mirrorherb",
+    "showdownId": "Mirror Herb",
+    "englishName": "Mirror Herb",
+    "localizedNames": {
+      "zh-Hans": [
+        "模仿香草"
+      ],
+      "en": [
+        "Mirror Herb"
+      ]
+    },
+    "aliases": [
+      "Mirror Herb"
     ]
   },
   {
@@ -21402,6 +22479,23 @@
   },
   {
     "entityType": "item",
+    "canonicalId": "item.tatsugirinite",
+    "showdownId": "Tatsugirinite",
+    "englishName": "Tatsugirinite",
+    "localizedNames": {
+      "zh-Hans": [
+        "米立龙进化石"
+      ],
+      "en": [
+        "Tatsugirinite"
+      ]
+    },
+    "aliases": [
+      "Tatsugirinite"
+    ]
+  },
+  {
+    "entityType": "item",
     "canonicalId": "item.terrainextender",
     "showdownId": "Terrain Extender",
     "englishName": "Terrain Extender",
@@ -21415,6 +22509,23 @@
     },
     "aliases": [
       "Terrain Extender"
+    ]
+  },
+  {
+    "entityType": "item",
+    "canonicalId": "item.toxicorb",
+    "showdownId": "Toxic Orb",
+    "englishName": "Toxic Orb",
+    "localizedNames": {
+      "zh-Hans": [
+        "剧毒宝珠"
+      ],
+      "en": [
+        "Toxic Orb"
+      ]
+    },
+    "aliases": [
+      "Toxic Orb"
     ]
   },
   {
@@ -21500,6 +22611,23 @@
     },
     "aliases": [
       "Wacan Berry"
+    ]
+  },
+  {
+    "entityType": "item",
+    "canonicalId": "item.weaknesspolicy",
+    "showdownId": "Weakness Policy",
+    "englishName": "Weakness Policy",
+    "localizedNames": {
+      "zh-Hans": [
+        "弱点保险"
+      ],
+      "en": [
+        "Weakness Policy"
+      ]
+    },
+    "aliases": [
+      "Weakness Policy"
     ]
   },
   {

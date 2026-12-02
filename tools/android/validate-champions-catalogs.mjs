@@ -34,7 +34,7 @@ export function readTemplateCatalog(binary, metadata) {
 }
 
 export function validateCatalogCoverage(input) {
-  const {roster, items, generation, localization, presets, numericMap, icons, templates} = input;
+  const {roster, items, generation, localization, presets, numericMap, icons, templates, currentUpdate, selectableLearnsets} = input;
   const moveCounts = validateMoveCoverage(input);
   const errors = [];
   const index = new Map(localization.map(row => [`${row.entityType}:${normalize(row.showdownId)}`, row]));
@@ -74,8 +74,31 @@ export function validateCatalogCoverage(input) {
     if (!form) { errors.push(`Missing preset form: ${group.species.showdownId}`); continue; }
     for (const profile of group.profiles) {
       if (profile.ability && !form.abilities.some(row => row.showdownId === profile.ability.showdownId)) errors.push(`Invalid preset ability: ${group.species.showdownId} ${profile.profileName}`);
-      if (profile.item && !items.entries.some(row => row.showdownId === profile.item.showdownId)) errors.push(`Invalid preset item: ${profile.item.showdownId}`);
+      if (profile.item && !items.entries.some(row => row.showdownId === profile.item.showdownId) && !currentUpdate?.items.includes(profile.item.showdownId)) errors.push(`Invalid preset item: ${profile.item.showdownId}`);
       if (profile.statAlignment && !numericMap.natures.includes(profile.statAlignment.showdownId)) errors.push(`Invalid preset nature: ${profile.statAlignment.showdownId}`);
+    }
+  }
+  if (currentUpdate) {
+    if (currentUpdate.clientMappingVerified !== false || currentUpdate.verifiedClientMasterDataVersion !== numericMap.masterDataVersion) errors.push('Unverified upstream data mislabeled as client numeric data');
+    if (presets.upstreamUpdate?.revision !== currentUpdate.revision || presets.upstreamUpdate?.clientMappingVerified !== false) errors.push('Stale upstream source metadata');
+    for (const row of currentUpdate.species) {
+      const id = normalize(row.showdownId), species = generation.species.get(id), form = forms.get(id);
+      localized('species', row.showdownId);
+      if (!species || !form) { errors.push(`Missing upstream species: ${row.showdownId}`); continue; }
+      if (!same(species.baseStats, row.baseStats) || !same(form.baseStats, row.baseStats)) errors.push(`Wrong upstream stats: ${row.showdownId}`);
+      if (!same(species.types, row.types) || species.weightkg !== row.weightkg) errors.push(`Wrong upstream parameters: ${row.showdownId}`);
+      if (!same(sorted(form.abilities.map(x => x.showdownId)), sorted(row.abilities)) || species.abilities?.[0] !== row.abilities[0]) errors.push(`Wrong upstream abilities: ${row.showdownId}`);
+      if (!same(sorted(form.learnableMoves.map(x => normalize(x.move.showdownId))), selectableLearnsets[id])) errors.push(`Wrong upstream learnset: ${row.showdownId}`);
+      for (const name of row.abilities) {
+        localized('ability', name);
+        if (!generation.abilities.get(normalize(name))) errors.push(`Missing upstream ability: ${name}`);
+      }
+    }
+    for (const [kind, collection] of [['item', 'items'], ['move', 'moves']]) {
+      for (const name of currentUpdate[collection]) {
+        localized(kind, name);
+        if (!generation[collection].get(normalize(name))) errors.push(`Missing upstream ${kind}: ${name}`);
+      }
     }
   }
   if (numericMap.natures.length !== 25 || new Set(numericMap.natures).size !== 25) errors.push('Incomplete numeric natures');

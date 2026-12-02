@@ -16,7 +16,7 @@ const engine = context.window.PokemonChampionsDamageEngine;
 test('all client entity catalogs, form parameters, presets and recognition identities are complete', () => {
   assert.deepEqual(validateCatalogCoverage(loadCatalogCoverageInputs()), {
     availableMoves: 512, clientForms: 396, assignedAbilities: 215, items: 166,
-    natures: 25, battleTypes: 18, iconSpecies: 359,
+    natures: 25, battleTypes: 18, iconSpecies: 391,
   });
 });
 

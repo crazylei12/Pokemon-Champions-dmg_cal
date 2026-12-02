@@ -3,6 +3,7 @@ import https from 'node:https';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {createDirectoryTreeReader} from './github-tree.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ICON_DIR = path.join(ROOT, 'src', 'data', 'pokemon-icons');
@@ -22,6 +23,16 @@ const SOURCE_ID = 'pokeapi-composite';
 const BULBAGARDEN_CHAMPIONS_SHINY_SOURCE_ID = 'bulbagarden-champions-shiny-menu-sprites';
 
 const WIKI52POKE_CHAMPIONS_FORM_SUFFIX_OVERRIDES = {
+  'Greninja-Bond': '',
+  'Heatran-Mega': '-Mega',
+  'Latias-Mega': '-Mega',
+  'Latios-Mega': '-Mega',
+  'Tatsugiri-Droopy': '-Droopy',
+  'Tatsugiri-Stretchy': '-Stretchy',
+  // The published Champions Mega menu sprite is shared by these three names.
+  'Tatsugiri-Curly-Mega': '-Mega',
+  'Tatsugiri-Droopy-Mega': '-Mega',
+  'Tatsugiri-Stretchy-Mega': '-Mega',
   'Aegislash-Blade': 'B',
   'Arcanine-Hisui': 'H',
   'Avalugg-Hisui': 'H',
@@ -89,11 +100,8 @@ async function main() {
   const prefixes = [...new Set([...(manifest.sources || []), ...(manifest.shinySources || [])]
     .filter(source => source.repository === 'https://github.com/PokeAPI/sprites')
     .map(source => source.pathPrefix))];
-  const trees = await Promise.all(prefixes.map(async prefix => {
-    const result = await fetchJson(`https://api.github.com/repos/PokeAPI/sprites/git/trees/master:${prefix}`);
-    if (result.truncated) throw new Error(`Incomplete sprite tree: ${prefix}`);
-    return (result.tree || []).map(entry => ({...entry, path: `${prefix}/${entry.path}`}));
-  }));
+  const readDirectory = createDirectoryTreeReader(fetchJson, 'PokeAPI/sprites');
+  const trees = await Promise.all(prefixes.map(readDirectory));
   const spritesTree = {tree: trees.flat()};
 
   const normalSources = manifest.sources || [];
@@ -108,13 +116,20 @@ async function main() {
     manifest.metadataSources.wiki52pokeImageInfoApi
   );
   const bulbagardenChampionsShinyByFileName = await fetchBulbagardenChampionsShinyImageInfos(
-    speciesEntries,
+    speciesEntries.filter(entry => {
+      const mapped = mapShowdownToPokeApi(entry, pokemonByIdentifier, overrides);
+      const name = mapped && getChampionsSpriteFileName(entry.showdownId, mapped.speciesId);
+      return !name || !wikiChampionsByFileName.has(name.replace('_Sprite.png', '_s_Sprite.png'));
+    }),
     pokemonByIdentifier,
     overrides,
     manifest.metadataSources.bulbagardenImageInfoApi
   );
   const bulbagardenNormal = await fetchBulbagardenChampionsShinyImageInfos(
-    speciesEntries, pokemonByIdentifier, overrides,
+    speciesEntries.filter(entry => {
+      const mapped = mapShowdownToPokeApi(entry, pokemonByIdentifier, overrides);
+      return !mapped || !wikiChampionsByFileName.has(getChampionsSpriteFileName(entry.showdownId, mapped.speciesId));
+    }), pokemonByIdentifier, overrides,
     manifest.metadataSources.bulbagardenImageInfoApi, false
   );
 
@@ -158,7 +173,7 @@ async function main() {
       mapped,
       shinySources,
       availableByShinySource,
-      bulbagardenChampionsShinyByFileName
+      new Map([...wikiChampionsByFileName, ...bulbagardenChampionsShinyByFileName])
     );
     const shinyVariants = shinySelected ? [createIconVariant('shiny', shinySelected)] : [];
     if (shinySelected) {
@@ -252,12 +267,12 @@ function parsePokemonCsv(csvText) {
 function indexAvailableSprites(tree, sources) {
   const bySource = new Map(sources.map(source => [source.sourceId, new Map()]));
   for (const item of tree) {
-    if (item.type !== 'blob' || !item.path.endsWith('.png')) continue;
+    if (item.type !== 'blob' || !/\.(?:png|webp)$/.test(item.path)) continue;
     for (const source of sources) {
       const prefix = `${source.pathPrefix}/`;
       if (!item.path.startsWith(prefix)) continue;
       const fileName = item.path.slice(prefix.length);
-      const match = fileName.match(/^(\d+)\.png$/);
+      const match = fileName.match(/^(\d+)\.(?:png|webp)$/);
       if (!match) continue;
       bySource.get(source.sourceId).set(match[1], item.path);
     }
@@ -285,7 +300,10 @@ async function fetchWikiChampionsImageInfos(speciesEntries, pokemonByIdentifier,
     const mapped = mapShowdownToPokeApi(entry, pokemonByIdentifier, overrides);
     if (!mapped) continue;
     const fileName = getChampionsSpriteFileName(entry.showdownId, mapped.speciesId);
-    if (fileName) fileNames.add(fileName);
+    if (fileName) {
+      fileNames.add(fileName);
+      fileNames.add(fileName.replace('_Sprite.png', '_s_Sprite.png'));
+    }
   }
 
   const byFileName = new Map();
@@ -294,7 +312,9 @@ async function fetchWikiChampionsImageInfos(speciesEntries, pokemonByIdentifier,
   for (let index = 0; index < files.length; index += batchSize) {
     const batch = files.slice(index, index + batchSize);
     const titles = batch.map(fileName => `File:${fileName}`).join('|');
-    const result = await fetchJson(`${apiPrefix}${encodeURIComponent(titles)}`);
+    let result;
+    try { result = await fetchJson(`${apiPrefix}${encodeURIComponent(titles)}`); }
+    catch (error) { throw new Error(`52poke image metadata failed: ${error.message}`); }
     for (const page of Object.values(result.query?.pages || {})) {
       const imageInfo = page.imageinfo?.[0];
       if (!imageInfo?.url) continue;
@@ -329,7 +349,12 @@ async function fetchBulbagardenChampionsShinyImageInfos(speciesEntries, pokemonB
   for (let index = 0; index < files.length; index += batchSize) {
     const batch = files.slice(index, index + batchSize);
     const titles = batch.map(fileName => `File:${fileName}`).join('|');
-    const result = await fetchJson(`${apiPrefix}${encodeURIComponent(titles)}`);
+    let result;
+    try { result = await fetchJson(`${apiPrefix}${encodeURIComponent(titles)}`); }
+    catch (error) {
+      console.warn(`Bulbagarden metadata unavailable; use independently available sources: ${error.message.slice(0, 120)}`);
+      return byFileName;
+    }
     for (const page of Object.values(result.query?.pages || {})) {
       const imageInfo = page.imageinfo?.[0];
       if (!imageInfo?.url) continue;
@@ -386,6 +411,13 @@ function selectBestShinySource(
   bulbagardenChampionsShinyByFileName
 ) {
   for (const source of sources) {
+    if (source.sourceId === 'wiki52poke-champions-shiny-sprites') {
+      const fileName = getChampionsSpriteFileName(entry.showdownId, mapped.speciesId).replace('_Sprite.png', '_s_Sprite.png');
+      const info = bulbagardenChampionsShinyByFileName.get(fileName);
+      if (info) return {source, remotePath: `File:${fileName}`, remoteUrl: info.url,
+        localPath: `src/data/pokemon-icons/assets/${source.sourceId}/${fileName}`, width: info.width, height: info.height};
+      continue;
+    }
     if (source.sourceId === BULBAGARDEN_CHAMPIONS_SHINY_SOURCE_ID) {
       for (const fileName of getBulbagardenChampionsShinyFileNameCandidates(entry.showdownId, mapped.speciesId)) {
         const imageInfo = bulbagardenChampionsShinyByFileName.get(fileName);
@@ -423,7 +455,7 @@ function selectSpriteSource(source, mapped, availableBySource) {
     source,
     remotePath,
     remoteUrl: `${source.rawBaseUrl}/${remotePath}`,
-    localPath: `src/data/pokemon-icons/assets/${source.sourceId}/${mapped.pokemonId}.png`,
+    localPath: `src/data/pokemon-icons/assets/${source.sourceId}/${path.basename(remotePath)}`,
   };
 }
 
@@ -474,6 +506,7 @@ function getChampionsFormSuffix(showdownId) {
   }
   if (/-Mega-X$/i.test(showdownId)) return 'MX';
   if (/-Mega-Y$/i.test(showdownId)) return 'MY';
+  if (/-Mega-Z$/i.test(showdownId)) return 'MZ';
   if (/-Mega$/i.test(showdownId)) return 'M';
   return '';
 }
@@ -691,7 +724,9 @@ function downloadAssetsWithPowerShell(jobs) {
     "foreach ($job in $jobs) {",
     "  $dir = Split-Path -Parent $job.targetPath",
     "  New-Item -ItemType Directory -Force -Path $dir | Out-Null",
-    "  Invoke-WebRequest -UseBasicParsing -Uri $job.url -OutFile $job.targetPath -Headers @{'User-Agent'='pokemon-champion-icon-sync'}",
+    "  $headers = @{'User-Agent'='pokemon-champion-icon-sync'}",
+    "  if (([Uri]$job.url).Host -eq 'media.52poke.com') { $headers['Referer'] = 'https://wiki.52poke.com/' }",
+    "  Invoke-WebRequest -UseBasicParsing -Uri $job.url -OutFile $job.targetPath -Headers $headers -TimeoutSec 30",
     "}",
   ].join('; ');
   try {
@@ -717,7 +752,7 @@ function request(url, encoding, redirectCount = 0, attempt = 1) {
     };
 
     https
-      .get(url, {family: 4, headers: {'Connection': 'close', 'User-Agent': 'pokemon-champion-icon-sync'}}, response => {
+      .get(url, {family: 4, headers: {'Connection': 'close', 'User-Agent': 'pokemon-champion-icon-sync', ...(new URL(url).hostname === 'media.52poke.com' ? {Referer: 'https://wiki.52poke.com/'} : {})}}, response => {
         const status = response.statusCode || 0;
         if (status >= 300 && status < 400 && response.headers.location) {
           response.resume();

@@ -1,43 +1,57 @@
 {
-  "generatedAt": "2026-09-09T08:44:36.984Z",
+  "generatedAt": "2026-12-02T12:37:46.934Z",
   "sourceId": "pokeapi-composite",
   "sourcePriority": [
     "wiki52poke-champions-sprites",
     "bulbagarden-champions-menu-sprites",
-    "pokeapi-gen8-icons",
+    "pokeapi-champions-icons",
     "pokeapi-gen9-scarlet-violet",
     "pokeapi-home"
   ],
   "shinySourcePriority": [
+    "wiki52poke-champions-shiny-sprites",
     "bulbagarden-champions-shiny-menu-sprites",
     "pokeapi-home-shiny",
-    "pokeapi-default-shiny"
+    "pokeapi-default-shiny",
+    "pokeapi-champions-shiny-icons"
   ],
   "counts": {
-    "totalSpecies": 359,
-    "remoteAvailable": 359,
-    "primaryBoxSprite": 359,
-    "fallbackSprite": 0,
+    "totalSpecies": 391,
+    "remoteAvailable": 391,
+    "primaryBoxSprite": 390,
+    "fallbackSprite": 1,
     "fallbackArtwork": 0,
-    "shinyRemoteAvailable": 359,
+    "shinyRemoteAvailable": 391,
     "shinyTemplateMissing": 0,
     "userTemplateRequired": 0,
     "unmapped": 0
   },
   "bySource": {
-    "wiki52poke-champions-sprites": 328,
-    "bulbagarden-champions-menu-sprites": 31,
-    "pokeapi-gen8-icons": 0,
-    "pokeapi-gen9-scarlet-violet": 0,
+    "wiki52poke-champions-sprites": 390,
+    "bulbagarden-champions-menu-sprites": 0,
+    "pokeapi-champions-icons": 0,
+    "pokeapi-gen9-scarlet-violet": 1,
     "pokeapi-home": 0
   },
   "byShinySource": {
-    "bulbagarden-champions-shiny-menu-sprites": 359,
-    "pokeapi-home-shiny": 0,
-    "pokeapi-default-shiny": 0
+    "wiki52poke-champions-shiny-sprites": 390,
+    "bulbagarden-champions-shiny-menu-sprites": 0,
+    "pokeapi-home-shiny": 1,
+    "pokeapi-default-shiny": 0,
+    "pokeapi-champions-shiny-icons": 0
   },
   "userTemplateRequired": [],
   "unmapped": [],
   "shinyMissing": [],
-  "fallbackUsed": []
+  "fallbackUsed": [
+    {
+      "showdownId": "Porygon-Z",
+      "displayName": "多边兽Ｚ",
+      "pokeapiIdentifier": "porygon-z",
+      "pokemonId": "474",
+      "status": "remote_available",
+      "sourceId": "pokeapi-gen9-scarlet-violet",
+      "role": "fallback_sprite"
+    }
+  ]
 }

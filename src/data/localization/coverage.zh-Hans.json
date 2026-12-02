@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-14T23:22:11.490Z",
+  "generatedAt": "2026-12-02T12:26:39.260Z",
   "smogonDataDir": "external/smogon-damage-calc/calc/src/data",
   "sourceRepository": "https://github.com/42arch/pokemon-dataset-zh",
   "sourceFiles": [
@@ -11,10 +11,10 @@
     "README.md"
   ],
   "counts": {
-    "species": 359,
-    "move": 527,
-    "ability": 216,
-    "item": 166,
+    "species": 391,
+    "move": 537,
+    "ability": 228,
+    "item": 178,
     "nature": 25,
     "type": 20
   },
@@ -28,26 +28,26 @@
   },
   "filledBy": {
     "species": {
-      "source": 226,
-      "override": 7,
+      "source": 248,
+      "override": 14,
       "builtin": 0,
-      "rule": 126
+      "rule": 129
     },
     "move": {
-      "source": 526,
+      "source": 536,
       "override": 1,
       "builtin": 0,
       "rule": 0
     },
     "ability": {
-      "source": 208,
-      "override": 8,
+      "source": 219,
+      "override": 9,
       "builtin": 0,
       "rule": 0
     },
     "item": {
-      "source": 149,
-      "override": 3,
+      "source": 159,
+      "override": 5,
       "builtin": 0,
       "rule": 14
     },

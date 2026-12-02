@@ -25,15 +25,15 @@
       "matchSuitability": "best_for_pokemon_champions_team_preview"
     },
     {
-      "sourceId": "pokeapi-gen8-icons",
+      "sourceId": "pokeapi-champions-icons",
       "priority": 3,
       "repository": "https://github.com/PokeAPI/sprites",
-      "pathPrefix": "sprites/pokemon/versions/generation-viii/icons",
+      "pathPrefix": "sprites/pokemon/versions/generation-ix/champions/icons",
       "rawBaseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master",
-      "nominalWidth": 68,
-      "nominalHeight": 56,
-      "role": "primary_box_sprite",
-      "matchSuitability": "best_for_team_preview_roi"
+      "nominalWidth": 128,
+      "nominalHeight": 128,
+      "role": "champions_sprite",
+      "matchSuitability": "best_for_pokemon_champions_team_preview"
     },
     {
       "sourceId": "pokeapi-gen9-scarlet-violet",
@@ -59,6 +59,17 @@
     }
   ],
   "shinySources": [
+    {
+      "sourceId": "wiki52poke-champions-shiny-sprites",
+      "priority": 1,
+      "repository": "https://wiki.52poke.com",
+      "pathPrefix": "File:Champions_{nationalDex}{formSuffix}_s_Sprite.png",
+      "rawBaseUrl": "https://wiki.52poke.com/api.php",
+      "nominalWidth": 128,
+      "nominalHeight": 128,
+      "role": "champions_sprite",
+      "matchSuitability": "best_for_pokemon_champions_team_preview"
+    },
     {
       "sourceId": "bulbagarden-champions-shiny-menu-sprites",
       "priority": 1,
@@ -91,6 +102,17 @@
       "nominalHeight": 96,
       "role": "shiny_default_sprite",
       "matchSuitability": "shiny_visual_fallback"
+    },
+    {
+      "sourceId": "pokeapi-champions-shiny-icons",
+      "priority": 3,
+      "repository": "https://github.com/PokeAPI/sprites",
+      "pathPrefix": "sprites/pokemon/versions/generation-ix/champions/icons/shiny",
+      "rawBaseUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master",
+      "nominalWidth": 128,
+      "nominalHeight": 128,
+      "role": "champions_sprite",
+      "matchSuitability": "best_for_pokemon_champions_team_preview"
     }
   ],
   "metadataSources": {

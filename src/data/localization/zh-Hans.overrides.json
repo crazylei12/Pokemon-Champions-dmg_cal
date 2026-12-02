@@ -7,82 +7,254 @@
     }
   ],
   "entries": [
-    {"entityType": "item", "showdownId": "Rocky Helmet", "zhHans": ["凸凸头盔"], "aliases": ["突突头盔"], "note": "Preserve the canonical Chinese name and accept the user spelling"},
-    {"entityType": "item", "showdownId": "Eject Button", "zhHans": ["逃脱按键"], "aliases": ["逃脱按钮"], "note": "Preserve the canonical Chinese name and accept the user spelling"},
-    {"entityType": "species", "showdownId": "Squawkabilly", "zhHans": ["怒鹦哥-绿羽毛", "怒鹦哥"]},
-    {"entityType": "species", "showdownId": "Squawkabilly-Blue", "zhHans": ["怒鹦哥-蓝羽毛"]},
-    {"entityType": "species", "showdownId": "Squawkabilly-White", "zhHans": ["怒鹦哥-白羽毛"]},
-    {"entityType": "species", "showdownId": "Squawkabilly-Yellow", "zhHans": ["怒鹦哥-黄羽毛"]},
-    {"entityType": "species", "showdownId": "Toxtricity", "zhHans": ["颤弦蝾螈-高调的样子", "颤弦蝾螈"]},
-    {"entityType": "species", "showdownId": "Toxtricity-Low-Key", "zhHans": ["颤弦蝾螈-低调的样子"]},
+    {
+      "entityType": "item",
+      "showdownId": "Rocky Helmet",
+      "zhHans": [
+        "凸凸头盔"
+      ],
+      "aliases": [
+        "突突头盔"
+      ],
+      "note": "Preserve the canonical Chinese name and accept the user spelling"
+    },
+    {
+      "entityType": "item",
+      "showdownId": "Eject Button",
+      "zhHans": [
+        "逃脱按键"
+      ],
+      "aliases": [
+        "逃脱按钮"
+      ],
+      "note": "Preserve the canonical Chinese name and accept the user spelling"
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Squawkabilly",
+      "zhHans": [
+        "怒鹦哥-绿羽毛",
+        "怒鹦哥"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Squawkabilly-Blue",
+      "zhHans": [
+        "怒鹦哥-蓝羽毛"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Squawkabilly-White",
+      "zhHans": [
+        "怒鹦哥-白羽毛"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Squawkabilly-Yellow",
+      "zhHans": [
+        "怒鹦哥-黄羽毛"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Toxtricity",
+      "zhHans": [
+        "颤弦蝾螈-高调的样子",
+        "颤弦蝾螈"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Toxtricity-Low-Key",
+      "zhHans": [
+        "颤弦蝾螈-低调的样子"
+      ]
+    },
     {
       "entityType": "item",
       "showdownId": "Leek",
-      "zhHans": ["大葱"],
+      "zhHans": [
+        "大葱"
+      ],
       "note": "Held item for Farfetch'd and Sirfetch'd"
     },
     {
       "entityType": "ability",
       "showdownId": "Aura Guard",
-      "zhHans": ["波导防护"],
+      "zhHans": [
+        "波导防护"
+      ],
       "note": "52Poké ability list, checked 2026-09-09"
     },
     {
       "entityType": "species",
       "showdownId": "Scizor",
-      "zhHans": ["巨钳螳螂"],
-      "aliases": ["ハッサム"],
+      "zhHans": [
+        "巨钳螳螂"
+      ],
+      "aliases": [
+        "ハッサム"
+      ],
       "note": "Japanese species label observed in a Pokemon Champions own-team screenshot"
     },
     {
       "entityType": "move",
       "showdownId": "(No Move)",
-      "zhHans": ["无招式"],
+      "zhHans": [
+        "无招式"
+      ],
       "note": "System placeholder used by the local damage calculator"
     },
     {
       "entityType": "ability",
       "showdownId": "Cursed Body",
-      "zhHans": ["诅咒之躯"],
-      "aliases": ["咒术之躯"],
+      "zhHans": [
+        "诅咒之躯"
+      ],
+      "aliases": [
+        "咒术之躯"
+      ],
       "note": "Pokemon Champions UI alias seen in own-team screenshots"
     },
     {
       "entityType": "ability",
       "showdownId": "Dragonize",
-      "zhHans": ["龙皮肤"]
+      "zhHans": [
+        "龙皮肤"
+      ]
     },
     {
       "entityType": "ability",
       "showdownId": "Eelevate",
-      "zhHans": ["鳗鳗高升"]
+      "zhHans": [
+        "鳗鳗高升"
+      ]
     },
     {
       "entityType": "ability",
       "showdownId": "Fire Mane",
-      "zhHans": ["火焰鬃毛"]
+      "zhHans": [
+        "火焰鬃毛"
+      ]
     },
     {
       "entityType": "ability",
       "showdownId": "Ligtning Rod",
-      "zhHans": ["避雷针"],
-      "aliases": ["Lightning Rod"],
+      "zhHans": [
+        "避雷针"
+      ],
+      "aliases": [
+        "Lightning Rod"
+      ],
       "note": "Compatibility entry for the local calculator typo; canonical source spelling is Lightning Rod"
     },
     {
       "entityType": "ability",
       "showdownId": "Mega Sol",
-      "zhHans": ["超级日光"]
+      "zhHans": [
+        "超级日光"
+      ]
     },
     {
       "entityType": "ability",
       "showdownId": "Piercing Drill",
-      "zhHans": ["贯穿钻"]
+      "zhHans": [
+        "贯穿钻"
+      ]
     },
     {
       "entityType": "ability",
       "showdownId": "Spicy Spray",
-      "zhHans": ["辣椒喷发"]
+      "zhHans": [
+        "辣椒喷发"
+      ]
+    },
+    {
+      "entityType": "ability",
+      "showdownId": "Special Order",
+      "zhHans": [
+        "特级"
+      ],
+      "aliases": [
+        "特級",
+        "特上",
+        "Premium Grade"
+      ],
+      "note": "52poke 特级（特性）, checked 2026-12-02; client v20 name/OCR validation pending."
+    },
+    {
+      "entityType": "item",
+      "showdownId": "Heatranite",
+      "zhHans": [
+        "席多蓝恩进化石"
+      ]
+    },
+    {
+      "entityType": "item",
+      "showdownId": "Tatsugirinite",
+      "zhHans": [
+        "米立龙进化石"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Greninja-Bond",
+      "zhHans": [
+        "甲贺忍蛙-牵绊变身特性"
+      ],
+      "note": "Simulator identity for Battle Bond; distinct from the Ash transformed form."
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Tatsugiri",
+      "zhHans": [
+        "米立龙-上弓姿势",
+        "米立龙"
+      ],
+      "aliases": [
+        "米粒龙"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Tatsugiri-Droopy",
+      "zhHans": [
+        "米立龙-下垂姿势"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Tatsugiri-Stretchy",
+      "zhHans": [
+        "米立龙-平挺姿势"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Tatsugiri-Curly-Mega",
+      "zhHans": [
+        "超级米立龙-上弓姿势"
+      ],
+      "aliases": [
+        "超级米粒龙"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Tatsugiri-Droopy-Mega",
+      "zhHans": [
+        "超级米立龙-下垂姿势"
+      ]
+    },
+    {
+      "entityType": "species",
+      "showdownId": "Tatsugiri-Stretchy-Mega",
+      "zhHans": [
+        "超级米立龙-平挺姿势"
+      ]
     }
   ]
 }

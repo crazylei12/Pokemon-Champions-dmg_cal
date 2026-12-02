@@ -3,7 +3,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
-import {championsDex, snapshot, officialRoster, clientSpeciesData} from '../champions-data.mjs';
+import {championsDex, snapshot, officialRoster} from '../champions-data.mjs';
+import {selectableSpeciesNames, selectableSpeciesData} from '../champions-current-data.mjs';
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -14,8 +15,8 @@ execFileSync(process.execPath, [path.join(calc, 'node_modules/typescript/bin/tsc
 const {SPECIES} = require(path.join(calc, 'dist/data/species.js'));
 const {MOVES} = require(path.join(calc, 'dist/data/moves.js'));
 const species = {};
-for (const name of new Set(officialRoster.forms.map(row => row.showdownId))) {
-  const data = clientSpeciesData(name);
+for (const name of selectableSpeciesNames) {
+  const data = selectableSpeciesData(name);
   const base = SPECIES[0][name] || SPECIES[9][name];
   if (!base) throw new Error(`Missing upstream species definition: ${name}`);
   species[name] = {...base, baseStats: data.baseStats, types: data.types, weightkg: data.weightkg, abilities: {0: data.defaultAbility}};

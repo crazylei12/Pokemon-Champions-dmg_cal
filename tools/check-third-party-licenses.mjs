@@ -32,8 +32,8 @@ const pkmnManifests = await Promise.all(['dex', 'mods'].map(async packageName =>
   JSON.parse(await read('node_modules', '@pkmn', packageName, 'package.json')),
 ]));
 for (const [packageName, manifest] of pkmnManifests) {
-  assert.equal(packageManifest.devDependencies[`@pkmn/${packageName}`], '0.10.11');
-  assert.equal(manifest.version, '0.10.11');
+  assert.equal(packageManifest.devDependencies[`@pkmn/${packageName}`], '0.11.0');
+  assert.equal(manifest.version, '0.11.0');
   assert.equal(manifest.license, 'MIT');
   assert.match(String(manifest.repository), /pkmn\/ps/);
 }
@@ -144,4 +144,4 @@ await assert.rejects(
   'The stale hand-copied Android Smogon license must not remain.'
 );
 
-console.log(`Third-party license check passed: Smogon ${smogonHead.slice(0, 12)}, @pkmn/dex and @pkmn/mods 0.10.11.`);
+console.log(`Third-party license check passed: Smogon ${smogonHead.slice(0, 12)}, @pkmn/dex and @pkmn/mods 0.11.0.`);
