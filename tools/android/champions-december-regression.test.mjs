@@ -13,10 +13,10 @@ test('December data uses the reviewed Showdown revision and updated package base
   assert.equal(snapshot.revision, 'fa76963dc18f29769c412915476caec2864aff5a');
 });
 
-test('new named entities never masquerade as verified client numeric mappings', async () => {
+test('new identities use verified v20 client numeric mappings', async () => {
   const {selectableSpeciesData, selectableMoveIds, currentUpdate} = await import('../champions-current-data.mjs');
-  assert.equal(currentUpdate.pendingMasterDataVersion, 20);
-  assert.equal(currentUpdate.clientMappingVerified, false);
+  assert.equal(currentUpdate.pendingMasterDataVersion, null);
+  assert.equal(currentUpdate.clientMappingVerified, true);
   assert.equal(currentUpdate.items.length, 12);
   assert.equal(currentUpdate.moves.length, 10);
   for (const name of ['Tatsugiri-Curly-Mega', 'Tatsugiri-Droopy-Mega', 'Tatsugiri-Stretchy-Mega']) {
@@ -29,10 +29,10 @@ test('new named entities never masquerade as verified client numeric mappings', 
   assert.ok(selectableMoveIds('Emboar').includes('slackoff'));
   assert.ok(selectableMoveIds('Hydreigon').includes('roost'));
   assert.ok(selectableMoveIds('Umbreon').includes('wonderroom'));
-  const numeric = read('tools/team-code-resolver/data/champions-entity-map.v18.json');
-  assert.equal(numeric.masterDataVersion, 18);
-  assert.equal(numeric.abilities[320], undefined);
-  assert.equal(numeric.species['978:0'], undefined);
+  const numeric = read('tools/team-code-resolver/data/champions-entity-map.v20.json');
+  assert.equal(numeric.masterDataVersion, 20);
+  assert.equal(numeric.abilities[320], 'Special Order');
+  assert.equal(numeric.species['978:0'], 'Tatsugiri');
   const {championsDex} = await import('../champions-data.mjs');
   for (const name of ['Assault Vest', 'Choice Band', 'Choice Specs', 'Flame Orb', 'Toxic Orb', 'Mirror Herb', 'Weakness Policy', 'Adrenaline Orb', 'Heatranite', 'Tatsugirinite', 'Latiasite', 'Latiosite']) {
     assert.equal(championsDex.items.get(name).isNonstandard, null, name);
@@ -55,7 +55,7 @@ test('December entities reach packaged selection, Chinese labels and engine defi
   }
   assert.equal(presets.moveMetadata.rockslide.accuracy, 95);
   assert.equal(presets.moveMetadata.steelwing.accuracy, 100);
-  assert.equal(presets.upstreamUpdate.clientMappingVerified, false);
+  assert.equal(presets.upstreamUpdate.clientMappingVerified, true);
 });
 
 test('Mega Z catalog entries do not silently reuse ordinary-form sprites', () => {
@@ -72,7 +72,7 @@ test('upstream coverage rejects incorrect new stats and unverified client claims
   const changed = structuredClone(input.currentUpdate);
   changed.species.find(x => x.showdownId === 'Heatran-Mega').baseStats.spa = 1;
   assert.throws(() => validateCatalogCoverage({...input, currentUpdate: changed}), /Wrong upstream stats: Heatran-Mega/);
-  assert.throws(() => validateCatalogCoverage({...input, currentUpdate: {...input.currentUpdate, clientMappingVerified: true}}), /Unverified upstream data mislabeled/);
+  assert.throws(() => validateCatalogCoverage({...input, currentUpdate: {...input.currentUpdate, clientMappingVerified: false}}), /Unverified upstream data mislabeled/);
 });
 
 test('packaged new species calculate and Special Order preserves explicit current stages', async () => {

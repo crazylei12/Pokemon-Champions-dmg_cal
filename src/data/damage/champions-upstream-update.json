@@ -4,10 +4,10 @@
   "revision": "fa76963dc18f29769c412915476caec2864aff5a",
   "dataDate": "2026-12-02",
   "baselineRevision": "3ab832905b012da47c355009e141b1660fa36808",
-  "verifiedClientMasterDataVersion": 18,
-  "pendingMasterDataVersion": 20,
-  "clientMappingVerified": false,
-  "policy": "Named Showdown metadata supplement only; verified v18 numeric maps remain unchanged pending v20 client verification.",
+  "verifiedClientMasterDataVersion": 20,
+  "pendingMasterDataVersion": null,
+  "clientMappingVerified": true,
+  "policy": "Reviewed upstream change audit; current selection and numeric identity use the verified v20 client catalogs without provisional learnset deltas.",
   "species": [
     {
       "showdownId": "Cobalion",

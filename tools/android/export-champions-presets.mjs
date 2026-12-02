@@ -24,6 +24,7 @@ const packagePath = path.join(repoRoot, 'package.json');
 const require = createRequire(import.meta.url);
 const {Generations, Pokemon} = require(path.join(repoRoot, 'external', 'smogon-damage-calc', 'calc', 'dist'));
 const championsGeneration = Generations.get(0);
+const clientMoveParameters = new Map(officialMoves.entries.map(row => [normalize(row.showdownId), row]));
 
 const [source, localizationSource, packageSource] = await Promise.all([
   readFile(sourcePath, 'utf8'),
@@ -40,7 +41,7 @@ if (
 ) {
   throw new Error('@pkmn/dex and @pkmn/mods must be pinned to the same exact version');
 }
-const learnsetRulesetVersion = `client-v18-${officialMoves.sourceSha256['waza_learn.json'].slice(0, 12)}-showdown-${snapshot.revision.slice(0, 12)}`;
+const learnsetRulesetVersion = `client-v20-${officialMoves.sourceSha256['waza_learn.json'].slice(0, 12)}-showdown-${snapshot.revision.slice(0, 12)}`;
 const learnsetDataDate = snapshot.dataDate || {
   '0.10.11': '2026-06-18',
 }[pkmnModsVersion];
@@ -245,16 +246,16 @@ const species = Object.entries(setDex).map(([upstreamSpeciesName, profiles]) => 
 const output = {
   schemaVersion: 6,
   source: 'external/smogon-damage-calc/src/js/data/sets/champions.js',
-  learnsetSource: 'Verified client v18 baseline + reviewed Showdown named learnset deltas',
+  learnsetSource: 'Champions client Master Data v20 waza_learn + waza.available',
   upstreamUpdate: {revision: currentUpdate.revision, dataDate: currentUpdate.dataDate,
-    pendingMasterDataVersion: currentUpdate.pendingMasterDataVersion, clientMappingVerified: false},
-  learnsetClientCatalog: {masterDataVersion: 18, availableMoves: officialMoves.entries.length, forms: officialMoves.forms.length, sourceSha256: officialMoves.sourceSha256},
+    pendingMasterDataVersion: currentUpdate.pendingMasterDataVersion, clientMappingVerified: currentUpdate.clientMappingVerified},
+  learnsetClientCatalog: {masterDataVersion: officialMoves.masterDataVersion, availableMoves: officialMoves.entries.length, forms: officialMoves.forms.length, sourceSha256: officialMoves.sourceSha256},
   learnsetVersion: officialMoves.sourceSha256['waza_learn.json'],
   learnsetBasePackageVersion: pkmnModsVersion,
   learnsetRulesetVersion,
   learnsetPoolSource: 'CHAMPIONS_SNAPSHOT',
   learnsetDataDate,
-  learnsetPolicy: 'Verified client baseline plus explicitly reviewed upstream deltas. Named additions do not imply verified client numeric IDs. Missing calculator or Chinese entries fail export.',
+  learnsetPolicy: 'Exact verified v20 client form learnset intersected with client available moves. Missing calculator, Chinese or numeric entries fail validation.',
   licenseAssets: [
     'licenses/smogon-damage-calc-MIT.txt',
     'licenses/pkmn-ps-MIT.txt',
@@ -271,7 +272,10 @@ const output = {
   ),
   moveMetadata: Object.fromEntries([...championsGeneration.moves].map(move => {
     const dex = learnsetDex.moves.get(move.name);
-    return [normalize(move.name), {basePower: move.basePower, category: move.category, accuracy: dex.accuracy, basePP: dex.pp, priority: move.priority || 0}];
+    const client = clientMoveParameters.get(normalize(move.name));
+    return [normalize(move.name), {basePower: move.basePower, category: move.category,
+      accuracy: client ? (client.clientAccuracy >= 101 ? true : client.clientAccuracy) : dex.accuracy,
+      basePP: dex.pp, ...(client ? {gamePP: client.clientPP, clientPower: client.clientPower} : {}), priority: move.priority || 0}];
   })),
   movePriorities: Object.fromEntries(
     [...championsGeneration.moves]

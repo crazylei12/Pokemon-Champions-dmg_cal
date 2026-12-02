@@ -1,29 +1,29 @@
 {
   "schemaVersion": 6,
   "source": "external/smogon-damage-calc/src/js/data/sets/champions.js",
-  "learnsetSource": "Verified client v18 baseline + reviewed Showdown named learnset deltas",
+  "learnsetSource": "Champions client Master Data v20 waza_learn + waza.available",
   "upstreamUpdate": {
     "revision": "fa76963dc18f29769c412915476caec2864aff5a",
     "dataDate": "2026-12-02",
-    "pendingMasterDataVersion": 20,
-    "clientMappingVerified": false
+    "pendingMasterDataVersion": null,
+    "clientMappingVerified": true
   },
   "learnsetClientCatalog": {
-    "masterDataVersion": 18,
-    "availableMoves": 512,
-    "forms": 396,
+    "masterDataVersion": 20,
+    "availableMoves": 522,
+    "forms": 428,
     "sourceSha256": {
-      "waza.json": "e1acc9fc91ef78c56497ccdaa5bdd83ffb359680418d0b8d09c83d2910a8be57",
-      "waza_learn.json": "c004f8dda04407d4e641a5f881120174cdfa69b659af658bbb5f50a5d5218bea",
-      "personal.json": "0fe0578d15da845beb9ebb826794179af5351c70bbb3b0ccc433a7ec0859933e"
+      "waza.json": "5f4a56717f0127103754fcffdf9e22e4fca26c45df514d4dcb454c8647e4bf94",
+      "waza_learn.json": "ab2126ede79595ec9b5a4c0b508b39f408fb9ce1aa3696182cf1d9000e16d30d",
+      "personal.json": "eca82f976ba47b117a2441fa5bb86a91f1d0d53334bd9e04b55552cff5b8ae76"
     }
   },
-  "learnsetVersion": "c004f8dda04407d4e641a5f881120174cdfa69b659af658bbb5f50a5d5218bea",
+  "learnsetVersion": "ab2126ede79595ec9b5a4c0b508b39f408fb9ce1aa3696182cf1d9000e16d30d",
   "learnsetBasePackageVersion": "0.11.0",
-  "learnsetRulesetVersion": "client-v18-c004f8dda044-showdown-fa76963dc18f",
+  "learnsetRulesetVersion": "client-v20-ab2126ede795-showdown-fa76963dc18f",
   "learnsetPoolSource": "CHAMPIONS_SNAPSHOT",
   "learnsetDataDate": "2026-12-02",
-  "learnsetPolicy": "Verified client baseline plus explicitly reviewed upstream deltas. Named additions do not imply verified client numeric IDs. Missing calculator or Chinese entries fail export.",
+  "learnsetPolicy": "Exact verified v20 client form learnset intersected with client available moves. Missing calculator, Chinese or numeric entries fail validation.",
   "licenseAssets": [
     "licenses/smogon-damage-calc-MIT.txt",
     "licenses/pkmn-ps-MIT.txt",
@@ -584,6 +584,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 1
     },
     "acidarmor": {
@@ -591,6 +593,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "acidspray": {
@@ -598,6 +602,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 0
     },
     "acrobatics": {
@@ -605,6 +611,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 55,
       "priority": 0
     },
     "acupressure": {
@@ -612,6 +620,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "aerialace": {
@@ -619,6 +629,8 @@
       "category": "Physical",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "afteryou": {
@@ -626,6 +638,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "agility": {
@@ -633,6 +647,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "aircutter": {
@@ -640,6 +656,8 @@
       "category": "Special",
       "accuracy": 95,
       "basePP": 25,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "airslash": {
@@ -647,6 +665,8 @@
       "category": "Special",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 75,
       "priority": 0
     },
     "alluringvoice": {
@@ -654,6 +674,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "allyswitch": {
@@ -661,6 +683,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 2
     },
     "amnesia": {
@@ -668,6 +692,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "ancientpower": {
@@ -675,6 +701,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 60,
       "priority": 0
     },
     "appleacid": {
@@ -682,6 +710,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "aquacutter": {
@@ -689,6 +719,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "aquajet": {
@@ -696,6 +728,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 1
     },
     "aquaring": {
@@ -703,6 +737,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "aquastep": {
@@ -710,6 +746,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "aquatail": {
@@ -717,6 +755,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "armorcannon": {
@@ -724,6 +764,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "aromaticmist": {
@@ -731,6 +773,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "assurance": {
@@ -738,6 +782,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 60,
       "priority": 0
     },
     "attract": {
@@ -745,6 +791,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "aurasphere": {
@@ -752,6 +800,8 @@
       "category": "Special",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 80,
       "priority": 0
     },
     "aurawheel": {
@@ -759,6 +809,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 110,
       "priority": 0
     },
     "auroraveil": {
@@ -766,6 +818,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "avalanche": {
@@ -773,6 +827,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 60,
       "priority": -4
     },
     "axekick": {
@@ -780,6 +836,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "babydolleyes": {
@@ -787,6 +845,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 1
     },
     "banefulbunker": {
@@ -794,6 +854,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 4
     },
     "barbbarrage": {
@@ -801,6 +863,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 60,
       "priority": 0
     },
     "batonpass": {
@@ -808,6 +872,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 40,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "beakblast": {
@@ -815,6 +881,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": -3
     },
     "beatup": {
@@ -822,6 +890,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 1,
       "priority": 0
     },
     "belch": {
@@ -829,6 +899,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "bellydrum": {
@@ -836,6 +908,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "bind": {
@@ -843,6 +917,8 @@
       "category": "Physical",
       "accuracy": 85,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 15,
       "priority": 0
     },
     "bite": {
@@ -850,6 +926,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 25,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "bitterblade": {
@@ -857,6 +935,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "bittermalice": {
@@ -864,6 +944,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "blastburn": {
@@ -871,6 +953,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "blazekick": {
@@ -878,6 +962,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 85,
       "priority": 0
     },
     "blizzard": {
@@ -885,6 +971,8 @@
       "category": "Special",
       "accuracy": 70,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 110,
       "priority": 0
     },
     "block": {
@@ -892,6 +980,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "bodypress": {
@@ -899,6 +989,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "bodyslam": {
@@ -906,6 +998,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 85,
       "priority": 0
     },
     "bonerush": {
@@ -913,6 +1007,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 30,
       "priority": 0
     },
     "boomburst": {
@@ -920,6 +1016,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 140,
       "priority": 0
     },
     "bounce": {
@@ -927,6 +1025,8 @@
       "category": "Physical",
       "accuracy": 85,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 85,
       "priority": 0
     },
     "bravebird": {
@@ -934,6 +1034,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 120,
       "priority": 0
     },
     "breakingswipe": {
@@ -941,6 +1043,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 60,
       "priority": 0
     },
     "brickbreak": {
@@ -948,6 +1052,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 75,
       "priority": 0
     },
     "brutalswing": {
@@ -955,6 +1061,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "bugbite": {
@@ -962,6 +1070,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "bugbuzz": {
@@ -969,6 +1079,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "bulkup": {
@@ -976,6 +1088,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "bulldoze": {
@@ -983,6 +1097,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "bulletpunch": {
@@ -990,6 +1106,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 1
     },
     "bulletseed": {
@@ -997,6 +1115,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 25,
       "priority": 0
     },
     "burnup": {
@@ -1004,6 +1124,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 130,
       "priority": 0
     },
     "burningjealousy": {
@@ -1011,6 +1133,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 70,
       "priority": 0
     },
     "calmmind": {
@@ -1018,6 +1142,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "ceaselessedge": {
@@ -1025,6 +1151,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 65,
       "priority": 0
     },
     "charge": {
@@ -1032,6 +1160,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "chargebeam": {
@@ -1039,6 +1169,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 50,
       "priority": 0
     },
     "charm": {
@@ -1046,6 +1178,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "chillingwater": {
@@ -1053,6 +1187,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 50,
       "priority": 0
     },
     "chillyreception": {
@@ -1060,6 +1196,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "circlethrow": {
@@ -1067,6 +1205,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 60,
       "priority": -6
     },
     "clangingscales": {
@@ -1074,6 +1214,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 110,
       "priority": 0
     },
     "clangoroussoul": {
@@ -1081,6 +1223,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "clearsmog": {
@@ -1088,6 +1232,8 @@
       "category": "Special",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 50,
       "priority": 0
     },
     "closecombat": {
@@ -1095,6 +1241,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "coaching": {
@@ -1102,6 +1250,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "coil": {
@@ -1109,6 +1259,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "comeuppance": {
@@ -1116,6 +1268,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 1,
       "priority": 0
     },
     "confuseray": {
@@ -1123,6 +1277,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "copycat": {
@@ -1130,6 +1286,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "corrosivegas": {
@@ -1137,6 +1295,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 40,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "cosmicpower": {
@@ -1144,6 +1304,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "cottonguard": {
@@ -1151,6 +1313,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "cottonspore": {
@@ -1158,6 +1322,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 40,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "counter": {
@@ -1165,6 +1331,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 1,
       "priority": -5
     },
     "courtchange": {
@@ -1172,6 +1340,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "covet": {
@@ -1179,6 +1349,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 25,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "crabhammer": {
@@ -1186,6 +1358,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 100,
       "priority": 0
     },
     "crosschop": {
@@ -1193,6 +1367,8 @@
       "category": "Physical",
       "accuracy": 80,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 100,
       "priority": 0
     },
     "crosspoison": {
@@ -1200,6 +1376,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "crunch": {
@@ -1207,6 +1385,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "crushclaw": {
@@ -1214,6 +1394,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "curse": {
@@ -1221,6 +1403,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "darkpulse": {
@@ -1228,6 +1412,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "darkestlariat": {
@@ -1235,6 +1421,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 85,
       "priority": 0
     },
     "dazzlinggleam": {
@@ -1242,6 +1430,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "decorate": {
@@ -1249,6 +1439,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "defog": {
@@ -1256,6 +1448,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "destinybond": {
@@ -1263,6 +1457,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "detect": {
@@ -1270,6 +1466,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 4
     },
     "dig": {
@@ -1277,6 +1475,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "direclaw": {
@@ -1284,6 +1484,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "disable": {
@@ -1291,6 +1493,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "discharge": {
@@ -1298,6 +1502,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "dive": {
@@ -1305,6 +1511,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "doublehit": {
@@ -1312,6 +1520,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 35,
       "priority": 0
     },
     "doubleshock": {
@@ -1319,6 +1529,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "doubleteam": {
@@ -1326,6 +1538,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "doubleedge": {
@@ -1333,6 +1547,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 120,
       "priority": 0
     },
     "dracometeor": {
@@ -1340,6 +1556,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 130,
       "priority": 0
     },
     "dragoncheer": {
@@ -1347,6 +1565,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "dragonclaw": {
@@ -1354,6 +1574,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "dragondance": {
@@ -1361,6 +1583,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "dragondarts": {
@@ -1368,6 +1592,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 50,
       "priority": 0
     },
     "dragonpulse": {
@@ -1375,6 +1601,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 85,
       "priority": 0
     },
     "dragonrush": {
@@ -1382,6 +1610,8 @@
       "category": "Physical",
       "accuracy": 75,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 100,
       "priority": 0
     },
     "dragontail": {
@@ -1389,6 +1619,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 60,
       "priority": -6
     },
     "drainpunch": {
@@ -1396,6 +1628,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "drainingkiss": {
@@ -1403,6 +1637,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 50,
       "priority": 0
     },
     "drillpeck": {
@@ -1410,6 +1646,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 80,
       "priority": 0
     },
     "drillrun": {
@@ -1417,6 +1655,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "drumbeating": {
@@ -1424,6 +1664,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "dualwingbeat": {
@@ -1431,6 +1673,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 40,
       "priority": 0
     },
     "dynamicpunch": {
@@ -1438,6 +1682,8 @@
       "category": "Physical",
       "accuracy": 50,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 100,
       "priority": 0
     },
     "earthpower": {
@@ -1445,6 +1691,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "earthquake": {
@@ -1452,6 +1700,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 100,
       "priority": 0
     },
     "eerieimpulse": {
@@ -1459,6 +1709,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "eeriespell": {
@@ -1466,6 +1718,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 80,
       "priority": 0
     },
     "electricterrain": {
@@ -1473,6 +1727,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "electrify": {
@@ -1480,6 +1736,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "electroball": {
@@ -1487,6 +1745,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 1,
       "priority": 0
     },
     "electroshot": {
@@ -1494,6 +1754,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 130,
       "priority": 0
     },
     "electroweb": {
@@ -1501,6 +1763,8 @@
       "category": "Special",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 55,
       "priority": 0
     },
     "encore": {
@@ -1508,6 +1772,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "endeavor": {
@@ -1515,6 +1781,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 1,
       "priority": 0
     },
     "endure": {
@@ -1522,6 +1790,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 4
     },
     "energyball": {
@@ -1529,6 +1799,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "entrainment": {
@@ -1536,6 +1808,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "eruption": {
@@ -1543,6 +1817,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "expandingforce": {
@@ -1550,6 +1826,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "explosion": {
@@ -1557,6 +1835,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 250,
       "priority": 0
     },
     "extrasensory": {
@@ -1564,6 +1844,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 80,
       "priority": 0
     },
     "extremespeed": {
@@ -1571,6 +1853,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 80,
       "priority": 2
     },
     "facade": {
@@ -1578,6 +1862,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "fairylock": {
@@ -1585,6 +1871,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "fakeout": {
@@ -1592,6 +1880,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 40,
       "priority": 3
     },
     "faketears": {
@@ -1599,6 +1889,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "featherdance": {
@@ -1606,6 +1898,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "feint": {
@@ -1613,6 +1907,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 30,
       "priority": 2
     },
     "fellstinger": {
@@ -1620,6 +1916,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 25,
+      "gamePP": 20,
+      "clientPower": 50,
       "priority": 0
     },
     "ficklebeam": {
@@ -1627,6 +1925,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 80,
       "priority": 0
     },
     "fierydance": {
@@ -1634,6 +1934,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "finalgambit": {
@@ -1641,6 +1943,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 1,
       "priority": 0
     },
     "fireblast": {
@@ -1648,6 +1952,8 @@
       "category": "Special",
       "accuracy": 85,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 110,
       "priority": 0
     },
     "firefang": {
@@ -1655,6 +1961,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 65,
       "priority": 0
     },
     "firelash": {
@@ -1662,6 +1970,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "firepunch": {
@@ -1669,6 +1979,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 75,
       "priority": 0
     },
     "firespin": {
@@ -1676,6 +1988,8 @@
       "category": "Special",
       "accuracy": 85,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 35,
       "priority": 0
     },
     "firstimpression": {
@@ -1683,6 +1997,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 100,
       "priority": 2
     },
     "fissure": {
@@ -1690,6 +2006,8 @@
       "category": "Physical",
       "accuracy": 30,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 1,
       "priority": 0
     },
     "flail": {
@@ -1697,6 +2015,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 1,
       "priority": 0
     },
     "flamecharge": {
@@ -1704,6 +2024,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 50,
       "priority": 0
     },
     "flamethrower": {
@@ -1711,6 +2033,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "flareblitz": {
@@ -1718,6 +2042,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 120,
       "priority": 0
     },
     "flashcannon": {
@@ -1725,6 +2051,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "flatter": {
@@ -1732,6 +2060,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "fling": {
@@ -1739,6 +2069,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 1,
       "priority": 0
     },
     "flipturn": {
@@ -1746,6 +2078,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "flowertrick": {
@@ -1753,6 +2087,8 @@
       "category": "Physical",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 70,
       "priority": 0
     },
     "fly": {
@@ -1760,6 +2096,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "flyingpress": {
@@ -1767,6 +2105,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 100,
       "priority": 0
     },
     "focusblast": {
@@ -1774,6 +2114,8 @@
       "category": "Special",
       "accuracy": 70,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "focusenergy": {
@@ -1781,6 +2123,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "focuspunch": {
@@ -1788,6 +2132,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 150,
       "priority": -3
     },
     "followme": {
@@ -1795,6 +2141,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 2
     },
     "forestscurse": {
@@ -1802,6 +2150,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "foulplay": {
@@ -1809,6 +2159,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 95,
       "priority": 0
     },
     "freezedry": {
@@ -1816,6 +2168,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "frenzyplant": {
@@ -1823,6 +2177,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "frostbreath": {
@@ -1830,6 +2186,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 60,
       "priority": 0
     },
     "futuresight": {
@@ -1837,6 +2195,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "gastroacid": {
@@ -1844,6 +2204,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "gigadrain": {
@@ -1851,6 +2213,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "gigaimpact": {
@@ -1858,6 +2222,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "gigatonhammer": {
@@ -1865,6 +2231,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 160,
       "priority": 0
     },
     "glaiverush": {
@@ -1872,6 +2240,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "glare": {
@@ -1879,6 +2249,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "grassknot": {
@@ -1886,6 +2258,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 1,
       "priority": 0
     },
     "grassyglide": {
@@ -1893,6 +2267,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 55,
       "priority": 0
     },
     "grassyterrain": {
@@ -1900,6 +2276,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "gravapple": {
@@ -1907,6 +2285,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "gravity": {
@@ -1914,6 +2294,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "growth": {
@@ -1921,6 +2303,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "guardsplit": {
@@ -1928,6 +2312,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "guardswap": {
@@ -1935,6 +2321,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "guillotine": {
@@ -1942,6 +2330,8 @@
       "category": "Physical",
       "accuracy": 30,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 1,
       "priority": 0
     },
     "gunkshot": {
@@ -1949,6 +2339,8 @@
       "category": "Physical",
       "accuracy": 80,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "gyroball": {
@@ -1956,6 +2348,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 1,
       "priority": 0
     },
     "hammerarm": {
@@ -1963,6 +2357,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 100,
       "priority": 0
     },
     "hardpress": {
@@ -1970,6 +2366,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 100,
       "priority": 0
     },
     "haze": {
@@ -1977,6 +2375,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "headsmash": {
@@ -1984,6 +2384,8 @@
       "category": "Physical",
       "accuracy": 80,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "headlongrush": {
@@ -1991,6 +2393,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "healbell": {
@@ -1998,6 +2402,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "healpulse": {
@@ -2005,6 +2411,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "healingwish": {
@@ -2012,6 +2420,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "heatcrash": {
@@ -2019,6 +2429,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 1,
       "priority": 0
     },
     "heatwave": {
@@ -2026,6 +2438,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 95,
       "priority": 0
     },
     "heavyslam": {
@@ -2033,6 +2447,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 1,
       "priority": 0
     },
     "helpinghand": {
@@ -2040,6 +2456,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 5
     },
     "hex": {
@@ -2047,6 +2465,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 65,
       "priority": 0
     },
     "highhorsepower": {
@@ -2054,6 +2474,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 95,
       "priority": 0
     },
     "highjumpkick": {
@@ -2061,6 +2483,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 130,
       "priority": 0
     },
     "horndrill": {
@@ -2068,6 +2492,8 @@
       "category": "Physical",
       "accuracy": 30,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 1,
       "priority": 0
     },
     "hornleech": {
@@ -2075,6 +2501,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "howl": {
@@ -2082,6 +2510,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 40,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "hurricane": {
@@ -2089,6 +2519,8 @@
       "category": "Special",
       "accuracy": 70,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 110,
       "priority": 0
     },
     "hydrocannon": {
@@ -2096,6 +2528,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "hydropump": {
@@ -2103,6 +2537,8 @@
       "category": "Special",
       "accuracy": 80,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 110,
       "priority": 0
     },
     "hyperbeam": {
@@ -2110,6 +2546,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "hypervoice": {
@@ -2117,6 +2555,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "hypnosis": {
@@ -2124,6 +2564,8 @@
       "category": "Status",
       "accuracy": 60,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "icebeam": {
@@ -2131,6 +2573,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "icefang": {
@@ -2138,6 +2582,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 65,
       "priority": 0
     },
     "icehammer": {
@@ -2145,6 +2591,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 100,
       "priority": 0
     },
     "icepunch": {
@@ -2152,6 +2600,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 75,
       "priority": 0
     },
     "iceshard": {
@@ -2159,6 +2609,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 1
     },
     "icespinner": {
@@ -2166,6 +2618,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "iciclecrash": {
@@ -2173,6 +2627,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 85,
       "priority": 0
     },
     "iciclespear": {
@@ -2180,6 +2636,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 25,
       "priority": 0
     },
     "icywind": {
@@ -2187,6 +2645,8 @@
       "category": "Special",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 55,
       "priority": 0
     },
     "imprison": {
@@ -2194,6 +2654,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "infernalparade": {
@@ -2201,6 +2663,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 65,
       "priority": 0
     },
     "inferno": {
@@ -2208,6 +2672,8 @@
       "category": "Special",
       "accuracy": 50,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 100,
       "priority": 0
     },
     "infestation": {
@@ -2215,6 +2681,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 20,
       "priority": 0
     },
     "ingrain": {
@@ -2222,6 +2690,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "instruct": {
@@ -2229,6 +2699,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "irondefense": {
@@ -2236,6 +2708,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "ironhead": {
@@ -2243,6 +2717,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "irontail": {
@@ -2250,6 +2726,8 @@
       "category": "Physical",
       "accuracy": 75,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 100,
       "priority": 0
     },
     "jawlock": {
@@ -2257,6 +2735,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "jetpunch": {
@@ -2264,6 +2744,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 60,
       "priority": 1
     },
     "kingsshield": {
@@ -2271,6 +2753,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 4
     },
     "knockoff": {
@@ -2278,6 +2762,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 65,
       "priority": 0
     },
     "kowtowcleave": {
@@ -2285,6 +2771,8 @@
       "category": "Physical",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 85,
       "priority": 0
     },
     "lashout": {
@@ -2292,6 +2780,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 75,
       "priority": 0
     },
     "lastresort": {
@@ -2299,6 +2789,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 140,
       "priority": 0
     },
     "lastrespects": {
@@ -2306,6 +2798,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 50,
       "priority": 0
     },
     "lavaplume": {
@@ -2313,6 +2807,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "leafblade": {
@@ -2320,6 +2816,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "leafstorm": {
@@ -2327,6 +2825,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 130,
       "priority": 0
     },
     "leechlife": {
@@ -2334,6 +2834,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "leechseed": {
@@ -2341,6 +2843,8 @@
       "category": "Status",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "lifedew": {
@@ -2348,6 +2852,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "lightscreen": {
@@ -2355,6 +2861,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "lightofruin": {
@@ -2362,6 +2870,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 140,
       "priority": 0
     },
     "liquidation": {
@@ -2369,6 +2879,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 85,
       "priority": 0
     },
     "lockon": {
@@ -2376,6 +2888,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "lowkick": {
@@ -2383,6 +2897,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 1,
       "priority": 0
     },
     "lowsweep": {
@@ -2390,6 +2906,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 65,
       "priority": 0
     },
     "luminacrash": {
@@ -2397,6 +2915,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "lunge": {
@@ -2404,6 +2924,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "machpunch": {
@@ -2411,6 +2933,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 1
     },
     "magicpowder": {
@@ -2418,6 +2942,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "magicroom": {
@@ -2425,6 +2951,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "magnetrise": {
@@ -2432,6 +2960,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "magneticflux": {
@@ -2439,6 +2969,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "makeitrain": {
@@ -2446,6 +2978,8 @@
       "category": "Special",
       "accuracy": 95,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "matchagotcha": {
@@ -2453,6 +2987,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "meanlook": {
@@ -2460,6 +2996,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "megakick": {
@@ -2467,6 +3005,8 @@
       "category": "Physical",
       "accuracy": 75,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "megahorn": {
@@ -2474,6 +3014,8 @@
       "category": "Physical",
       "accuracy": 85,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "memento": {
@@ -2481,6 +3023,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "metalburst": {
@@ -2488,6 +3032,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 1,
       "priority": 0
     },
     "metalsound": {
@@ -2495,6 +3041,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 40,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "meteorassault": {
@@ -2502,6 +3050,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 170,
       "priority": 0
     },
     "meteorbeam": {
@@ -2509,6 +3059,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "meteormash": {
@@ -2516,6 +3068,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "milkdrink": {
@@ -2523,6 +3077,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "minimize": {
@@ -2530,6 +3086,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "mirrorcoat": {
@@ -2537,6 +3095,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 1,
       "priority": -5
     },
     "mistyexplosion": {
@@ -2544,6 +3104,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 100,
       "priority": 0
     },
     "mistyterrain": {
@@ -2551,6 +3113,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "moonblast": {
@@ -2558,6 +3122,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 95,
       "priority": 0
     },
     "moonlight": {
@@ -2565,6 +3131,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "morningsun": {
@@ -2572,6 +3140,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "mortalspin": {
@@ -2579,6 +3149,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 30,
       "priority": 0
     },
     "mountaingale": {
@@ -2586,6 +3158,8 @@
       "category": "Physical",
       "accuracy": 85,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "mudshot": {
@@ -2593,6 +3167,8 @@
       "category": "Special",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 55,
       "priority": 0
     },
     "mudslap": {
@@ -2600,6 +3176,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 20,
       "priority": 0
     },
     "muddywater": {
@@ -2607,6 +3185,8 @@
       "category": "Special",
       "accuracy": 85,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "mysticalfire": {
@@ -2614,6 +3194,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "nastyplot": {
@@ -2621,6 +3203,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "nightdaze": {
@@ -2628,6 +3212,8 @@
       "category": "Special",
       "accuracy": 95,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "nightshade": {
@@ -2635,6 +3221,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 1,
       "priority": 0
     },
     "nightslash": {
@@ -2642,6 +3230,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "noretreat": {
@@ -2649,6 +3239,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "nobleroar": {
@@ -2656,6 +3248,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "nuzzle": {
@@ -2663,6 +3257,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 20,
       "priority": 0
     },
     "octolock": {
@@ -2670,6 +3266,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "outrage": {
@@ -2677,6 +3275,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "overdrive": {
@@ -2684,6 +3284,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "overheat": {
@@ -2691,6 +3293,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 130,
       "priority": 0
     },
     "painsplit": {
@@ -2698,6 +3302,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "paraboliccharge": {
@@ -2705,6 +3311,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 65,
       "priority": 0
     },
     "partingshot": {
@@ -2712,6 +3320,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "payback": {
@@ -2719,6 +3329,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 50,
       "priority": 0
     },
     "perishsong": {
@@ -2726,6 +3338,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "petalblizzard": {
@@ -2733,6 +3347,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "petaldance": {
@@ -2740,6 +3356,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "phantomforce": {
@@ -2747,6 +3365,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "pinmissile": {
@@ -2754,6 +3374,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 25,
       "priority": 0
     },
     "playrough": {
@@ -2761,6 +3383,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "pluck": {
@@ -2768,6 +3392,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "poisonfang": {
@@ -2775,6 +3401,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 50,
       "priority": 0
     },
     "poisonjab": {
@@ -2782,6 +3410,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 80,
       "priority": 0
     },
     "poisonpowder": {
@@ -2789,6 +3419,8 @@
       "category": "Status",
       "accuracy": 75,
       "basePP": 35,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "pollenpuff": {
@@ -2796,6 +3428,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "poltergeist": {
@@ -2803,6 +3437,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 110,
       "priority": 0
     },
     "populationbomb": {
@@ -2810,6 +3446,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 20,
       "priority": 0
     },
     "pounce": {
@@ -2817,6 +3455,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 50,
       "priority": 0
     },
     "powergem": {
@@ -2824,6 +3464,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 80,
       "priority": 0
     },
     "powersplit": {
@@ -2831,6 +3473,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "powerswap": {
@@ -2838,6 +3482,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "powertrick": {
@@ -2845,6 +3491,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "powertrip": {
@@ -2852,6 +3500,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 20,
       "priority": 0
     },
     "powerwhip": {
@@ -2859,6 +3509,8 @@
       "category": "Physical",
       "accuracy": 85,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "protect": {
@@ -2866,6 +3518,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 4
     },
     "psychup": {
@@ -2873,6 +3527,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "psychic": {
@@ -2880,6 +3536,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "psychicfangs": {
@@ -2887,6 +3545,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 85,
       "priority": 0
     },
     "psychicnoise": {
@@ -2894,6 +3554,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "psychicterrain": {
@@ -2901,6 +3563,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "psychocut": {
@@ -2908,6 +3572,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "psyshieldbash": {
@@ -2915,6 +3581,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "psyshock": {
@@ -2922,6 +3590,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "pyroball": {
@@ -2929,6 +3599,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "quash": {
@@ -2936,6 +3608,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "quickattack": {
@@ -2943,6 +3617,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 1
     },
     "quickguard": {
@@ -2950,6 +3626,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 3
     },
     "quiverdance": {
@@ -2957,6 +3635,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "ragefist": {
@@ -2964,6 +3644,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 50,
       "priority": 0
     },
     "ragepowder": {
@@ -2971,6 +3653,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 2
     },
     "ragingbull": {
@@ -2978,6 +3662,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "ragingfury": {
@@ -2985,6 +3671,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "raindance": {
@@ -2992,6 +3680,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "rapidspin": {
@@ -2999,6 +3689,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 40,
+      "gamePP": 20,
+      "clientPower": 50,
       "priority": 0
     },
     "razorshell": {
@@ -3006,6 +3698,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "recover": {
@@ -3013,6 +3707,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "recycle": {
@@ -3020,6 +3716,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "reflect": {
@@ -3027,6 +3725,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "reflecttype": {
@@ -3034,6 +3734,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "rest": {
@@ -3041,6 +3743,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "reversal": {
@@ -3048,6 +3752,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 1,
       "priority": 0
     },
     "revivalblessing": {
@@ -3055,6 +3761,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 1,
+      "gamePP": 1,
+      "clientPower": 0,
       "priority": 0
     },
     "risingvoltage": {
@@ -3062,6 +3770,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "roar": {
@@ -3069,6 +3779,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": -6
     },
     "rockblast": {
@@ -3076,6 +3788,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 25,
       "priority": 0
     },
     "rockpolish": {
@@ -3083,6 +3797,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "rockslide": {
@@ -3090,6 +3806,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "rocktomb": {
@@ -3097,6 +3815,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 60,
       "priority": 0
     },
     "rockwrecker": {
@@ -3104,6 +3824,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "roleplay": {
@@ -3111,6 +3833,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "roost": {
@@ -3118,6 +3842,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "round": {
@@ -3125,6 +3851,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 60,
       "priority": 0
     },
     "sacredsword": {
@@ -3132,6 +3860,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "safeguard": {
@@ -3139,6 +3869,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 25,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "saltcure": {
@@ -3146,6 +3878,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 40,
       "priority": 0
     },
     "sandtomb": {
@@ -3153,6 +3887,8 @@
       "category": "Physical",
       "accuracy": 85,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 35,
       "priority": 0
     },
     "sandstorm": {
@@ -3160,6 +3896,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "scald": {
@@ -3167,6 +3905,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "scaleshot": {
@@ -3174,6 +3914,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 25,
       "priority": 0
     },
     "scaryface": {
@@ -3181,6 +3923,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "scorchingsands": {
@@ -3188,6 +3932,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 70,
       "priority": 0
     },
     "screech": {
@@ -3195,6 +3941,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 40,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "seedbomb": {
@@ -3202,6 +3950,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "seismictoss": {
@@ -3209,6 +3959,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 1,
       "priority": 0
     },
     "selfdestruct": {
@@ -3216,6 +3968,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 200,
       "priority": 0
     },
     "shadowball": {
@@ -3223,6 +3977,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "shadowclaw": {
@@ -3230,6 +3986,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 70,
       "priority": 0
     },
     "shadowpunch": {
@@ -3237,6 +3995,8 @@
       "category": "Physical",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "shadowsneak": {
@@ -3244,6 +4004,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 1
     },
     "shedtail": {
@@ -3251,6 +4013,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "sheercold": {
@@ -3258,6 +4022,8 @@
       "category": "Special",
       "accuracy": 30,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 1,
       "priority": 0
     },
     "shellsidearm": {
@@ -3265,6 +4031,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "shellsmash": {
@@ -3272,6 +4040,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "shelter": {
@@ -3279,6 +4049,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "shiftgear": {
@@ -3286,6 +4058,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "simplebeam": {
@@ -3293,6 +4067,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "sing": {
@@ -3300,6 +4076,8 @@
       "category": "Status",
       "accuracy": 55,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "skillswap": {
@@ -3307,6 +4085,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "skittersmack": {
@@ -3314,6 +4094,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 70,
       "priority": 0
     },
     "skyattack": {
@@ -3321,6 +4103,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 140,
       "priority": 0
     },
     "slackoff": {
@@ -3328,6 +4112,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "slash": {
@@ -3335,6 +4121,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 80,
       "priority": 0
     },
     "sleeppowder": {
@@ -3342,6 +4130,8 @@
       "category": "Status",
       "accuracy": 75,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "sleeptalk": {
@@ -3349,6 +4139,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "sludgebomb": {
@@ -3356,6 +4148,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "sludgewave": {
@@ -3363,6 +4157,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 95,
       "priority": 0
     },
     "smackdown": {
@@ -3370,6 +4166,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 50,
       "priority": 0
     },
     "smartstrike": {
@@ -3377,6 +4175,8 @@
       "category": "Physical",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 70,
       "priority": 0
     },
     "snaptrap": {
@@ -3384,6 +4184,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 35,
       "priority": 0
     },
     "snarl": {
@@ -3391,6 +4193,8 @@
       "category": "Special",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 55,
       "priority": 0
     },
     "snipeshot": {
@@ -3398,6 +4202,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 85,
       "priority": 0
     },
     "snore": {
@@ -3405,6 +4211,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 50,
       "priority": 0
     },
     "snowscape": {
@@ -3412,6 +4220,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "soak": {
@@ -3419,6 +4229,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "solarbeam": {
@@ -3426,6 +4238,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "solarblade": {
@@ -3433,6 +4247,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 125,
       "priority": 0
     },
     "sparklingaria": {
@@ -3440,6 +4256,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "speedswap": {
@@ -3447,6 +4265,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "spicyextract": {
@@ -3454,6 +4274,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "spikes": {
@@ -3461,6 +4283,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "spikyshield": {
@@ -3468,6 +4292,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 4
     },
     "spiritbreak": {
@@ -3475,6 +4301,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 75,
       "priority": 0
     },
     "spiritshackle": {
@@ -3482,6 +4310,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "spitup": {
@@ -3489,6 +4319,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 1,
       "priority": 0
     },
     "spite": {
@@ -3496,6 +4328,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "stealthrock": {
@@ -3503,6 +4337,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "steelbeam": {
@@ -3510,6 +4346,8 @@
       "category": "Special",
       "accuracy": 95,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 140,
       "priority": 0
     },
     "steelroller": {
@@ -3517,6 +4355,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 130,
       "priority": 0
     },
     "steelwing": {
@@ -3524,6 +4364,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 25,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "stickyweb": {
@@ -3531,6 +4373,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "stockpile": {
@@ -3538,6 +4382,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "stompingtantrum": {
@@ -3545,6 +4391,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "stoneaxe": {
@@ -3552,6 +4400,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 65,
       "priority": 0
     },
     "stoneedge": {
@@ -3559,6 +4409,8 @@
       "category": "Physical",
       "accuracy": 80,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 100,
       "priority": 0
     },
     "storedpower": {
@@ -3566,6 +4418,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 20,
       "priority": 0
     },
     "stormthrow": {
@@ -3573,6 +4427,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 60,
       "priority": 0
     },
     "strengthsap": {
@@ -3580,6 +4436,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "stringshot": {
@@ -3587,6 +4445,8 @@
       "category": "Status",
       "accuracy": 95,
       "basePP": 40,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "struggle": {
@@ -3594,6 +4454,8 @@
       "category": "Physical",
       "accuracy": true,
       "basePP": 1,
+      "gamePP": 1,
+      "clientPower": 50,
       "priority": 0
     },
     "strugglebug": {
@@ -3601,6 +4463,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 50,
       "priority": 0
     },
     "stuffcheeks": {
@@ -3608,6 +4472,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "stunspore": {
@@ -3615,6 +4481,8 @@
       "category": "Status",
       "accuracy": 75,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "substitute": {
@@ -3622,6 +4490,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "suckerpunch": {
@@ -3629,6 +4499,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 70,
       "priority": 1
     },
     "sunnyday": {
@@ -3636,6 +4508,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "superfang": {
@@ -3643,6 +4517,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 1,
       "priority": 0
     },
     "supercellslam": {
@@ -3650,6 +4526,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 100,
       "priority": 0
     },
     "superpower": {
@@ -3657,6 +4535,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "surf": {
@@ -3664,6 +4544,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "swagger": {
@@ -3671,6 +4553,8 @@
       "category": "Status",
       "accuracy": 85,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "swallow": {
@@ -3678,6 +4562,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "sweetkiss": {
@@ -3685,6 +4571,8 @@
       "category": "Status",
       "accuracy": 75,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "sweetscent": {
@@ -3692,6 +4580,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "switcheroo": {
@@ -3699,6 +4589,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "swordsdance": {
@@ -3706,6 +4598,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "synthesis": {
@@ -3713,6 +4607,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "syrupbomb": {
@@ -3720,6 +4616,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 60,
       "priority": 0
     },
     "tailslap": {
@@ -3727,6 +4625,8 @@
       "category": "Physical",
       "accuracy": 85,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 25,
       "priority": 0
     },
     "tailwind": {
@@ -3734,6 +4634,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "taunt": {
@@ -3741,6 +4643,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "tearfullook": {
@@ -3748,6 +4652,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "teatime": {
@@ -3755,6 +4661,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "teeterdance": {
@@ -3762,6 +4670,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "temperflare": {
@@ -3769,6 +4679,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 75,
       "priority": 0
     },
     "terrainpulse": {
@@ -3776,6 +4688,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 50,
       "priority": 0
     },
     "thief": {
@@ -3783,6 +4697,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 25,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "thrash": {
@@ -3790,6 +4706,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "throatchop": {
@@ -3797,6 +4715,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "thunder": {
@@ -3804,6 +4724,8 @@
       "category": "Special",
       "accuracy": 70,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 110,
       "priority": 0
     },
     "thunderfang": {
@@ -3811,6 +4733,8 @@
       "category": "Physical",
       "accuracy": 95,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 65,
       "priority": 0
     },
     "thunderpunch": {
@@ -3818,6 +4742,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 75,
       "priority": 0
     },
     "thunderwave": {
@@ -3825,6 +4751,8 @@
       "category": "Status",
       "accuracy": 90,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "thunderbolt": {
@@ -3832,6 +4760,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "tickle": {
@@ -3839,6 +4769,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "tidyup": {
@@ -3846,6 +4778,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "topsyturvy": {
@@ -3853,6 +4787,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "torchsong": {
@@ -3860,6 +4796,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "torment": {
@@ -3867,6 +4805,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "toxic": {
@@ -3874,6 +4814,8 @@
       "category": "Status",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "toxicspikes": {
@@ -3881,6 +4823,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "toxicthread": {
@@ -3888,6 +4832,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "trailblaze": {
@@ -3895,6 +4841,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 50,
       "priority": 0
     },
     "transform": {
@@ -3902,6 +4850,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "triattack": {
@@ -3909,6 +4859,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "trick": {
@@ -3916,6 +4868,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "trickroom": {
@@ -3923,6 +4877,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": -7
     },
     "trickortreat": {
@@ -3930,6 +4886,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "triplearrows": {
@@ -3937,6 +4895,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "tripleaxel": {
@@ -3944,6 +4904,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 20,
       "priority": 0
     },
     "tropkick": {
@@ -3951,6 +4913,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 85,
       "priority": 0
     },
     "twinbeam": {
@@ -3958,6 +4922,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 40,
       "priority": 0
     },
     "uturn": {
@@ -3965,6 +4931,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "upperhand": {
@@ -3972,6 +4940,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 65,
       "priority": 3
     },
     "uproar": {
@@ -3979,6 +4949,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 90,
       "priority": 0
     },
     "vacuumwave": {
@@ -3986,6 +4958,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 1
     },
     "venoshock": {
@@ -3993,6 +4967,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 65,
       "priority": 0
     },
     "voltswitch": {
@@ -4000,6 +4976,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 70,
       "priority": 0
     },
     "volttackle": {
@@ -4007,6 +4985,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 120,
       "priority": 0
     },
     "waterpulse": {
@@ -4014,6 +4994,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 60,
       "priority": 0
     },
     "watershuriken": {
@@ -4021,6 +5003,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 15,
       "priority": 1
     },
     "waterspout": {
@@ -4028,6 +5012,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "waterfall": {
@@ -4035,6 +5021,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "wavecrash": {
@@ -4042,6 +5030,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 120,
       "priority": 0
     },
     "weatherball": {
@@ -4049,6 +5039,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 50,
       "priority": 0
     },
     "whirlpool": {
@@ -4056,6 +5048,8 @@
       "category": "Special",
       "accuracy": 85,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 35,
       "priority": 0
     },
     "whirlwind": {
@@ -4063,6 +5057,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": -6
     },
     "wideguard": {
@@ -4070,6 +5066,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 3
     },
     "wildcharge": {
@@ -4077,6 +5075,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 90,
       "priority": 0
     },
     "willowisp": {
@@ -4084,6 +5084,8 @@
       "category": "Status",
       "accuracy": 85,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 0,
       "priority": 0
     },
     "wish": {
@@ -4091,6 +5093,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 0,
       "priority": 0
     },
     "wonderroom": {
@@ -4098,6 +5102,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "woodhammer": {
@@ -4105,6 +5111,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 120,
       "priority": 0
     },
     "worryseed": {
@@ -4112,6 +5120,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "wrap": {
@@ -4119,6 +5129,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 20,
+      "gamePP": 20,
+      "clientPower": 15,
       "priority": 0
     },
     "xscissor": {
@@ -4126,6 +5138,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "yawn": {
@@ -4133,6 +5147,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "zapcannon": {
@@ -4140,6 +5156,8 @@
       "category": "Special",
       "accuracy": 50,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "zenheadbutt": {
@@ -4147,6 +5165,8 @@
       "category": "Physical",
       "accuracy": 90,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "zingzap": {
@@ -4154,6 +5174,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "anchorshot": {
@@ -4238,6 +5260,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "conversion2": {
@@ -4245,6 +5269,8 @@
       "category": "Status",
       "accuracy": true,
       "basePP": 30,
+      "gamePP": 20,
+      "clientPower": 0,
       "priority": 0
     },
     "crushgrip": {
@@ -4252,6 +5278,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 120,
       "priority": 0
     },
     "doodle": {
@@ -4259,6 +5287,8 @@
       "category": "Status",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 0,
       "priority": 0
     },
     "dragonenergy": {
@@ -4266,6 +5296,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 150,
       "priority": 0
     },
     "lusterpurge": {
@@ -4273,6 +5305,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 95,
       "priority": 0
     },
     "magmastorm": {
@@ -4280,6 +5314,8 @@
       "category": "Special",
       "accuracy": 75,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 100,
       "priority": 0
     },
     "mistball": {
@@ -4287,6 +5323,8 @@
       "category": "Special",
       "accuracy": 100,
       "basePP": 5,
+      "gamePP": 8,
+      "clientPower": 95,
       "priority": 0
     },
     "orderup": {
@@ -4294,6 +5332,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 10,
+      "gamePP": 12,
+      "clientPower": 80,
       "priority": 0
     },
     "powershift": {
@@ -4308,6 +5348,8 @@
       "category": "Special",
       "accuracy": 90,
       "basePP": 15,
+      "gamePP": 16,
+      "clientPower": 80,
       "priority": 0
     },
     "pound": {
@@ -4315,6 +5357,8 @@
       "category": "Physical",
       "accuracy": 100,
       "basePP": 35,
+      "gamePP": 20,
+      "clientPower": 40,
       "priority": 0
     },
     "softboiled": {

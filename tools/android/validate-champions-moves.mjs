@@ -11,7 +11,7 @@ export function validateMoveCoverage({official, generation, localization, preset
   const names = new Map(localization.filter(row => row.entityType === 'move').map(row => [normalize(row.showdownId), row]));
   const clientNames = new Map(official.entries.map(row => [row.number, row.showdownId]));
   const forms = new Map(presets.speciesForms.map(row => [normalize(row.species.showdownId), row]));
-  for (const {number, showdownId} of official.entries) {
+  for (const {number, showdownId, clientAccuracy, clientPP, clientPower} of official.entries) {
     const id = normalize(showdownId);
     const move = generation.moves.get(id);
     if (!move) errors.push(`Missing calculator move: ${showdownId}`);
@@ -21,6 +21,8 @@ export function validateMoveCoverage({official, generation, localization, preset
     if (!metadata || metadata.basePower !== move?.basePower || metadata.category !== move?.category || presets.moveTypes[id] !== move?.type) {
       errors.push(`Missing or stale UI move metadata: ${showdownId}`);
     }
+    if (!Number.isInteger(clientPP) || metadata?.gamePP !== clientPP || metadata?.clientPower !== clientPower ||
+        metadata?.accuracy !== (clientAccuracy >= 101 ? true : clientAccuracy)) errors.push(`Stale client move parameters: ${showdownId}`);
   }
   for (const client of official.forms) {
     const form = forms.get(normalize(client.showdownId));
@@ -50,11 +52,11 @@ export function validateMoveCoverage({official, generation, localization, preset
 export function loadMoveCoverageInputs() {
   const read = file => JSON.parse(fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8'));
   return {
-    official: read('src/data/damage/champions-moves.v18.json'),
+    official: read('src/data/damage/champions-moves.v20.json'),
     generation: require('../../external/smogon-damage-calc/calc/dist').Generations.get(0),
     localization: read('src/data/localization/zh-Hans.json'),
     presets: read('src/data/damage/champions-presets.json'),
-    numericMap: read('tools/team-code-resolver/data/champions-entity-map.v18.json'),
+    numericMap: read('tools/team-code-resolver/data/champions-entity-map.v20.json'),
     currentUpdate,
     selectableLearnsets: Object.fromEntries(selectableSpeciesNames.map(name => [normalize(name), selectableMoveIds(name)])),
   };

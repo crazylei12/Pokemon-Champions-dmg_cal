@@ -7,6 +7,7 @@ import {transformSync} from 'esbuild';
 
 const require = createRequire(import.meta.url);
 const snapshot = require('../src/data/damage/champions-showdown-snapshot.json');
+const client = require('../src/data/damage/champions-roster.v20.json');
 const checkout = process.argv[2];
 if (!checkout) throw new Error('Pass the reviewed Showdown checkout.');
 const baselineRevision = '3ab832905b012da47c355009e141b1660fa36808';
@@ -46,9 +47,9 @@ for (const id of snapshot.legalSpecies) {
   if (added.length || removed.length) learnsetChanges[id] = {added, removed};
 }
 const output = {schemaVersion: 1, source: snapshot.source, revision: snapshot.revision,
-  dataDate: snapshot.dataDate, baselineRevision, verifiedClientMasterDataVersion: 18,
-  pendingMasterDataVersion: 20, clientMappingVerified: false,
-  policy: 'Named Showdown metadata supplement only; verified v18 numeric maps remain unchanged pending v20 client verification.',
+  dataDate: snapshot.dataDate, baselineRevision, verifiedClientMasterDataVersion: client.masterDataVersion,
+  pendingMasterDataVersion: null, clientMappingVerified: true,
+  policy: 'Reviewed upstream change audit; current selection and numeric identity use the verified v20 client catalogs without provisional learnset deltas.',
   species, learnsetChanges};
 for (const [key, file] of [['items', 'items'], ['moves', 'moves']]) {
   const tableKey = key === 'items' ? 'Items' : 'Moves';

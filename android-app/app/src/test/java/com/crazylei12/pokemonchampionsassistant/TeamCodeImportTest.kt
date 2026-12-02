@@ -12,6 +12,23 @@ import java.time.Instant
 
 class TeamCodeImportTest {
     @Test
+    fun clientV20ImportsNewMegaFormsAbilitiesAndItems() {
+        val payload = secondOfficialPayload()
+        val teamData = payload.getJSONObject("tng")
+        val members = teamData.getJSONArray("mem")
+        members.put(0, memberRow(978, 3, 0, 320, 15, 2, 0, 0, 32, 0, 32, 406, 330, 182, 196))
+        members.put(1, memberRow(485, 1, 2, 195, 15, 2, 0, 0, 32, 0, 32, 463, 414, 182, 430))
+        members.put(2, memberRow(658, 1, 0, 210, 15, 2, 0, 0, 32, 0, 32, 56, 399, 182, 58))
+        teamData.put("itms", JSONArray().put(JSONObject().put("idx", 0).put("i", 2649))
+            .put(JSONObject().put("idx", 1).put("i", 2567)))
+        val team = loadEntityMap().mapOfficialTeam("61V6V4S9RX", payload)
+        assertEquals(listOf("Tatsugiri-Curly-Mega", "Heatran-Mega", "Greninja-Bond"), team.members.take(3).map { it.speciesId })
+        assertEquals("Special Order", team.members[0].abilityId)
+        assertEquals("Tatsugirinite", team.members[0].itemId)
+        assertEquals("Heatranite", team.members[1].itemId)
+    }
+
+    @Test
     fun clientFormCorrectionsImportPhysicalFormsInsteadOfVirtualOrReversedForms() {
         val payload = secondOfficialPayload()
         val members = payload.getJSONObject("tng").getJSONArray("mem")
@@ -94,37 +111,37 @@ class TeamCodeImportTest {
             assertTrue(error?.message.orEmpty().contains(expected))
             assertFalse(transport.requests.any { it.path == "/api/trainingcode/search" })
             val request = JSONObject(transport.requests.first().body)
-            assertEquals("1.2.2", request.getString("clV"))
-            assertEquals(18, request.getInt("mdV"))
+            assertEquals("1.3.0", request.getString("clV"))
+            assertEquals(20, request.getInt("mdV"))
         }
     }
 
     @Test
     fun retriesRejectedBundledVersionAndCachesOnlyTheSuccessfulVersion() {
-        val transport = FakeOfficialTransport(acceptedClientVersion = "1.2.3")
+        val transport = FakeOfficialTransport(acceptedClientVersion = "1.3.1")
         val store = FakeClientVersionStore()
         val resolvedVersions = mutableListOf<String>()
         val client = officialClient(
             transport = transport,
             clientVersionResolver = TeamCodeClientVersionResolver {
-                "1.2.3".also(resolvedVersions::add)
+                "1.3.1".also(resolvedVersions::add)
             },
             clientVersionStore = store,
         )
 
         assertEquals("61V6V4S9RX", client.resolve("61V6V4S9RX").code)
-        assertEquals(listOf("1.2.3"), resolvedVersions)
-        assertEquals("1.2.3", store.savedVersion)
+        assertEquals(listOf("1.3.1"), resolvedVersions)
+        assertEquals("1.3.1", store.savedVersion)
         assertEquals(
-            listOf("1.2.2", "1.2.3", "1.2.3", "1.2.3"),
+            listOf("1.3.0", "1.3.1", "1.3.1", "1.3.1"),
             transport.requests.map { JSONObject(it.body).getString("clV") },
         )
     }
 
     @Test
     fun usesCachedAcceptedVersionWithoutCallingTheRemoteResolver() {
-        val transport = FakeOfficialTransport(acceptedClientVersion = "1.2.3")
-        val store = FakeClientVersionStore(loadedVersion = "1.2.3")
+        val transport = FakeOfficialTransport(acceptedClientVersion = "1.3.1")
+        val store = FakeClientVersionStore(loadedVersion = "1.3.1")
         var resolverCalls = 0
         val client = officialClient(
             transport = transport,
@@ -137,7 +154,7 @@ class TeamCodeImportTest {
 
         assertEquals("61V6V4S9RX", client.resolve("61V6V4S9RX").code)
         assertEquals(0, resolverCalls)
-        assertEquals("1.2.3", JSONObject(transport.requests.first().body).getString("clV"))
+        assertEquals("1.3.1", JSONObject(transport.requests.first().body).getString("clV"))
     }
 
     @Test
@@ -148,17 +165,17 @@ class TeamCodeImportTest {
         val store = FakeClientVersionStore()
         val client = officialClient(
             transport = FakeOfficialTransport(
-                acceptedClientVersion = "1.2.3",
+                acceptedClientVersion = "1.3.1",
                 teamPayload = unsupported,
             ),
-            clientVersionResolver = TeamCodeClientVersionResolver { "1.2.3" },
+            clientVersionResolver = TeamCodeClientVersionResolver { "1.3.1" },
             clientVersionStore = store,
         )
 
         val error = runCatching { client.resolve("61V6V4S9RX") }.exceptionOrNull()
         assertTrue(error is TeamCodeDataException)
         assertTrue(error?.message.orEmpty().contains("不认识宝可梦形态编号"))
-        assertEquals("1.2.3", store.savedVersion)
+        assertEquals("1.3.1", store.savedVersion)
     }
 
     @Test
@@ -166,14 +183,14 @@ class TeamCodeImportTest {
         val valid = JSONObject().put("resultCount", 1).put("results", JSONArray().put(JSONObject()
             .put("trackId", 6741503079L)
             .put("bundleId", "jp.pokemon.pokemonchampions")
-            .put("version", "1.2.3")))
-        assertEquals("1.2.3", parsePokemonChampionsAppStoreVersion(valid.toString()))
+            .put("version", "1.3.1")))
+        assertEquals("1.3.1", parsePokemonChampionsAppStoreVersion(valid.toString()))
 
         val wrongBundle = JSONObject(valid.toString()).apply {
             getJSONArray("results").getJSONObject(0).put("bundleId", "example.invalid")
         }
         val malformedVersion = JSONObject(valid.toString()).apply {
-            getJSONArray("results").getJSONObject(0).put("version", "1.2.3-beta")
+            getJSONArray("results").getJSONObject(0).put("version", "1.3.1-beta")
         }
         assertTrue(runCatching { parsePokemonChampionsAppStoreVersion(wrongBundle.toString()) }.isFailure)
         assertTrue(runCatching { parsePokemonChampionsAppStoreVersion(malformedVersion.toString()) }.isFailure)
@@ -400,7 +417,7 @@ class TeamCodeImportTest {
     }
 
     private fun loadEntityMap(): TeamCodeEntityMap {
-        val relative = Path.of("tools", "team-code-resolver", "data", "champions-entity-map.v18.json")
+        val relative = Path.of("tools", "team-code-resolver", "data", "champions-entity-map.v20.json")
         val workingDirectory = Path.of(System.getProperty("user.dir")).toAbsolutePath()
         val source = generateSequence(workingDirectory) { it.parent }
             .map { it.resolve(relative) }
@@ -440,7 +457,7 @@ class TeamCodeImportTest {
     private class FakeOfficialTransport(
         private val returnMissingTeam: Boolean = false,
         private val loginError: Int = 0,
-        private val acceptedClientVersion: String = "1.2.2",
+        private val acceptedClientVersion: String = "1.3.0",
         private val teamPayload: JSONObject = secondOfficialPayload(),
     ) : OfficialTeamCodeTransport {
         val requests = mutableListOf<OfficialHttpRequest>()

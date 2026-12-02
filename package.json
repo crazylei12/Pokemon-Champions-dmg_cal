@@ -33,7 +33,7 @@
     "recognition:android:templates": "python tools/android/export-team-preview-templates.py --verify",
     "recognition:rapidocr-own-team": "node tools/recognition/extract-own-team-rapidocr.mjs",
     "team-code:assets": "node tools/team-code-resolver/generate-android-entity-map.mjs",
-    "team-code:test": "node --test tools/team-code-resolver/protocol.test.mjs"
+    "team-code:test": "node --test tools/team-code-resolver/protocol.test.mjs tools/team-code-resolver/client-v20.test.mjs"
   },
   "dependencies": {
     "sharp": "0.35.5"

@@ -15,14 +15,14 @@ for (const [sourceKey, rows] of Object.entries(snapshot.mod)) {
 }
 // The client table includes held items still marked Past by the pinned upstream
 // snapshot. Keep this verified source separate from the Showdown snapshot.
-export const officialItems = require('../src/data/damage/champions-items.v18.json');
+export const officialItems = require('../src/data/damage/champions-items.v20.json');
 for (const {showdownId} of officialItems.entries) {
   const id = showdownId.toLowerCase().replace(/[^a-z0-9]/g, '');
   mod.Items[id] = {...mod.Items[id], inherit: true, isNonstandard: null};
 }
 // Availability and exact form learnsets come from the verified client, not the
 // older upstream Past/Custom flags. Keep the pinned Showdown snapshot untouched.
-export const officialMoves = require('../src/data/damage/champions-moves.v18.json');
+export const officialMoves = require('../src/data/damage/champions-moves.v20.json');
 const moveIdByNumber = new Map();
 for (const {number, showdownId} of officialMoves.entries) {
   const move = Dex.moves.get(showdownId);
@@ -43,7 +43,7 @@ for (const form of officialMoves.forms) {
     throw new Error(`Conflicting client learnsets for shared form ${form.showdownId}`);
   }
   clientLearnsets.set(id, moves);
-  mod.Learnsets[id] = {learnset: Object.fromEntries(moves.map(move => [move, ['champions-master-data-v18']]))};
+  mod.Learnsets[id] = {learnset: Object.fromEntries(moves.map(move => [move, ['champions-master-data-v20']]))};
 }
 // Both is a calculator-only virtual form, never a client numeric identity.
 for (const id of ['aegislash', 'aegislashboth']) {
@@ -55,7 +55,7 @@ export function clientMoveIds(speciesName) {
   if (!moves?.length) throw new Error(`Missing client learnset for ${speciesName}; refresh the verified client catalog.`);
   return moves;
 }
-export const officialRoster = require('../src/data/damage/champions-roster.v18.json');
+export const officialRoster = require('../src/data/damage/champions-roster.v20.json');
 const clientSpecies = new Map();
 for (const row of officialRoster.forms) {
   const id = normalize(row.showdownId);

@@ -297,11 +297,11 @@ internal class TeamCodeEntityMap private constructor(
             } catch (error: Exception) {
                 throw TeamCodeDataException("内置队伍码数据格式无效", error)
             }
-            if (root.optInt("schemaVersion") != 1 || root.optInt("masterDataVersion") != 18) {
+            if (root.optInt("schemaVersion") != 1 || root.optInt("masterDataVersion") != 20) {
                 throw TeamCodeDataException("内置队伍码数据版本不受支持")
             }
             val species = root.requiredStringMap("species")
-            if (species.size != 396) throw TeamCodeDataException("内置队伍码形态数据不完整")
+            if (species.size != 428) throw TeamCodeDataException("内置队伍码形态数据不完整")
             val naturesJson = root.optJSONArray("natures")
                 ?: throw TeamCodeDataException("内置队伍码数据缺少性格表")
             val natures = (0 until naturesJson.length()).map { index ->
@@ -310,7 +310,7 @@ internal class TeamCodeEntityMap private constructor(
             }
             if (natures.size != 25) throw TeamCodeDataException("内置队伍码性格表不完整")
             return TeamCodeEntityMap(
-                masterDataVersion = 18,
+                masterDataVersion = 20,
                 species = species,
                 moves = root.requiredIntStringMap("moves"),
                 abilities = root.requiredIntStringMap("abilities"),
@@ -745,11 +745,11 @@ private fun md5(value: String): String = MessageDigest.getInstance("MD5")
     .joinToString("") { "%02x".format(it.toInt() and 0xff) }
 
 private const val OFFICIAL_ORIGIN = "https://api.app.pokemonchampions.jp"
-private const val OFFICIAL_CLIENT_VERSION = "1.2.2"
+private const val OFFICIAL_CLIENT_VERSION = "1.3.0"
 private const val OFFICIAL_UNITY_VERSION = "6000.0.74f1"
 private const val OFFICIAL_USER_AGENT = "UnityPlayer/6000.0.74f1 (UnityWebRequest/1.0, libcurl/8.10.1-DEV)"
 private const val OFFICIAL_ASNV = "1ASz1456308236"
-private const val TEAM_CODE_ENTITY_MAP_ASSET = "team-code/champions-entity-map.v18.json"
+private const val TEAM_CODE_ENTITY_MAP_ASSET = "team-code/champions-entity-map.v20.json"
 private const val MAX_OFFICIAL_RESPONSE_BYTES = 2 * 1024 * 1024
 private const val ALNUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
 private val OFFICIAL_PATHS = setOf("/auth/get-token", "/auth/login", "/api/trainingcode/search")

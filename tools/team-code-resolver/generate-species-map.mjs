@@ -10,7 +10,7 @@ const outputPath = process.argv[3] || path.join(
   "tools",
   "team-code-resolver",
   "data",
-  "champions-species-forms.v18.json",
+  "champions-species-forms.v20.json",
 );
 
 if (!personalPath) {
@@ -25,6 +25,14 @@ const TYPE_NAMES = [
 // These rows are intentionally explicit: their game forms have identical battle
 // data, so stats, typing, and abilities cannot distinguish them.
 const IDENTICAL_FORM_OVERRIDES = {
+  "658:1": "Greninja-Bond",
+  // Client form labels ZKN_FORM_978_000..005 and merge_fo 0/1/2.
+  "978:0": "Tatsugiri",
+  "978:1": "Tatsugiri-Droopy",
+  "978:2": "Tatsugiri-Stretchy",
+  "978:3": "Tatsugiri-Curly-Mega",
+  "978:4": "Tatsugiri-Droopy-Mega",
+  "978:5": "Tatsugiri-Stretchy-Mega",
   "931:0": "Squawkabilly",
   "931:1": "Squawkabilly-Blue",
   "931:2": "Squawkabilly-Yellow",
@@ -81,6 +89,7 @@ const entries = personalRows.map((row) => {
   const override = IDENTICAL_FORM_OVERRIDES[key];
   const matches = findMatches(row, dexSpecies);
   const speciesId = override || (matches.length === 1 ? matches[0].name : undefined);
+  if (override && !findMatches(row, [Dex.species.get(override)]).length) throw new Error(`Explicit form override disagrees with client parameters: ${key} ${override}`);
   if (!speciesId) {
     throw new Error(`${key} did not map uniquely: ${matches.map((entry) => entry.name).join(", ") || "none"}`);
   }
@@ -96,10 +105,10 @@ const duplicateKeys = entries.filter((entry, index) =>
   ) !== index
 );
 if (duplicateKeys.length) throw new Error(`Duplicate game form keys: ${JSON.stringify(duplicateKeys)}`);
-if (entries.length !== 396) throw new Error(`Expected 396 Champions form rows, found ${entries.length}`);
+if (entries.length !== 428) throw new Error(`Expected 428 Champions form rows, found ${entries.length}`);
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-fs.writeFileSync(outputPath, `${JSON.stringify({ schemaVersion: 1, masterDataVersion: 18, entries }, null, 2)}\n`);
+fs.writeFileSync(outputPath, `${JSON.stringify({ schemaVersion: 1, masterDataVersion: 20, entries }, null, 2)}\n`);
 process.stdout.write(`Wrote ${entries.length} form mappings to ${outputPath}\n`);
 
 function findMatches(row, candidates) {

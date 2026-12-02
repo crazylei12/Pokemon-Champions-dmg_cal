@@ -1,0 +1,29 @@
+{
+  "masterDataVersion": 20,
+  "clientVersion": "1.3.0",
+  "clientVersionCode": 4101,
+  "capturedOn": "2026-12-02",
+  "sha256": {
+    "MdListMeta": "1502d751b95952b9f1b8b158bafaa3c73acb5fc9404083ff730a4d3629fdd6f5",
+    "personal.json": "eca82f976ba47b117a2441fa5bb86a91f1d0d53334bd9e04b55552cff5b8ae76",
+    "waza.json": "5f4a56717f0127103754fcffdf9e22e4fca26c45df514d4dcb454c8647e4bf94",
+    "tokusei.json": "95b6c2a411c9d39448edd51e63980b52b5e5c8781e9fd87a9e0200e20b1e6337",
+    "item.json": "ea2e80d45c955a02275250ff60e493c575332bc14dbf742bda728d7271215b47",
+    "waza_learn.json": "ab2126ede79595ec9b5a4c0b508b39f408fb9ce1aa3696182cf1d9000e16d30d",
+    "seikaku.json": "693fdf1caf478332247084550cc824a86568c0a0e1f0cee6943f7188299d7614",
+    "type.json": "680cc5a1086f571e2f249366ac36b0cf3bb1b6f22eab090c0238cb9c07560672"
+  },
+  "coverage": {
+    "species": 428,
+    "moves": 536,
+    "abilities": 228,
+    "items": 178,
+    "availableMoves": 522,
+    "learnsetForms": 428,
+    "assignedAbilities": 228,
+    "natures": 25,
+    "battleTypes": 18
+  },
+  "scope": "All official form rows and available moves; compatible historical numeric IDs retained. Unknown IDs are rejected.",
+  "onlineLookupVerified": false
+}

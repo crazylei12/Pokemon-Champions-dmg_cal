@@ -14,8 +14,8 @@ import { createEntityMapAsset, entityMapMetadata, resolveSpecies, resolveMove, r
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 
-test("v18 numeric mapping stays pinned when calculator resources change", () => {
-  assert.deepEqual(entityMapMetadata, {masterDataVersion: 18, speciesForms: 396, moves: 526, abilities: 216, items: 166});
+test("v20 numeric mapping stays pinned when calculator resources change", () => {
+  assert.deepEqual(entityMapMetadata, {masterDataVersion: 20, speciesForms: 428, moves: 536, abilities: 228, items: 178});
   for (const resolve of [resolveSpecies, resolveMove, resolveAbility, resolveItem]) {
     assert.throws(() => resolve(999999, 0), /Unknown Champions/);
   }
@@ -94,15 +94,15 @@ test("maps the first verified public team response without code-specific branche
 });
 
 test("covers every official master-data species form instead of sample-code exceptions", () => {
-  assert.equal(entityMapMetadata.masterDataVersion, 18);
-  assert.equal(entityMapMetadata.speciesForms, 396);
+  assert.equal(entityMapMetadata.masterDataVersion, 20);
+  assert.equal(entityMapMetadata.speciesForms, 428);
   assert.equal(resolveSpecies(3, 1), "Venusaur-Mega");
   assert.equal(resolveSpecies(479, 1), "Rotom-Heat");
   assert.equal(resolveSpecies(666, 18), "Vivillon-Fancy");
   assert.equal(resolveSpecies(678, 2), "Meowstic-M-Mega");
   assert.equal(resolveSpecies(1013, 1), "Sinistcha-Masterpiece");
   assert.deepEqual(
-    JSON.parse(fs.readFileSync(path.join(directory, "data", "champions-entity-map.v18.json"), "utf8")),
+    JSON.parse(fs.readFileSync(path.join(directory, "data", "champions-entity-map.v20.json"), "utf8")),
     createEntityMapAsset(),
   );
 });

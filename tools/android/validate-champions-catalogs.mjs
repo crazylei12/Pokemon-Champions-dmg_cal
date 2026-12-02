@@ -79,8 +79,8 @@ export function validateCatalogCoverage(input) {
     }
   }
   if (currentUpdate) {
-    if (currentUpdate.clientMappingVerified !== false || currentUpdate.verifiedClientMasterDataVersion !== numericMap.masterDataVersion) errors.push('Unverified upstream data mislabeled as client numeric data');
-    if (presets.upstreamUpdate?.revision !== currentUpdate.revision || presets.upstreamUpdate?.clientMappingVerified !== false) errors.push('Stale upstream source metadata');
+    if (!currentUpdate.clientMappingVerified || currentUpdate.pendingMasterDataVersion !== null || currentUpdate.verifiedClientMasterDataVersion !== numericMap.masterDataVersion) errors.push('Unverified upstream data mislabeled as client numeric data');
+    if (presets.upstreamUpdate?.revision !== currentUpdate.revision || presets.upstreamUpdate?.clientMappingVerified !== currentUpdate.clientMappingVerified) errors.push('Stale upstream source metadata');
     for (const row of currentUpdate.species) {
       const id = normalize(row.showdownId), species = generation.species.get(id), form = forms.get(id);
       localized('species', row.showdownId);
@@ -140,8 +140,8 @@ export function loadCatalogCoverageInputs() {
   const metadata = read('src/data/recognition/android/team-preview-templates-v2.json');
   return {
     ...loadMoveCoverageInputs(),
-    roster: read('src/data/damage/champions-roster.v18.json'),
-    items: read('src/data/damage/champions-items.v18.json'),
+    roster: read('src/data/damage/champions-roster.v20.json'),
+    items: read('src/data/damage/champions-items.v20.json'),
     icons: read('src/data/pokemon-icons/catalog.pokeapi-composite.json'),
     templates: readTemplateCatalog(fs.readFileSync(new URL('../../src/data/recognition/android/team-preview-templates-v2.bin', import.meta.url)), metadata),
   };

@@ -6,13 +6,13 @@ import {championsDex} from '../champions-data.mjs';
 
 const require = createRequire(import.meta.url);
 const root = new URL('../../', import.meta.url);
-const provenance = require('./data/champions-master-data.v18.provenance.json');
-const forms = require('./data/champions-species-forms.v18.json');
-const corrections = require('./data/champions-form-corrections.v18.json');
-const mapUrl = new URL('tools/team-code-resolver/data/champions-entity-map.v18.json', root);
+const provenance = require('./data/champions-master-data.v20.provenance.json');
+const forms = require('./data/champions-species-forms.v20.json');
+const corrections = require('./data/champions-form-corrections.v20.json');
+const mapUrl = new URL('tools/team-code-resolver/data/champions-entity-map.v20.json', root);
 const map = JSON.parse(fs.readFileSync(mapUrl, 'utf8'));
-if (!process.argv[2]) throw new Error('Pass the verified v18 client master-data directory.');
-if ([provenance, forms, corrections, map].some(row => row.masterDataVersion !== 18)) throw new Error('Mismatched client versions.');
+if (!process.argv[2]) throw new Error('Pass the verified v20 client master-data directory.');
+if ([provenance, forms, corrections, map].some(row => row.masterDataVersion !== 20)) throw new Error('Mismatched client versions.');
 function readVerified(name) {
   const bytes = fs.readFileSync(path.join(process.argv[2], name));
   if (createHash('sha256').update(bytes).digest('hex') !== provenance.sha256[name]) throw new Error(`Client hash mismatch: ${name}`);
@@ -38,7 +38,7 @@ const entries = personal.map(row => {
   if (!showdownId || row.is_valid !== '1') throw new Error(`Missing or invalid client form ${key}`);
   const previous = map.species[key];
   const correction = corrections.entries[key];
-  if (previous !== showdownId && !(correction?.before === previous && correction.after === showdownId)) {
+  if (previous && previous !== showdownId && !(correction?.before === previous && correction.after === showdownId)) {
     throw new Error(`Undocumented numeric form change: ${key} ${previous} -> ${showdownId}`);
   }
   return {
@@ -50,13 +50,13 @@ const entries = personal.map(row => {
   };
 }).sort((a, b) => a.clientFormId.localeCompare(b.clientFormId));
 const roster = {
-  schemaVersion: 1, masterDataVersion: 18, clientVersion: provenance.clientVersion,
+  schemaVersion: 1, masterDataVersion: 20, clientVersion: provenance.clientVersion,
   sourceSha256: {personal: provenance.sha256['personal.json'], abilities: provenance.sha256['tokusei.json']},
   abilityPolicy: 'All distinct ability IDs actually assigned in the client personal table; dormant tokusei rows are not selectable abilities.',
   abilities, forms: entries,
 };
 for (const {number, showdownId} of abilities) map.abilities[number] = showdownId;
 map.species = Object.fromEntries(forms.entries.map(row => [`${row.pokemonNumber}:${row.formNumber}`, row.speciesId]));
-fs.writeFileSync(new URL('src/data/damage/champions-roster.v18.json', root), `${JSON.stringify(roster, null, 2)}\n`);
+fs.writeFileSync(new URL('src/data/damage/champions-roster.v20.json', root), `${JSON.stringify(roster, null, 2)}\n`);
 fs.writeFileSync(mapUrl, `${JSON.stringify(map)}\n`);
 console.log(`Verified ${abilities.length} assigned abilities and ${entries.length} exact client forms.`);

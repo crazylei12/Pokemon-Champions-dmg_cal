@@ -15,7 +15,7 @@ vm.runInNewContext(fs.readFileSync(new URL('../../android-app/app/src/main/asset
 const engine = context.window.PokemonChampionsDamageEngine;
 test('all client entity catalogs, form parameters, presets and recognition identities are complete', () => {
   assert.deepEqual(validateCatalogCoverage(loadCatalogCoverageInputs()), {
-    availableMoves: 512, clientForms: 396, assignedAbilities: 215, items: 166,
+    availableMoves: 522, clientForms: 428, assignedAbilities: 228, items: 178,
     natures: 25, battleTypes: 18, iconSpecies: 391,
   });
 });
@@ -43,8 +43,8 @@ test('catalog guards reject missing abilities/items/icons and stale form paramet
   templates[0].displayName = '过期名称';
   assert.throws(() => validateCatalogCoverage({...input, templates}), /Stale recognition label/);
 });
-test('all 512 client moves and all 396 client forms survive the entire generated data pipeline', () => {
-  assert.deepEqual(validateMoveCoverage(loadMoveCoverageInputs()), {availableMoves: 512, clientForms: 396});
+test('all 522 client moves and all 428 client forms survive the entire generated data pipeline', () => {
+  assert.deepEqual(validateMoveCoverage(loadMoveCoverageInputs()), {availableMoves: 522, clientForms: 428});
 });
 
 test('coverage validation detects upstream filtering, missing names, missing IDs and incorrect form pools', () => {
@@ -77,10 +77,10 @@ test('exact client form pools preserve female Mega Meowstic and Hangry Morpeko d
   assert.ok(!moves('Pikachu').has('Spark'), 'Client available=0 moves must not leak from raw learnsets');
   assert.ok(moves('Baxcalibur-Mega').has('Glaive Rush'));
 });
-test('all 166 client v18 items reach calculator, Chinese selection/OCR and team-code mapping', () => {
+test('all 178 client v20 items reach calculator, Chinese selection/OCR and team-code mapping', () => {
   const names = new Map(require('../../src/data/localization/zh-Hans.json')
     .filter(row => row.entityType === 'item').map(row => [row.showdownId, row]));
-  assert.equal(officialItems.entries.length, 166);
+  assert.equal(officialItems.entries.length, 178);
   for (const {number, showdownId} of officialItems.entries) {
     const item = championsDex.items.get(showdownId);
     assert.equal(item.exists, true, showdownId);

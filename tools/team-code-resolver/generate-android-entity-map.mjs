@@ -9,11 +9,11 @@ const outputPath = path.join(
   "tools",
   "team-code-resolver",
   "data",
-  "champions-entity-map.v18.json",
+  "champions-entity-map.v20.json",
 );
 const asset = createEntityMapAsset();
 
-if (asset.masterDataVersion !== 18 || Object.keys(asset.species).length !== 396) {
+if (asset.masterDataVersion !== 20 || Object.keys(asset.species).length !== 428) {
   throw new Error(`Unexpected entity-map coverage: ${JSON.stringify(entityMapMetadata)}`);
 }
 
