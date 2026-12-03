@@ -2,6 +2,8 @@
 
 ## 设备接入后的 v20 核对结果（当前状态）
 
+2026-12-03 的后续资源来源锁、推荐配置与图标维护见 [后续记录](game_resource_update_2026-12-03_zh.md)；本文保留 12 月 2 日同步过程与设备验收结果。
+
 手机 `6465e08` 的游戏为 1.3.0（4101）。已取得并核对 Master Data v20 的 personal、waza、waza_learn、tokusei、item、seikaku、type、text_join；原始表只保留在仓库外，八表 SHA-256 记录在 `tools/team-code-resolver/data/champions-master-data.v20.provenance.json`。
 
 - 已新增独立 v20 版本化目录和数字映射，保留 v18 文件及其既有编号含义：428 个形态、522 个当前开放招式、228 个特性编号、178 个道具、25 个性格、18 种对战属性。招式映射含历史兼容项，共 536 个编号。
@@ -70,12 +72,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/android/run-gradle.ps1
 
 补充表以其 `baselineRevision` 为增量起点，保留旧客户端的精确形态差异。以后取得 v20 客户端完整表时，应重新生成和审计版本化客户端表，消除已被客户端证实的补充项，而不是把 v20 内容写进 v18 文件。
 
-## 待设备接入后继续
+## 第一阶段原待办及当前剩余验收
 
-1. 取得 v20 的 personal、waza、waza_learn、tokusei、item 全表及来源哈希，核对性格、属性、中文显示名和新增数字 ID。
+1. **全表核对已完成**：v20 的 personal、waza、waza_learn、tokusei、item、seikaku、type、text_join 八表、来源哈希及数字 ID 已核对；不再列为待获取数据。Special Order 的游戏内中文显示/OCR仍需独立验收。
 2. 用有效旧码、新实体码完成实际协议、六成员解析、保存及重新读取验收。
 3. 核查新版队伍预览 UI/ROI，采集新实体与共享图形态的普通/闪光样本并重新评估识别。
-4. 对上述新机制逐项验证；随后再按单独的发版请求构建和安装 APK。
+4. 对上述新机制逐项验证；按单独发版请求构建和安装正式 APK。此前隔离 QA 调试包已构建并安装，不代表正式发布或上述设备验收通过。
 
 ## 本地验证结果
 

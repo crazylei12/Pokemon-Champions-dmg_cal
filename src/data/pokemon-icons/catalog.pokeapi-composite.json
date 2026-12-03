@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T12:37:46.934Z",
+  "generatedAt": "2026-12-03T01:27:09.550Z",
   "sourceId": "pokeapi-composite",
   "selectedSource": "pokeapi-composite",
   "summary": "Use 52poke and Bulbagarden Pokemon Champions menu sprites for regular team-preview templates, Bulbagarden shiny menu sprites for shiny variants, then PokeAPI fallbacks and user-labeled local templates.",
@@ -6268,7 +6268,7 @@
         "nominalWidth": 128,
         "nominalHeight": 128,
         "remotePath": "File:Champions_0485-Mega_Sprite.png",
-        "remoteUrl": "https://media.52poke.com/wiki/4/4a/Champions_0485-Mega_Sprite.png",
+        "remoteUrl": "https://media.52poke.com/wiki/8/85/Champions_0485M_Sprite.png",
         "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-sprites/Champions_0485-Mega_Sprite.png"
       },
       "iconVariants": [
@@ -6282,7 +6282,7 @@
           "nominalWidth": 128,
           "nominalHeight": 128,
           "remotePath": "File:Champions_0485-Mega_s_Sprite.png",
-          "remoteUrl": "https://media.52poke.com/wiki/c/ca/Champions_0485-Mega_s_Sprite.png",
+          "remoteUrl": "https://media.52poke.com/wiki/b/bd/Champions_0485M_s_Sprite.png",
           "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-shiny-sprites/Champions_0485-Mega_s_Sprite.png"
         }
       ]
@@ -7220,7 +7220,7 @@
         "nominalWidth": 128,
         "nominalHeight": 128,
         "remotePath": "File:Champions_0380-Mega_Sprite.png",
-        "remoteUrl": "https://media.52poke.com/wiki/6/6a/Champions_0380-Mega_Sprite.png",
+        "remoteUrl": "https://media.52poke.com/wiki/b/bc/Champions_0380M_Sprite.png",
         "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-sprites/Champions_0380-Mega_Sprite.png"
       },
       "iconVariants": [
@@ -7234,7 +7234,7 @@
           "nominalWidth": 128,
           "nominalHeight": 128,
           "remotePath": "File:Champions_0380-Mega_s_Sprite.png",
-          "remoteUrl": "https://media.52poke.com/wiki/7/7a/Champions_0380-Mega_s_Sprite.png",
+          "remoteUrl": "https://media.52poke.com/wiki/2/2a/Champions_0380M_s_Sprite.png",
           "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-shiny-sprites/Champions_0380-Mega_s_Sprite.png"
         }
       ]
@@ -7296,7 +7296,7 @@
         "nominalWidth": 128,
         "nominalHeight": 128,
         "remotePath": "File:Champions_0381-Mega_Sprite.png",
-        "remoteUrl": "https://media.52poke.com/wiki/a/a1/Champions_0381-Mega_Sprite.png",
+        "remoteUrl": "https://media.52poke.com/wiki/8/80/Champions_0381M_Sprite.png",
         "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-sprites/Champions_0381-Mega_Sprite.png"
       },
       "iconVariants": [
@@ -7310,7 +7310,7 @@
           "nominalWidth": 128,
           "nominalHeight": 128,
           "remotePath": "File:Champions_0381-Mega_s_Sprite.png",
-          "remoteUrl": "https://media.52poke.com/wiki/e/e7/Champions_0381-Mega_s_Sprite.png",
+          "remoteUrl": "https://media.52poke.com/wiki/6/6f/Champions_0381M_s_Sprite.png",
           "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-shiny-sprites/Champions_0381-Mega_s_Sprite.png"
         }
       ]
@@ -9847,28 +9847,28 @@
       },
       "icon": {
         "status": "remote_available",
-        "sourceId": "pokeapi-gen9-scarlet-violet",
-        "role": "fallback_sprite",
-        "matchSuitability": "usable_for_feature_matching_or_confirmation",
-        "nominalWidth": 256,
-        "nominalHeight": 256,
-        "remotePath": "sprites/pokemon/versions/generation-ix/scarlet-violet/474.webp",
-        "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-ix/scarlet-violet/474.webp",
-        "localPath": "src/data/pokemon-icons/assets/pokeapi-gen9-scarlet-violet/474.webp"
+        "sourceId": "wiki52poke-champions-sprites",
+        "role": "champions_sprite",
+        "matchSuitability": "best_for_pokemon_champions_team_preview",
+        "nominalWidth": 128,
+        "nominalHeight": 128,
+        "remotePath": "File:Champions_0474_Sprite.png",
+        "remoteUrl": "https://media.52poke.com/wiki/4/42/Champions_0474_Sprite.png",
+        "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-sprites/Champions_0474_Sprite.png"
       },
       "iconVariants": [
         {
           "variantId": "shiny",
           "isShiny": true,
           "status": "remote_available",
-          "sourceId": "pokeapi-home-shiny",
-          "role": "shiny_fallback_artwork",
-          "matchSuitability": "shiny_visual_fallback_or_confirmation",
-          "nominalWidth": 512,
-          "nominalHeight": 512,
-          "remotePath": "sprites/pokemon/other/home/shiny/474.png",
-          "remoteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/474.png",
-          "localPath": "src/data/pokemon-icons/assets/pokeapi-home-shiny/474.png"
+          "sourceId": "wiki52poke-champions-shiny-sprites",
+          "role": "champions_sprite",
+          "matchSuitability": "best_for_pokemon_champions_team_preview",
+          "nominalWidth": 128,
+          "nominalHeight": 128,
+          "remotePath": "File:Champions_0474_s_Sprite.png",
+          "remoteUrl": "https://media.52poke.com/wiki/c/c3/Champions_0474_s_Sprite.png",
+          "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-shiny-sprites/Champions_0474_s_Sprite.png"
         }
       ]
     },
@@ -13129,7 +13129,7 @@
         "nominalWidth": 128,
         "nominalHeight": 128,
         "remotePath": "File:Champions_0978-Mega_Sprite.png",
-        "remoteUrl": "https://media.52poke.com/wiki/2/28/Champions_0978-Mega_Sprite.png",
+        "remoteUrl": "https://media.52poke.com/wiki/b/b0/Champions_0978M_Sprite.png",
         "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-sprites/Champions_0978-Mega_Sprite.png"
       },
       "iconVariants": [
@@ -13143,7 +13143,7 @@
           "nominalWidth": 128,
           "nominalHeight": 128,
           "remotePath": "File:Champions_0978-Mega_s_Sprite.png",
-          "remoteUrl": "https://media.52poke.com/wiki/6/6a/Champions_0978-Mega_s_Sprite.png",
+          "remoteUrl": "https://media.52poke.com/wiki/0/03/Champions_0978M_s_Sprite.png",
           "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-shiny-sprites/Champions_0978-Mega_s_Sprite.png"
         }
       ]
@@ -13167,7 +13167,7 @@
         "nominalWidth": 128,
         "nominalHeight": 128,
         "remotePath": "File:Champions_0978-Droopy_Sprite.png",
-        "remoteUrl": "https://media.52poke.com/wiki/c/c3/Champions_0978-Droopy_Sprite.png",
+        "remoteUrl": "https://media.52poke.com/wiki/e/ef/Champions_0978D_Sprite.png",
         "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-sprites/Champions_0978-Droopy_Sprite.png"
       },
       "iconVariants": [
@@ -13181,7 +13181,7 @@
           "nominalWidth": 128,
           "nominalHeight": 128,
           "remotePath": "File:Champions_0978-Droopy_s_Sprite.png",
-          "remoteUrl": "https://media.52poke.com/wiki/2/26/Champions_0978-Droopy_s_Sprite.png",
+          "remoteUrl": "https://media.52poke.com/wiki/8/84/Champions_0978D_s_Sprite.png",
           "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-shiny-sprites/Champions_0978-Droopy_s_Sprite.png"
         }
       ]
@@ -13205,7 +13205,7 @@
         "nominalWidth": 128,
         "nominalHeight": 128,
         "remotePath": "File:Champions_0978-Mega_Sprite.png",
-        "remoteUrl": "https://media.52poke.com/wiki/2/28/Champions_0978-Mega_Sprite.png",
+        "remoteUrl": "https://media.52poke.com/wiki/b/b0/Champions_0978M_Sprite.png",
         "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-sprites/Champions_0978-Mega_Sprite.png"
       },
       "iconVariants": [
@@ -13219,7 +13219,7 @@
           "nominalWidth": 128,
           "nominalHeight": 128,
           "remotePath": "File:Champions_0978-Mega_s_Sprite.png",
-          "remoteUrl": "https://media.52poke.com/wiki/6/6a/Champions_0978-Mega_s_Sprite.png",
+          "remoteUrl": "https://media.52poke.com/wiki/0/03/Champions_0978M_s_Sprite.png",
           "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-shiny-sprites/Champions_0978-Mega_s_Sprite.png"
         }
       ]
@@ -13243,7 +13243,7 @@
         "nominalWidth": 128,
         "nominalHeight": 128,
         "remotePath": "File:Champions_0978-Stretchy_Sprite.png",
-        "remoteUrl": "https://media.52poke.com/wiki/7/70/Champions_0978-Stretchy_Sprite.png",
+        "remoteUrl": "https://media.52poke.com/wiki/8/80/Champions_0978S_Sprite.png",
         "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-sprites/Champions_0978-Stretchy_Sprite.png"
       },
       "iconVariants": [
@@ -13257,7 +13257,7 @@
           "nominalWidth": 128,
           "nominalHeight": 128,
           "remotePath": "File:Champions_0978-Stretchy_s_Sprite.png",
-          "remoteUrl": "https://media.52poke.com/wiki/f/fc/Champions_0978-Stretchy_s_Sprite.png",
+          "remoteUrl": "https://media.52poke.com/wiki/1/1c/Champions_0978S_s_Sprite.png",
           "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-shiny-sprites/Champions_0978-Stretchy_s_Sprite.png"
         }
       ]
@@ -13281,7 +13281,7 @@
         "nominalWidth": 128,
         "nominalHeight": 128,
         "remotePath": "File:Champions_0978-Mega_Sprite.png",
-        "remoteUrl": "https://media.52poke.com/wiki/2/28/Champions_0978-Mega_Sprite.png",
+        "remoteUrl": "https://media.52poke.com/wiki/b/b0/Champions_0978M_Sprite.png",
         "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-sprites/Champions_0978-Mega_Sprite.png"
       },
       "iconVariants": [
@@ -13295,7 +13295,7 @@
           "nominalWidth": 128,
           "nominalHeight": 128,
           "remotePath": "File:Champions_0978-Mega_s_Sprite.png",
-          "remoteUrl": "https://media.52poke.com/wiki/6/6a/Champions_0978-Mega_s_Sprite.png",
+          "remoteUrl": "https://media.52poke.com/wiki/0/03/Champions_0978M_s_Sprite.png",
           "localPath": "src/data/pokemon-icons/assets/wiki52poke-champions-shiny-sprites/Champions_0978-Mega_s_Sprite.png"
         }
       ]

@@ -49,13 +49,13 @@
   },
   "binary": {
     "path": "src/data/recognition/android/team-preview-templates-v2.bin",
-    "bytes": 14180993,
-    "sha256": "0e1e5c30190d600df285bd4251d210fb340752396e96ff8bcc1ed3f8a6a125f4"
+    "bytes": 14181009,
+    "sha256": "cd3dd1dea74aae3e6da0a62a60f02ea3e9dde0943ced5190e9d87710af0302f0"
   },
   "verification": null,
   "catalogRefresh": {
     "method": "REBUILD_CATALOG_PRESERVE_COMPILED_LABELED_RECORDS",
-    "sourceBinarySha256": "956ec142aa40982fc2811341648fa29ac5b60506153cb6cbc287921e214c310b",
+    "sourceBinarySha256": "0e1e5c30190d600df285bd4251d210fb340752396e96ff8bcc1ed3f8a6a125f4",
     "retainedLabeledRecords": 366,
     "coveredCatalogSpecies": 391,
     "previousCorpusVerification": {

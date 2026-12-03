@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "dataDate": "2026-12-02",
   "source": "https://github.com/smogon/pokemon-showdown",
-  "revision": "fa76963dc18f29769c412915476caec2864aff5a",
+  "revision": "3d2b7c4d040a68d4c7790ba594699fa02ccbf070",
   "basePackages": "0.11.0",
   "legalSpecies": [
     "abomasnow",
@@ -580,7 +580,9 @@
     "Abilities": {
       "flashfire": {
         "inherit": true,
-        "condition": {}
+        "condition": {
+          "inherit": true
+        }
       },
       "healer": {
         "inherit": true
@@ -15842,6 +15844,7 @@
           ]
         }
       },
+      "greninjabond": {},
       "slurpuff": {
         "learnset": {
           "afteryou": [
@@ -17203,7 +17206,8 @@
             "9M"
           ]
         }
-      }
+      },
+      "tatsugiristretchy": {}
     },
     "Pokedex": {
       "abomasnow": {

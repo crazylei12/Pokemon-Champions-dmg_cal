@@ -35,7 +35,7 @@
 - 导出任何实体缺少中文即失败；本地化生成遇到未明确翻译的形态 fallback 即失败；校验中文名称中残留英文后缀及图标、识别标签过期。
 - `sync-catalog-labels.mjs` 只改识别记录的显示名称，不改编号、顺序、来源或图像特征。
 
-当前 v18 重建顺序（`<client-dir>` 为仓库外的已验证导出）：
+以下为 2026-09-15 当时的 v18 重建顺序（历史记录；当前 v20 基线和重建入口见 [版本更新流程](pokemon_icon_season_update_zh.md)，不要据此切回旧表；`<client-dir>` 为仓库外的已验证导出）：
 
 ```powershell
 node tools/team-code-resolver/generate-species-map.mjs <client-dir>/personal.json

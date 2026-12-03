@@ -10,7 +10,28 @@ test('December data uses the reviewed Showdown revision and updated package base
   const snapshot = read('src/data/damage/champions-showdown-snapshot.json');
   assert.equal(snapshot.dataDate, '2026-12-02');
   assert.equal(snapshot.basePackages, '0.11.0');
-  assert.equal(snapshot.revision, 'fa76963dc18f29769c412915476caec2864aff5a');
+  assert.equal(snapshot.revision, '3d2b7c4d040a68d4c7790ba594699fa02ccbf070');
+});
+
+test('December refresh replaces both Porygon-Z fallback images with Champions sprites', () => {
+  const catalog = read('src/data/pokemon-icons/catalog.pokeapi-composite.json');
+  const coverage = read('src/data/pokemon-icons/coverage.pokeapi-composite.json');
+  const row = catalog.entries.find(x => x.showdownId === 'Porygon-Z');
+  assert.equal(row.icon.sourceId, 'wiki52poke-champions-sprites');
+  assert.match(row.icon.remoteUrl, /Champions_0474_Sprite\.png$/);
+  assert.equal(row.iconVariants[0].sourceId, 'wiki52poke-champions-shiny-sprites');
+  assert.match(row.iconVariants[0].remoteUrl, /Champions_0474_s_Sprite\.png$/);
+  assert.match(row.icon.localPath, /wiki52poke-champions-sprites\/Champions_0474_Sprite\.png$/);
+  assert.match(row.iconVariants[0].localPath, /wiki52poke-champions-shiny-sprites\/Champions_0474_s_Sprite\.png$/);
+  assert.equal(coverage.fallbackUsed.some(x => x.showdownId === 'Porygon-Z'), false);
+});
+
+test('December refresh exports the reviewed upstream recommendation set', () => {
+  const presets = read('src/data/damage/champions-presets.json');
+  assert.equal(presets.profileCount, 449);
+  assert.equal(presets.upstreamUpdate.revision, '3d2b7c4d040a68d4c7790ba594699fa02ccbf070');
+  assert.equal(presets.learnsetClientCatalog.masterDataVersion, 20);
+  assert.equal(presets.learnsetClientCatalog.forms, 428);
 });
 
 test('new identities use verified v20 client numeric mappings', async () => {

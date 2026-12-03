@@ -14,7 +14,7 @@ The project MIT License applies only to material the project copyright holder ha
 
 - Upstream: <https://github.com/smogon/damage-calc>
 - Location: `external/smogon-damage-calc/` Git submodule
-- Pinned revision: `a47b552c30c132c692c57e848691ffebaf17639b`
+- Pinned revision: `eb9c8c198f731a7ba12f1a2d0453d23e03b0869f`
 - License: MIT
 - License copy: `third_party/licenses/smogon-damage-calc-MIT.txt`
 
@@ -32,7 +32,7 @@ The generated `android-app/app/src/main/assets/damage-engine.js` bundle and the 
 
 ## Pokémon Showdown Champions supplement
 
-The Champions December data supplements in `src/data/damage/champions-showdown-snapshot.json` and `src/data/damage/champions-upstream-update.json` are derived directly from Pokémon Showdown (<https://github.com/smogon/pokemon-showdown>), revision `fa76963dc18f29769c412915476caec2864aff5a`, under the MIT license. Its license is retained in `third_party/licenses/pokemon-showdown-MIT.txt`. `tools/generate-champions-snapshot.mjs` records the source revision and regenerates metadata and learnset differences against the pinned @pkmn packages. Simulator event functions are not copied into these metadata snapshots. `tools/android/prepare-champions-calc.mjs` applies the supplements only to generated Champions calculator data; the upstream submodule source remains untouched. Named upstream additions do not assert verification of new client numeric IDs.
+The Champions December data supplements in `src/data/damage/champions-showdown-snapshot.json` and `src/data/damage/champions-upstream-update.json` are derived directly from Pokémon Showdown (<https://github.com/smogon/pokemon-showdown>), revision `3d2b7c4d040a68d4c7790ba594699fa02ccbf070`, under the MIT license. Its license is retained in `third_party/licenses/pokemon-showdown-MIT.txt`. `tools/generate-champions-snapshot.mjs` records the source revision and regenerates metadata and learnset differences against the pinned @pkmn packages. Simulator event functions are not copied into these metadata snapshots. `tools/android/prepare-champions-calc.mjs` applies the supplements only to generated Champions calculator data; the upstream submodule source remains untouched. Named upstream additions do not assert verification of new client numeric IDs.
 
 ## 42arch Pokémon Chinese dataset
 

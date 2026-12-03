@@ -226,12 +226,12 @@ test('generated Android asset exposes engine metadata', async () => {
   const info = JSON.parse(engine.getEngineInfo());
   assert.equal(
     info.version,
-    'pokemon-champions-smogon-0.12.0-a47b552+champions-20261203'
+    'pokemon-champions-smogon-0.12.0-eb9c8c1+champions-20261203'
   );
   assert.equal(info.generation, 'Champions');
   assert.equal(info.offline, true);
-  assert.equal(info.mechanicsExtension.version, '1.0.0');
-  assert.equal(info.mechanicsExtension.upstreamRevision, 'a47b552c30c132c692c57e848691ffebaf17639b');
+  assert.equal(info.mechanicsExtension.version, '1.0.1');
+  assert.equal(info.mechanicsExtension.upstreamRevision, 'eb9c8c198f731a7ba12f1a2d0453d23e03b0869f');
 });
 
 test('Champions stat drops use modern stat-stage rounding', () => {

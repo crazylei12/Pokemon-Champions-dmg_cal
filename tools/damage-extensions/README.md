@@ -2,6 +2,8 @@
 
 版本与兼容源摘要见 `compatibility.json`。本扩展由 Android 资源构建调用，离线打入 `damage-engine.js`；直接使用未打包的上游计算器仍然是原生行为。
 
+当前兼容版本 1.0.1：2026-12-03 固定至上游 `eb9c8c198f731a7ba12f1a2d0453d23e03b0869f`。与上一固定版 `a47b552` 对照，`calc/` 全目录无变化，仅推荐配置更新；`rules` / `native` 无新增原生覆盖，两个目标源摘要与唯一接入点保持不变。完整行为及兼容门禁测试继续执行，不仅更新 revision 标签。
+
 ## 边界
 
 - 仅转换构建进程内存中的 Champions mechanics / Field 模块，不写入上游源码或 dist。

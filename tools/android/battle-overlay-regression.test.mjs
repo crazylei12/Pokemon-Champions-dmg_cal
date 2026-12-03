@@ -31,7 +31,7 @@ test('Champions preset asset is complete enough for the battle overlay', async (
   assert.equal(presets.schemaVersion, 6);
   assert.equal(presets.learnsetSource, 'Champions client Master Data v20 waza_learn + waza.available');
   assert.equal(presets.learnsetVersion, 'ab2126ede79595ec9b5a4c0b508b39f408fb9ce1aa3696182cf1d9000e16d30d');
-  assert.equal(presets.learnsetRulesetVersion, 'client-v20-ab2126ede795-showdown-fa76963dc18f');
+  assert.equal(presets.learnsetRulesetVersion, 'client-v20-ab2126ede795-showdown-3d2b7c4d040a');
   assert.equal(presets.learnsetPoolSource, 'CHAMPIONS_SNAPSHOT');
   assert.equal(presets.learnsetDataDate, '2026-12-02');
   assert.equal(presets.upstreamUpdate.pendingMasterDataVersion, null);

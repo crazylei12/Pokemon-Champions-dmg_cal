@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T12:37:46.934Z",
+  "generatedAt": "2026-12-03T01:27:09.550Z",
   "sourceId": "pokeapi-composite",
   "sourcePriority": [
     "wiki52poke-champions-sprites",
@@ -18,8 +18,8 @@
   "counts": {
     "totalSpecies": 391,
     "remoteAvailable": 391,
-    "primaryBoxSprite": 390,
-    "fallbackSprite": 1,
+    "primaryBoxSprite": 391,
+    "fallbackSprite": 0,
     "fallbackArtwork": 0,
     "shinyRemoteAvailable": 391,
     "shinyTemplateMissing": 0,
@@ -27,31 +27,21 @@
     "unmapped": 0
   },
   "bySource": {
-    "wiki52poke-champions-sprites": 390,
+    "wiki52poke-champions-sprites": 391,
     "bulbagarden-champions-menu-sprites": 0,
     "pokeapi-champions-icons": 0,
-    "pokeapi-gen9-scarlet-violet": 1,
+    "pokeapi-gen9-scarlet-violet": 0,
     "pokeapi-home": 0
   },
   "byShinySource": {
-    "wiki52poke-champions-shiny-sprites": 390,
+    "wiki52poke-champions-shiny-sprites": 391,
     "bulbagarden-champions-shiny-menu-sprites": 0,
-    "pokeapi-home-shiny": 1,
+    "pokeapi-home-shiny": 0,
     "pokeapi-default-shiny": 0,
     "pokeapi-champions-shiny-icons": 0
   },
   "userTemplateRequired": [],
   "unmapped": [],
   "shinyMissing": [],
-  "fallbackUsed": [
-    {
-      "showdownId": "Porygon-Z",
-      "displayName": "多边兽Ｚ",
-      "pokeapiIdentifier": "porygon-z",
-      "pokemonId": "474",
-      "status": "remote_available",
-      "sourceId": "pokeapi-gen9-scarlet-violet",
-      "role": "fallback_sprite"
-    }
-  ]
+  "fallbackUsed": []
 }

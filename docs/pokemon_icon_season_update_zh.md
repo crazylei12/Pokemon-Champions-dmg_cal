@@ -2,6 +2,8 @@
 
 本文是游戏版本或赛季更新后的项目维护入口，说明需要复核的功能面、队伍预览头像资源链路，以及新增宝可梦或形态时的处理步骤。不要因为某一项测试通过，就默认其他数据、协议或界面仍兼容。
 
+2026-12-03 已继续更新上游快照、推荐配置和多边兽Ｚ Champions 普通/闪光图标，当前来源锁与机制扩展兼容审计见 [12 月 3 日资源维护记录](game_resource_update_2026-12-03_zh.md)。此资源同步不代表毒暴走、引火跨 Mega 或线上/识别实机验收已完成。
+
 2026-12-02 已完成游戏 1.3.0 客户端 Master Data v20 八表核对及版本化目录/数字映射同步，运行时使用精确客户端学习表。官方队伍码实机查询返回 11200，在线验收与新版预览识别仍未通过；映射覆盖不替代这两项验证。具体计数、来源和边界见 [1.3.0 同步记录](game_resource_update_2026-12-02_zh.md)。
 
 2026-09-15 扩展全量检查到特性、道具、形态参数、性格、属性、内置配置及图标/识别实体与中文标签。`android:assets` 会执行 `validate-champions-catalogs.mjs`；新增形态或实体必须同时满足客户端清单和运行目录关联。形态映射的三项历史纠错、完整重建顺序及验证边界见[实体目录审计](catalog_audit_2026-09-15_zh.md)。
@@ -182,15 +184,15 @@ python tools/recognition/pokemon-vision-pipeline.py evaluate --refresh-template-
 - 游戏客户端版本：作为官方请求中的 `clV`。它不等于本项目 `package.json` 的 App 版本，不能跟随 App 发版号机械修改。
 - 官方 Master Data 版本：作为请求中的 `mdV`，也决定队伍码数字映射文件的版本后缀。
 
-当前已验证的客户端数字目录是游戏 `1.2.0`、Master Data `v18`：396 个形态、526 个兼容招式编号（512 个可用招式）、216 个兼容特性编号（215 个实际分配）、166 个道具和25个性格。2026-12-02 接口报告的 `v20` 尚待客户端全表复核；Showdown 命名补充不改变这一数字目录基线。
+当前已验证的客户端数字目录是游戏 `1.3.0`、Master Data `v20`：428 个形态、536 个兼容招式编号（522 个可用招式）、228 个实际分配特性编号、178 个道具、25 个性格及 18 种对战属性。八表已于 2026-12-02 完成核对，来源哈希记录在 `champions-master-data.v20.provenance.json`。旧 v18 编号及来源文件保留，不能用 Showdown 命名元数据替代客户端数字来源。
 
-下面的 `v17` 路径是历史映射示例（当时为361形态、500招式、200特性、148道具）；正式构建当前使用对应的 `v18` 文件，不应重新切回这些旧文件。数字映射分为：
+正式构建当前使用以下 `v20` 文件；旧 v17/v18 文件仅作历史兼容与回归，不应切回旧表。数字映射分为：
 
-- `tools/team-code-resolver/data/champions-species-forms.v17.json`
+- `tools/team-code-resolver/data/champions-species-forms.v20.json`
   - 保存官方 `(pokemonNumber, formNumber)` 到项目 `speciesId` 的映射。
   - 对应队伍响应成员中的宝可梦编号 `b0` 和形态编号 `b1`。
   - 由新版官方 `personal` 主数据生成，是形态映射的可审查源文件。
-- `tools/team-code-resolver/data/champions-entity-map.v17.json`
+- `tools/team-code-resolver/data/champions-entity-map.v20.json`
   - 是构建时打入 APK 的最终表。
   - 除宝可梦形态外，还包含招式 `bf`、特性 `b5`、道具 `itms[].i` 和性格 `b8` 的数字编号映射。
   - 由前一个形态表、`@pkmn/dex` 和 `src/data/localization/zh-Hans.json` 生成，不应手工只补一个触发报错的编号。
@@ -223,14 +225,14 @@ python tools/recognition/pokemon-vision-pipeline.py evaluate --refresh-template-
 
 ### 4. 重建形态表和 APK 实体表
 
-假设新版 `mdV` 是 `18`，先把脚本、输出文件名和版本锁从旧版本调整到 `v18`，再执行：
+以当前已验证的 `mdV=20` 为例，生成器、输出文件名和版本锁必须一致；以后升级需先核对新客户端来源，再调整到对应版本：
 
 ```powershell
-node tools/team-code-resolver/generate-species-map.mjs D:\private\champions-v18-personal.json tools/team-code-resolver/data/champions-species-forms.v18.json
+node tools/team-code-resolver/generate-species-map.mjs D:\private\champions-v20-personal.json tools/team-code-resolver/data/champions-species-forms.v20.json
 npm.cmd run team-code:assets
 ```
 
-第一条命令的输入路径只是示例；实际输入必须位于仓库外且不能提交。生成后检查形态键无重复、每个形态都唯一映射到项目实体，且数量等于新版官方 `personal` 表的有效行数。数量不一定继续是 `361`，不得为了沿用旧断言而丢掉新行。
+第一条命令的输入路径只是示例；实际输入必须位于仓库外且不能提交。生成后检查形态键无重复、每个形态都唯一映射到项目实体，且数量等于新版官方 `personal` 表的有效行数（当前 v20 为 428）。不得为了沿用旧断言而丢掉新行。
 
 用下面的检索找齐所有旧版本/旧数量锁，逐处核对后再改：
 
@@ -250,7 +252,7 @@ rg -n "champions-(species-forms|entity-map)\.v|masterDataVersion|speciesForms|36
 - `tools/android/check-apk-release.ps1`
 - `docs/team_code_resolver_contract_zh.md`
 
-旧的 `v17` 文件只有在仍需要复现旧版测试时才保留；正式构建只能同步并校验当前选定的一个映射版本，避免 APK 悄悄继续打包旧表。
+旧 v17/v18 文件保留为兼容与历史审计；正式构建只能同步并校验当前选定的 v20 映射，避免 APK 悄悄继续打包旧表。
 
 ### 5. 验证旧码、新码和未知编号保护
 

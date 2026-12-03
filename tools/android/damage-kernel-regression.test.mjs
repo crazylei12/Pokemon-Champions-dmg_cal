@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const root = new URL('../../', import.meta.url);
 const calcDir = new URL('external/smogon-damage-calc/', root);
 const {calculate, Pokemon, Move, Field, Generations} = require(fileURLToPath(new URL('calc/dist', calcDir)));
-const revision = 'a47b552c30c132c692c57e848691ffebaf17639b';
+const revision = 'eb9c8c198f731a7ba12f1a2d0453d23e03b0869f';
 test('vendored kernel stays pinned and clean; legacy patch is not restored', () => {
   assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], {cwd: calcDir, encoding: 'utf8'}).trim(), revision);
   assert.equal(execFileSync('git', ['status', '--porcelain'], {cwd: calcDir, encoding: 'utf8'}).trim(), '');
