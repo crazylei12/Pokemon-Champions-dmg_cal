@@ -1296,7 +1296,11 @@ internal fun resolveActiveBattleAbilityEffects(
         neutralizingGas = neutralizingGas,
         fairyAura = allActiveAbilities.hasAbility("Fairy Aura"),
         darkAura = allActiveAbilities.hasAbility("Dark Aura"),
-        auraBreak = allActiveAbilities.hasAbility("Aura Break"),
+        // The engine evaluates the selected defender's own ability separately,
+        // including Mold Breaker / Ability Shield. Do not duplicate that source
+        // as an unsuppressible field flag; other active sources remain global.
+        auraBreak = (attackingAbilities.values +
+            defendingAbilities.filterKeys { it != defendingSlot }.values).hasAbility("Aura Break"),
         beadsOfRuin = allActiveAbilities.hasAbility("Beads of Ruin"),
         swordOfRuin = allActiveAbilities.hasAbility("Sword of Ruin"),
         tabletsOfRuin = allActiveAbilities.hasAbility("Tablets of Ruin"),

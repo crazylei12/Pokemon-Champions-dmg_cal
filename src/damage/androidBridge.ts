@@ -2,7 +2,10 @@ import {createDefaultDamageEngine} from './index';
 import type {DamageRequest} from './types';
 
 export const ANDROID_DAMAGE_ENGINE_VERSION =
-  'pokemon-champions-smogon-0.11.0-111407c+champions-20260915.2';
+  'pokemon-champions-smogon-0.12.0-a47b552+champions-20261203';
+
+// Set by the Android bundler only when the extension is actually installed.
+declare const __CHAMPIONS_MECHANICS_EXTENSION__: {version: string; upstreamRevision: string};
 
 export function calculateDamage(requestJson: string): string {
   try {
@@ -26,6 +29,8 @@ export function getEngineInfo(): string {
     version: ANDROID_DAMAGE_ENGINE_VERSION,
     generation: 'Champions',
     offline: true,
+    mechanicsExtension: typeof __CHAMPIONS_MECHANICS_EXTENSION__ === 'undefined'
+      ? null : __CHAMPIONS_MECHANICS_EXTENSION__,
   });
 }
 

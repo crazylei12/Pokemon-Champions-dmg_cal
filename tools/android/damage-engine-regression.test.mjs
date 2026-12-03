@@ -226,10 +226,12 @@ test('generated Android asset exposes engine metadata', async () => {
   const info = JSON.parse(engine.getEngineInfo());
   assert.equal(
     info.version,
-    'pokemon-champions-smogon-0.11.0-111407c+champions-20260915.2'
+    'pokemon-champions-smogon-0.12.0-a47b552+champions-20261203'
   );
   assert.equal(info.generation, 'Champions');
   assert.equal(info.offline, true);
+  assert.equal(info.mechanicsExtension.version, '1.0.0');
+  assert.equal(info.mechanicsExtension.upstreamRevision, 'a47b552c30c132c692c57e848691ffebaf17639b');
 });
 
 test('Champions stat drops use modern stat-stage rounding', () => {
@@ -256,7 +258,7 @@ test('synthetic complete builds calculate fixed own-output damage', async () => 
   );
 });
 
-test('upstream field auras boost matching moves but do not apply the retired Aura Break patch', async () => {
+test('active field auras boost matching moves used by another Pokemon', async () => {
   const engine = await loadEngine();
   const team = await loadFixture();
   const fairyRequest = ownOutputRequest(team.pokemon[0], team.pokemon[1], 'move.playrough');
@@ -270,7 +272,7 @@ test('upstream field auras boost matching moves but do not apply the retired Aur
   fairyRequest.battle.isFairyAura = true;
   assert.deepEqual(selectedDamageRange(engine, fairyRequest), [42, 51]);
   fairyRequest.battle.isAuraBreak = true;
-  assert.deepEqual(selectedDamageRange(engine, fairyRequest), [42, 51]);
+  assert.deepEqual(selectedDamageRange(engine, fairyRequest), [24, 28]);
 
   assert.deepEqual(selectedDamageRange(engine, steelRequest), [29, 34]);
   steelRequest.battle.isFairyAura = true;
@@ -292,39 +294,62 @@ test('defending-side Friend Guard reduces damage from an opposing Pokemon', asyn
   assert.deepEqual(selectedDamageRange(engine, request), [24, 28]);
 });
 
-test('upstream ignores retired ally modifiers while retaining Steely Spirit holder support', async () => {
+test('Battery, Power Spot, Steely Spirit, and Flower Gift apply from the active ally', async () => {
   const engine = await loadEngine();
   const team = await loadFixture();
-  for (const [attacker, defender, move] of [[team.pokemon[0], team.pokemon[1], 'move.playrough'], [team.pokemon[1], team.pokemon[0], 'move.flashcannon']]) {
-    for (const condition of ['battery', 'powerSpot', 'steelySpirit', 'flowerGift']) {
-      const request = ownOutputRequest(attacker, defender, move);
-      request.battle.battleType = 'DOUBLE';
-      request.battle.weather = 'Sun';
-      const baseline = selectedDamageRange(engine, request);
-      request.battle.attackerSideConditions = {[condition]: true};
-      assert.deepEqual(selectedDamageRange(engine, request), baseline, condition);
-      request.battle.attackerSideConditions = {};
-      request.battle.defenderSideConditions = {[condition]: true};
-      assert.deepEqual(selectedDamageRange(engine, request), baseline, condition);
-    }
-  }
-  const holder = structuredClone(team.pokemon[1]);
-  holder.ability = ability('Steely Spirit');
-  assert.deepEqual(selectedDamageRange(engine, ownOutputRequest(holder, team.pokemon[0], 'move.flashcannon')), [114, 135]);
+  const physical = ownOutputRequest(team.pokemon[0], team.pokemon[1], 'move.playrough');
+  physical.battle.battleType = 'DOUBLE';
+
+  physical.battle.attackerSideConditions = {battery: true};
+  assert.deepEqual(selectedDamageRange(engine, physical), [32, 38]);
+  physical.battle.attackerSideConditions = {powerSpot: true};
+  assert.deepEqual(selectedDamageRange(engine, physical), [42, 49]);
+  physical.battle.attackerSideConditions = {flowerGift: true};
+  physical.battle.weather = 'Sun';
+  assert.deepEqual(selectedDamageRange(engine, physical), [48, 57]);
+
+  const special = ownOutputRequest(team.pokemon[1], team.pokemon[0], 'move.flashcannon');
+  special.battle.battleType = 'DOUBLE';
+  special.battle.attackerSideConditions = {battery: true};
+  assert.deepEqual(selectedDamageRange(engine, special), [99, 117]);
+  special.battle.attackerSideConditions = {powerSpot: true};
+  assert.deepEqual(selectedDamageRange(engine, special), [99, 117]);
+  special.battle.attackerSideConditions = {steelySpirit: true};
+  assert.deepEqual(selectedDamageRange(engine, special), [114, 135]);
+
+  const steelySpiritHolder = structuredClone(team.pokemon[1]);
+  steelySpiritHolder.ability = ability('Steely Spirit');
+  const holderAttack = ownOutputRequest(steelySpiritHolder, team.pokemon[0], 'move.flashcannon');
+  assert.deepEqual(selectedDamageRange(engine, holderAttack), [114, 135]);
+
+  special.battle.attackerSideConditions = {};
+  special.battle.defenderSideConditions = {flowerGift: true};
+  special.battle.weather = 'Sun';
+  assert.deepEqual(selectedDamageRange(engine, special), [51, 61]);
 });
 
-test('upstream does not apply retired Ruin field modifiers', async () => {
+test('all four Ruin abilities modify the correct active combat stat', async () => {
   const engine = await loadEngine();
   const team = await loadFixture();
-  for (const [attacker, defender, move] of [[team.pokemon[0], team.pokemon[1], 'move.playrough'], [team.pokemon[1], team.pokemon[0], 'move.flashcannon']]) {
-    const request = ownOutputRequest(attacker, defender, move);
-    request.battle.battleType = 'DOUBLE';
-    const baseline = selectedDamageRange(engine, request);
-    for (const condition of ['tabletsOfRuin', 'swordOfRuin', 'vesselOfRuin', 'beadsOfRuin']) {
-      request.battle.ruinAbilities = {[condition]: true};
-      assert.deepEqual(selectedDamageRange(engine, request), baseline, condition);
-    }
-  }
+  const physical = ownOutputRequest(team.pokemon[0], team.pokemon[1], 'move.playrough');
+  physical.battle.battleType = 'DOUBLE';
+  physical.battle.ruinAbilities = {tabletsOfRuin: true};
+  assert.deepEqual(selectedDamageRange(engine, physical), [24, 28]);
+  physical.battle.ruinAbilities = {swordOfRuin: true};
+  assert.deepEqual(selectedDamageRange(engine, physical), [42, 51]);
+
+  const special = ownOutputRequest(team.pokemon[1], team.pokemon[0], 'move.flashcannon');
+  special.battle.battleType = 'DOUBLE';
+  special.battle.ruinAbilities = {vesselOfRuin: true};
+  assert.deepEqual(selectedDamageRange(engine, special), [57, 68]);
+  special.battle.ruinAbilities = {beadsOfRuin: true};
+  assert.deepEqual(selectedDamageRange(engine, special), [101, 119]);
+
+  const immuneAttacker = structuredClone(team.pokemon[0]);
+  immuneAttacker.ability = ability('Tablets of Ruin');
+  const immuneRequest = ownOutputRequest(immuneAttacker, team.pokemon[1], 'move.playrough');
+  immuneRequest.battle.ruinAbilities = {tabletsOfRuin: true};
+  assert.deepEqual(selectedDamageRange(engine, immuneRequest), [32, 38]);
 });
 
 test('Champions redirection changes the target and preserves Lightning Rod immunity', async () => {
@@ -401,7 +426,7 @@ test('active Damp and priority protection stop the affected damaging move', asyn
   assert.deepEqual(selectedDamageRange(engine, explosion), [0, 0]);
 });
 
-test('weather and gas adapters remain active but upstream ignores partner Unnerve', async () => {
+test('weather and gas adapters retain partner Unnerve suppression', async () => {
   const engine = await loadEngine();
   const team = await loadFixture();
   const attacker = structuredClone(team.pokemon[1]);
@@ -417,7 +442,7 @@ test('weather and gas adapters remain active but upstream ignores partner Unnerv
   const berry = ownOutputRequest(attacker, defender, 'move.armorcannon');
   assert.deepEqual(selectedDamageRange(engine, berry), [171, 202]);
   berry.battle.attackerSideConditions = {unnerve: true};
-  assert.deepEqual(selectedDamageRange(engine, berry), [171, 202]);
+  assert.deepEqual(selectedDamageRange(engine, berry), [342, 404]);
 
   const knockOffAttacker = withOnlyMove(team.pokemon[0], 'Knock Off');
   const knockOff = ownOutputRequest(knockOffAttacker, defender, 'move.knockoff');
@@ -524,4 +549,76 @@ test('opponent calculations preserve legal-move warnings', async () => {
   missingMoveRequest.moveSelection = {mode: 'ONE_MOVE'};
   const missingMove = JSON.parse(engine.calculateDamage(JSON.stringify(missingMoveRequest)));
   assert.ok(missingMove.result.warnings.some(warning => warning.code === 'NO_OPPONENT_MOVE_SELECTED'));
+});
+
+// These controls catch applying a field modifier to the wrong side/category,
+// stale sun after suppression, and double application on repeated requests.
+test('extension ally controls respect side, type, effective sun and independent stacking', async () => {
+  const engine = await loadEngine();
+  const team = await loadFixture();
+  const physical = ownOutputRequest(team.pokemon[0], team.pokemon[1], 'move.playrough');
+  physical.battle.battleType = 'DOUBLE';
+  for (const condition of ['battery', 'powerSpot', 'steelySpirit', 'flowerGift']) {
+    physical.battle.defenderSideConditions = {[condition]: true};
+    assert.deepEqual(selectedDamageRange(engine, physical), [32, 38], condition + ' wrong side');
+  }
+  physical.battle.defenderSideConditions = {};
+  physical.battle.attackerSideConditions = {steelySpirit: true};
+  assert.deepEqual(selectedDamageRange(engine, physical), [32, 38]);
+  physical.battle.attackerSideConditions = {flowerGift: true};
+  assert.deepEqual(selectedDamageRange(engine, physical), [32, 38], 'no sun');
+  physical.battle.weather = 'Sun';
+  physical.battle.isWeatherSuppressed = true;
+  assert.deepEqual(selectedDamageRange(engine, physical), [32, 38], 'suppressed sun');
+  physical.battle.isWeatherSuppressed = false;
+  assert.deepEqual(selectedDamageRange(engine, physical), [48, 57]);
+  const special = ownOutputRequest(team.pokemon[1], team.pokemon[0], 'move.flashcannon');
+  const baseline = selectedDamageRange(engine, special);
+  special.battle.attackerSideConditions = {flowerGift: true};
+  special.battle.weather = 'Sun';
+  assert.deepEqual(selectedDamageRange(engine, special), baseline, 'Flower Gift does not boost special attack');
+  special.battle.attackerSideConditions = {battery: true, powerSpot: true};
+  const stacked = selectedDamageRange(engine, special);
+  assert.ok(stacked[0] > 99 && stacked[1] > 117, 'both independent BP modifiers apply');
+  assert.deepEqual(selectedDamageRange(engine, special), stacked, 'no mutation or cumulative boosts');
+});
+
+test('Ruin holder exemptions and nonmatching categories do not change damage', async () => {
+  const engine = await loadEngine();
+  const team = await loadFixture();
+  for (const [condition, holder, physical, affectedSide] of [
+    ['tabletsOfRuin', 'Tablets of Ruin', true, 'attacker'],
+    ['swordOfRuin', 'Sword of Ruin', true, 'defender'],
+    ['vesselOfRuin', 'Vessel of Ruin', false, 'attacker'],
+    ['beadsOfRuin', 'Beads of Ruin', false, 'defender'],
+  ]) {
+    const attacker = structuredClone(team.pokemon[physical ? 0 : 1]);
+    const defender = structuredClone(team.pokemon[physical ? 1 : 0]);
+    (affectedSide === 'attacker' ? attacker : defender).ability = ability(holder);
+    const request = ownOutputRequest(attacker, defender, physical ? 'move.playrough' : 'move.flashcannon');
+    const baseline = selectedDamageRange(engine, request);
+    request.battle.ruinAbilities = {[condition]: true};
+    assert.deepEqual(selectedDamageRange(engine, request), baseline, condition + ' matching holder immune');
+    const other = ownOutputRequest(team.pokemon[physical ? 1 : 0], team.pokemon[physical ? 0 : 1], physical ? 'move.flashcannon' : 'move.playrough');
+    const otherBase = selectedDamageRange(engine, other);
+    other.battle.ruinAbilities = {[condition]: true};
+    assert.deepEqual(selectedDamageRange(engine, other), otherBase, condition + ' wrong category');
+  }
+});
+
+test('partner Unnerve leaves held-item effects and Magic Room intact', async () => {
+  const engine = await loadEngine();
+  const team = await loadFixture();
+  const attacker = structuredClone(team.pokemon[1]);
+  const defender = structuredClone(team.pokemon[0]);
+  defender.item = item('Occa Berry');
+  const request = ownOutputRequest(attacker, defender, 'move.armorcannon');
+  request.battle.attackerSideConditions = {unnerve: true};
+  assert.deepEqual(selectedDamageRange(engine, request), [342, 404]);
+  request.battle.isMagicRoom = true;
+  assert.deepEqual(selectedDamageRange(engine, request), [342, 404]);
+  request.battle.attackerSideConditions = {};
+  assert.deepEqual(selectedDamageRange(engine, request), [342, 404]);
+  delete request.battle.isMagicRoom;
+  assert.deepEqual(selectedDamageRange(engine, request), [171, 202], 'no persistent berry mutation');
 });

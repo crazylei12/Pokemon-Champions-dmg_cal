@@ -2,6 +2,7 @@ import {mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
+import {compatibility, damageExtensionsPlugin} from '../damage-extensions/index.mjs';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(scriptDir, '..', '..');
@@ -13,6 +14,13 @@ await build({
   entryPoints: [path.join(repoRoot, 'src', 'damage', 'androidBridge.ts')],
   outfile: outputFile,
   bundle: true,
+  plugins: [damageExtensionsPlugin()],
+  define: {
+    __CHAMPIONS_MECHANICS_EXTENSION__: JSON.stringify({
+      version: compatibility.version,
+      upstreamRevision: compatibility.upstreamRevision,
+    }),
+  },
   format: 'iife',
   platform: 'browser',
   target: ['chrome109'],

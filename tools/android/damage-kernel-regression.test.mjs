@@ -10,7 +10,7 @@ const root = new URL('../../', import.meta.url);
 const calcDir = new URL('external/smogon-damage-calc/', root);
 const {calculate, Pokemon, Move, Field, Generations} = require(fileURLToPath(new URL('calc/dist', calcDir)));
 const revision = 'a47b552c30c132c692c57e848691ffebaf17639b';
-test('damage kernel is pinned to the selected latest upstream without mechanism patches', () => {
+test('vendored kernel stays pinned and clean; legacy patch is not restored', () => {
   assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], {cwd: calcDir, encoding: 'utf8'}).trim(), revision);
   assert.equal(execFileSync('git', ['status', '--porcelain'], {cwd: calcDir, encoding: 'utf8'}).trim(), '');
   const build = readFileSync(new URL('tools/android/build-damage-engine.mjs', root), 'utf8');
@@ -24,13 +24,6 @@ for (const [name, moveName, attackerAbility, defenderAbility, field] of [
   ['Punk Rock attack', 'Hyper Voice', 'Punk Rock', 'Illuminate', {}],
   ['Punk Rock defense', 'Hyper Voice', 'Static', 'Punk Rock', {}],
   ['Steely Spirit holder', 'Iron Tail', 'Steely Spirit', 'Illuminate', {}],
-  ['ally Battery', 'Thunderbolt', 'Static', 'Illuminate', {attackerSide: {isBattery: true}}],
-  ['ally Power Spot', 'Thunderbolt', 'Static', 'Illuminate', {attackerSide: {isPowerSpot: true}}],
-  ['Ruin field', 'Thunderbolt', 'Static', 'Illuminate', {isBeadsOfRuin: true}],
-  ['Aura Break field', 'Dazzling Gleam', 'Static', 'Illuminate', {isFairyAura: true, isAuraBreak: true}],
-  ['ally Steely Spirit', 'Iron Tail', 'Static', 'Illuminate', {attackerSide: {isSteelySpirit: true}}],
-  ['ally Flower Gift', 'Iron Tail', 'Static', 'Illuminate', {weather: 'Sun', attackerSide: {isFlowerGift: true}}],
-  ['ally Unnerve', 'Thunderbolt', 'Static', 'Illuminate', {defenderItem: 'Wacan Berry', attackerSide: {isUnnerve: true}}],
   ['Grass Pelt', 'Iron Tail', 'Static', 'Grass Pelt', {terrain: 'Grassy'}],
   ['Stakeout active', 'Thunderbolt', 'Stakeout', 'Illuminate', {abilityOn: true}],
   ['Air Balloon', 'Dig', 'Static', 'Illuminate', {defenderItem: 'Air Balloon'}],

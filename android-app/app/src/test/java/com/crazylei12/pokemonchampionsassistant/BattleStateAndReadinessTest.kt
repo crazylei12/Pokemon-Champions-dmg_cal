@@ -230,6 +230,23 @@ class BattleStateAndReadinessTest {
     }
 
     @Test
+    fun auraBreakFieldKeepsOtherSourcesSeparateFromSelectedDefender() {
+        for (direction in listOf("OWN_TO_OPPONENT", "OPPONENT_TO_OWN")) {
+            fun effects(own: Map<Int, ActiveBattlePokemonEffectSource>, opponent: Map<Int, ActiveBattlePokemonEffectSource>) =
+                resolveActiveBattleAbilityEffects("DOUBLE", direction, 0, 0, own, opponent)
+            val holder = effectSources(0 to "Aura Break")
+            val plain = effectSources(0 to "Mold Breaker")
+            val selectedDefender = if (direction == "OWN_TO_OPPONENT") effects(plain, holder) else effects(holder, plain)
+            assertFalse(selectedDefender.auraBreak)
+            val attackerSource = if (direction == "OWN_TO_OPPONENT") effects(holder, plain) else effects(plain, holder)
+            assertTrue(attackerSource.auraBreak)
+            val partner = effectSources(0 to "Aura Break", 1 to "Aura Break")
+            val partnerSource = if (direction == "OWN_TO_OPPONENT") effects(plain, partner) else effects(partner, plain)
+            assertTrue(partnerSource.auraBreak)
+        }
+    }
+
+    @Test
     fun globalContinuousAbilitiesAreCollectedFromEitherActiveSide() {
         val firstPair = resolveActiveBattleAbilityEffects(
             battleType = "DOUBLE",

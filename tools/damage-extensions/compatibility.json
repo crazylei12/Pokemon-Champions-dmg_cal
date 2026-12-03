@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "upstreamRevision": "a47b552c30c132c692c57e848691ffebaf17639b",
+  "sources": {
+    "champions": "d93f27bf742c55e8feb8faca967402329eedd810bbc8681f49e111499658f3bb",
+    "field": "d267150d310cbafd63c4356c5aebfe179540f92a4e5ce6de0af07e590cd186bc"
+  },
+  "rules": [
+    "aura-break",
+    "ally-battery",
+    "ally-power-spot",
+    "ally-steely-spirit",
+    "flower-gift",
+    "ruin-field",
+    "partner-unnerve"
+  ],
+  "native": [
+    "fairy-dark-aura",
+    "friend-guard",
+    "holder-steely-spirit",
+    "punk-rock",
+    "air-balloon",
+    "normal-gem",
+    "automatic-terrain-seeds"
+  ]
+}
