@@ -93,6 +93,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        StartupUpdates.check(applicationContext)
         LegacyRecognitionStorageMigration.runInBackground(this)
         engineRuntime = DamageEngineRuntime(this)
         setContent { ChampionsDamageApp(engineRuntime, this) }
@@ -184,9 +185,14 @@ private fun ChampionsDamageApp(runtime: DamageEngineRuntime, activity: MainActiv
                     teamsResult.fold(
                         onSuccess = { teams ->
                             when (selectedTab) {
-                                AppTab.HOME -> HomeScreen(teams, runtime) { teamId ->
-                                    preferredOwnTeamId = teamId
-                                    selectedTabName = AppTab.MANUAL.name
+                                AppTab.HOME -> Column(Modifier.fillMaxSize()) {
+                                    StartupUpdateNotice(StartupUpdates.state.availableRelease)
+                                    Box(Modifier.weight(1f)) {
+                                        HomeScreen(teams, runtime) { teamId ->
+                                            preferredOwnTeamId = teamId
+                                            selectedTabName = AppTab.MANUAL.name
+                                        }
+                                    }
                                 }
                                 AppTab.MANUAL -> ManualCalculatorScreen(teams, runtime, preferredOwnTeamId)
                                 AppTab.BATTLE -> OwnTeamCaptureScreen(activity)
@@ -1960,6 +1966,7 @@ private fun SettingsScreen(runtime: DamageEngineRuntime, teams: List<SavedTeam>)
     val checker = remember { AppUpdateChecker() }
     var channel by remember { mutableStateOf(AppUpdatePreferences.loadChannel(context)) }
     var checking by remember { mutableStateOf(false) }
+    var updateRequestEpoch by remember { mutableStateOf(0) }
     var updateResult by remember { mutableStateOf<UpdateCheckResult?>(null) }
     var backupMessage by remember { mutableStateOf<String?>(null) }
     var presetTransferMessage by remember { mutableStateOf<String?>(null) }
@@ -1998,7 +2005,10 @@ private fun SettingsScreen(runtime: DamageEngineRuntime, teams: List<SavedTeam>)
     }
 
     DisposableEffect(checker) {
-        onDispose(checker::close)
+        onDispose {
+            updateRequestEpoch++
+            checker.close()
+        }
     }
 
     pendingRestoreUri?.let { uri ->
@@ -2075,8 +2085,11 @@ private fun SettingsScreen(runtime: DamageEngineRuntime, teams: List<SavedTeam>)
                 display = ::updateChannelLabel,
             ) { selected ->
                 channel = selected
+                updateRequestEpoch++
+                checking = false
                 updateResult = null
                 AppUpdatePreferences.saveChannel(context, selected)
+                StartupUpdates.state.changeChannel(selected)
             }
             Text(
                 if (channel == UpdateChannel.STABLE) {
@@ -2089,11 +2102,15 @@ private fun SettingsScreen(runtime: DamageEngineRuntime, teams: List<SavedTeam>)
             Button(
                 onClick = {
                     val requestedChannel = channel
+                    val requestedEpoch = ++updateRequestEpoch
                     checking = true
                     updateResult = null
                     checker.check(version.name, requestedChannel) { result ->
-                        checking = false
-                        if (channel == requestedChannel) updateResult = result
+                        if (channel == requestedChannel && updateRequestEpoch == requestedEpoch) {
+                            checking = false
+                            updateResult = result
+                            StartupUpdates.state.recordManualResult(requestedChannel, result)
+                        }
                     }
                 },
                 enabled = !checking,
@@ -2158,7 +2175,7 @@ private fun SettingsScreen(runtime: DamageEngineRuntime, teams: List<SavedTeam>)
             }
         }
         Text(
-            "App 自身只在手动检查更新时访问 GitHub，不主动上传截图、队伍或计算输入；若系统备份已开启，Android 可加密同步所选 JSON 数据。APK 下载由系统浏览器处理。",
+            "App 每次冷启动会后台检查一次更新，也可手动检查；检查时访问 GitHub，不主动上传截图、队伍或计算输入；若系统备份已开启，Android 可加密同步所选 JSON 数据。APK 下载由系统浏览器处理。",
             color = Color(0xFF80CBC4),
             style = MaterialTheme.typography.bodySmall,
         )
