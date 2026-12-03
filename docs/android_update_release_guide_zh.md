@@ -1,8 +1,13 @@
 # Android 版本、检查更新与发布渠道
 
-日期：2026-11-19
+日期：2026-12-03
 
 维护约定：此后只维护 Android 标准版（`main`）；鸿蒙版和录屏/回放版均停止维护，不再要求同步修改、测试、构建或发布。旧分支和发布包保留为历史存档。此约定取代旧的多平台、双分支发布要求。
+
+## 1.1.15 标准版发布记录
+
+- 版本 1.1.15 (20)，同步 v20 目录、独立机制扩展、识别资源与冷启动更新提示。
+- 仅上传 ARM64 APK；线上队伍码、识别实机和新机制待验收事项见 [1.1.15 发布说明](release_1.1.15_zh.md)。
 
 ## 1.1.14 标准版发布记录
 
@@ -64,7 +69,7 @@ Android App 从 `package.json` 读取统一版本：
 - `version`：用户可见的语义化版本，例如 `1.0.0`。
 - `androidVersionCode`：Android 安装系统使用的正整数，每次发布必须严格递增。
 
-当前正式版本为 `1.1.14 (19)`，后续只维护和发布 Android 标准版，正式 Release 提供 ARM64 APK。录屏版与 HarmonyOS 已停止维护，仅保留历史版本。App 设置页会显示这两个值。每次冷启动 App 会在后台检查一次更新，设置页也可主动点击“检查更新”；两种方式均访问下面的发布源：
+当前正式版本为 `1.1.15 (20)`，后续只维护和发布 Android 标准版，正式 Release 提供 ARM64 APK。录屏版与 HarmonyOS 已停止维护，仅保留历史版本。App 设置页会显示这两个值。每次冷启动 App 会在后台检查一次更新，设置页也可主动点击“检查更新”；两种方式均访问下面的发布源：
 
 ```text
 https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases
@@ -107,10 +112,10 @@ https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases
 
 ## 4. 准备新版本
 
-本次从 `1.1.13 (18)` 提升到 `1.1.14 (19)`（已提升的工作区不重复执行版本命令）：
+本次从 `1.1.14 (19)` 提升到 `1.1.15 (20)`（已提升的工作区不重复执行版本命令）：
 
 ```powershell
-npm.cmd run version:set -- 1.1.14 19
+npm.cmd run version:set -- 1.1.15 20
 npm.cmd run check
 ```
 
@@ -140,14 +145,14 @@ android-app/app/build/outputs/apk/release/app-arm64-v8a-release.apk
 发布标签必须与 App 版本一致：
 
 ```text
-version = 1.1.14
-tag     = v1.1.14
+version = 1.1.15
+tag     = v1.1.15
 ```
 
 - 稳定版：创建普通 Release，不勾选 “Set as a pre-release”。
 - 预览版：版本可使用 `0.3.0-beta.1`，标签使用 `v0.3.0-beta.1`，并勾选 Pre-release。
 - 不要把 Draft 当作可测试更新；GitHub 公共接口不会向普通用户提供 Draft。
-- 标准 APK 文件名采用 `Pokemon-Champions-Assistant-v1.1.14-arm64.apk`；仅发布标准 ARM64 资产。
+- 标准 APK 文件名采用 `Pokemon-Champions-Assistant-v1.1.15-arm64.apk`；仅发布标准 ARM64 资产。
 - Release 正文应至少说明主要变化、数据迁移、已知问题和最低 Android 版本。
 
 ## 6. 发布签名是硬性要求
