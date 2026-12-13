@@ -22,9 +22,9 @@ Pokémon Champions Assistant 是一款原生 Android 对战辅助应用。它可
 
 自 **2026-09-10** 起，项目只维护 **Android 标准版（`main`）**。鸿蒙版和录屏/回放版均停止维护，后续不再同步功能、修复、数据、测试或发布；旧分支与历史 Release 保留为存档。开发约定见 [AGENTS.md](AGENTS.md)。
 
-## 1.1.16 更新
+## 1.1.17 更新
 
-公开队伍码查询改用经授权分发的专用账号已有会话，正式版与调试版共用同一实现；查询后持久化轮换状态，不重新登录、不后台续租。正式签名包已完成手机覆盖升级、连续直连查询与 UI 预览；长期多设备使用仍未验证。游戏 1.3.0 / Master Data v20 目录与映射、449 条推荐配置及其他功能沿用上版，详见 [1.1.16 发布说明](docs/release_1.1.16_zh.md)。
+同步上游 Champions 计算公式、Showdown 数据和 @pkmn 0.11.2，推荐配置增至 453 条，保留游戏 1.3.0 / Master Data v20 精确目录。对局条件新增中毒与独立引火增益，修复晴天太阳之力与保留引火的叠加。正式签名手机包通过双方方向的“双打 → 单打 → 双打”伤害验收，单体招式不误减伤，范围招式按模式自动修正。详见 [1.1.17 发布说明](docs/release_1.1.17_zh.md)。公开队伍码沿用 1.1.16 的已有会话方案，长期多设备使用仍未验证。
 
 ## 核心功能
 
@@ -220,6 +220,7 @@ external/smogon-damage-calc/    固定提交的上游 Git 子模块
 ## 文档
 
 - [更新日志](CHANGELOG.md)
+- [1.1.17 发布说明（Android 标准版）](docs/release_1.1.17_zh.md)
 - [1.1.16 发布说明（Android 标准版）](docs/release_1.1.16_zh.md)
 - [1.1.8 历史发布说明（Android / HarmonyOS）](docs/release_1.1.8_zh.md)
 - [产品需求与功能边界](docs/pokemon_champions_damage_assistant_prd_zh.md)

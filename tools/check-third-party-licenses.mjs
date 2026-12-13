@@ -32,8 +32,8 @@ const pkmnManifests = await Promise.all(['dex', 'mods'].map(async packageName =>
   JSON.parse(await read('node_modules', '@pkmn', packageName, 'package.json')),
 ]));
 for (const [packageName, manifest] of pkmnManifests) {
-  assert.equal(packageManifest.devDependencies[`@pkmn/${packageName}`], '0.11.0');
-  assert.equal(manifest.version, '0.11.0');
+  assert.equal(packageManifest.devDependencies[`@pkmn/${packageName}`], '0.11.2');
+  assert.equal(manifest.version, '0.11.2');
   assert.equal(manifest.license, 'MIT');
   assert.match(String(manifest.repository), /pkmn\/ps/);
 }
@@ -41,6 +41,11 @@ for (const [packageName, manifest] of pkmnManifests) {
 const pkmnLicense = await read('third_party', 'licenses', 'pkmn-ps-MIT.txt');
 assert.match(pkmnLicense, /Copyright \(c\) 2020-2026 pkmn contributors/);
 assert.match(pkmnLicense, /permission notice shall be included in all/i);
+assert.equal(
+  normalize(await read('third_party', 'licenses', 'pkmn-mods-MIT.txt')),
+  normalize(await read('node_modules', '@pkmn', 'mods', 'LICENSE')),
+  'The @pkmn/mods license copy must match the installed package.'
+);
 
 const localizationLicense = await read(
   'src',
@@ -86,6 +91,7 @@ const presets = JSON.parse(await read('src', 'data', 'damage', 'champions-preset
 assert.deepEqual(presets.licenseAssets, [
   'licenses/smogon-damage-calc-MIT.txt',
   'licenses/pkmn-ps-MIT.txt',
+  'licenses/pkmn-mods-MIT.txt',
   'licenses/pokemon-showdown-MIT.txt',
 ]);
 
@@ -144,4 +150,4 @@ await assert.rejects(
   'The stale hand-copied Android Smogon license must not remain.'
 );
 
-console.log(`Third-party license check passed: Smogon ${smogonHead.slice(0, 12)}, @pkmn/dex and @pkmn/mods 0.11.0.`);
+console.log(`Third-party license check passed: Smogon ${smogonHead.slice(0, 12)}, @pkmn/dex and @pkmn/mods 0.11.2.`);

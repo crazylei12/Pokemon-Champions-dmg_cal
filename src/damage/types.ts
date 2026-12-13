@@ -231,6 +231,7 @@ export interface SideConditions {
   foresight?: boolean;
   tailwind?: boolean;
   helpingHand?: boolean;
+  fireBoost?: boolean;
   flowerGift?: boolean;
   powerTrick?: boolean;
   friendGuard?: boolean;

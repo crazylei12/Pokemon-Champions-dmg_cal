@@ -89,16 +89,33 @@ export function extendChampions(input) {
   );
   source = replaceExactlyOnce(
     source,
-    `    if ((attacker.hasAbility('Solar Power') &&
+    `    else if ((attacker.hasAbility('Solar Power') &&
         field.hasWeather('Sun') &&
         move.category === 'Special')) {`,
-    `    if ((attacker.hasAbility('Solar Power') &&
+    `    else if ((attacker.hasAbility('Solar Power') &&
         field.hasWeather('Sun') &&
         move.category === 'Special') ||
         (attacker.named('Cherrim') && attacker.hasAbility('Flower Gift') &&
             field.hasWeather('Sun', 'Harsh Sunshine') && move.category === 'Physical')) {`,
     'Flower Gift self attack boost',
   );
+  // Flash Fire's persistent state is independent of the holder's current ability.
+  // Remove the native mutually exclusive branch before adding it once after that chain.
+  source = replaceExactlyOnce(source,
+    `    else if (field.attackerSide.isFireBoost && move.hasType('Fire')) {
+        atMods.push(6144);
+        desc.isFireBoost = true;
+    }
+`, '', 'remove mutually exclusive native Fire Boost');
+  source = replaceExactlyOnce(
+    source,
+    "    if ((defender.hasAbility('Thick Fat') && move.hasType('Fire', 'Ice')) ||",
+    `    if (field.attackerSide.isFireBoost && move.hasType('Fire')) {
+        atMods.push(6144);
+        desc.isFireBoost = true;
+    }
+    if ((defender.hasAbility('Thick Fat') && move.hasType('Fire', 'Ice')) ||`,
+    'independent Fire Boost attack modifier');
   source = replaceExactlyOnce(
     source,
     "    if ((defender.hasAbility('Thick Fat') && move.hasType('Fire', 'Ice')) ||",

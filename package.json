@@ -1,7 +1,7 @@
 {
   "name": "pokemon-champions-assistant",
-  "version": "1.1.16",
-  "androidVersionCode": 21,
+  "version": "1.1.17",
+  "androidVersionCode": 22,
   "description": "Unofficial, local-only Android battle assistant for Pokemon Champions.",
   "private": true,
   "license": "MIT",
@@ -39,8 +39,8 @@
     "sharp": "0.35.5"
   },
   "devDependencies": {
-    "@pkmn/dex": "0.11.0",
-    "@pkmn/mods": "0.11.0",
+    "@pkmn/dex": "0.11.2",
+    "@pkmn/mods": "0.11.2",
     "@types/node": "24.0.10",
     "esbuild": "0.28.1",
     "typescript": "6.0.3"

@@ -1,0 +1,1622 @@
+[
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "DOUBLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OWN",
+    "defenderSide": "OPPONENT",
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "moveId": "Dragon Claw"
+    },
+    "requestId": "android-manual-1797132205758",
+    "attacker": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Dragon Claw",
+            "canonicalId": "move.Dragon Claw",
+            "entityType": "move",
+            "displayName": "Dragon Claw",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        },
+        {
+          "move": {
+            "showdownId": "Rock Slide",
+            "canonicalId": "move.Rock Slide",
+            "entityType": "move",
+            "displayName": "Rock Slide",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 105,
+        "spa": 75,
+        "spd": 77,
+        "hp": 157,
+        "atk": 150,
+        "spe": 63
+      },
+      "ability": {
+        "showdownId": "Intimidate",
+        "canonicalId": "ability.intimidate",
+        "entityType": "ability",
+        "displayName": "威吓",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OWN_TO_OPPONENT",
+    "defenderIdentity": {
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      }
+    },
+    "defenderProfileSet": {
+      "defenderSpecies": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-defender",
+          "isSelected": true,
+          "includedInEnvelope": true,
+          "actualStats": {
+            "def": 120,
+            "spa": 194,
+            "spd": 100,
+            "hp": 161,
+            "atk": 72,
+            "spe": 127
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Flash Fire",
+            "canonicalId": "ability.flashfire",
+            "entityType": "ability",
+            "displayName": "引火",
+            "source": "user"
+          }
+        }
+      ],
+      "selectedProfileId": "manual-exact-defender"
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "DOUBLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OWN",
+    "defenderSide": "OPPONENT",
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "moveId": "Rock Slide"
+    },
+    "requestId": "android-manual-1797132205767",
+    "attacker": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Dragon Claw",
+            "canonicalId": "move.Dragon Claw",
+            "entityType": "move",
+            "displayName": "Dragon Claw",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        },
+        {
+          "move": {
+            "showdownId": "Rock Slide",
+            "canonicalId": "move.Rock Slide",
+            "entityType": "move",
+            "displayName": "Rock Slide",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 105,
+        "spa": 75,
+        "spd": 77,
+        "hp": 157,
+        "atk": 150,
+        "spe": 63
+      },
+      "ability": {
+        "showdownId": "Intimidate",
+        "canonicalId": "ability.intimidate",
+        "entityType": "ability",
+        "displayName": "威吓",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OWN_TO_OPPONENT",
+    "defenderIdentity": {
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      }
+    },
+    "defenderProfileSet": {
+      "defenderSpecies": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-defender",
+          "isSelected": true,
+          "includedInEnvelope": true,
+          "actualStats": {
+            "def": 120,
+            "spa": 194,
+            "spd": 100,
+            "hp": 161,
+            "atk": 72,
+            "spe": 127
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Flash Fire",
+            "canonicalId": "ability.flashfire",
+            "entityType": "ability",
+            "displayName": "引火",
+            "source": "user"
+          }
+        }
+      ],
+      "selectedProfileId": "manual-exact-defender"
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "DOUBLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OPPONENT",
+    "defenderSide": "OWN",
+    "attackerProfileSet": {
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-attacker",
+          "moves": [
+            {
+              "move": {
+                "showdownId": "Dragon Claw",
+                "canonicalId": "move.Dragon Claw",
+                "entityType": "move",
+                "displayName": "Dragon Claw",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            },
+            {
+              "move": {
+                "showdownId": "Rock Slide",
+                "canonicalId": "move.Rock Slide",
+                "entityType": "move",
+                "displayName": "Rock Slide",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            }
+          ],
+          "isSelected": true,
+          "actualStats": {
+            "def": 105,
+            "spa": 75,
+            "spd": 77,
+            "hp": 157,
+            "atk": 150,
+            "spe": 63
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Intimidate",
+            "canonicalId": "ability.intimidate",
+            "entityType": "ability",
+            "displayName": "威吓",
+            "source": "user"
+          }
+        }
+      ],
+      "attackerSpecies": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "selectedProfileId": "manual-exact-attacker"
+    },
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "legalMovePoolVersion": "provided-team-v1",
+      "source": "OPPONENT_LEGAL_MOVE_POOL",
+      "moveId": "Dragon Claw"
+    },
+    "attackerLegalMovePool": {
+      "learnableMoves": [
+        {
+          "showdownId": "Dragon Claw",
+          "canonicalId": "move.Dragon Claw",
+          "entityType": "move",
+          "displayName": "Dragon Claw",
+          "source": "user"
+        },
+        {
+          "showdownId": "Rock Slide",
+          "canonicalId": "move.Rock Slide",
+          "entityType": "move",
+          "displayName": "Rock Slide",
+          "source": "user"
+        }
+      ],
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "rulesetVersion": "provided-team-v1",
+      "source": "USER_PATCH"
+    },
+    "requestId": "android-manual-1797132205768",
+    "attackerIdentity": {
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OPPONENT_TO_OWN",
+    "defender": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Protect",
+            "canonicalId": "move.Protect",
+            "entityType": "move",
+            "displayName": "Protect",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 120,
+        "spa": 194,
+        "spd": 100,
+        "hp": 161,
+        "atk": 72,
+        "spe": 127
+      },
+      "ability": {
+        "showdownId": "Flash Fire",
+        "canonicalId": "ability.flashfire",
+        "entityType": "ability",
+        "displayName": "引火",
+        "source": "user"
+      }
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "DOUBLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OPPONENT",
+    "defenderSide": "OWN",
+    "attackerProfileSet": {
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-attacker",
+          "moves": [
+            {
+              "move": {
+                "showdownId": "Dragon Claw",
+                "canonicalId": "move.Dragon Claw",
+                "entityType": "move",
+                "displayName": "Dragon Claw",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            },
+            {
+              "move": {
+                "showdownId": "Rock Slide",
+                "canonicalId": "move.Rock Slide",
+                "entityType": "move",
+                "displayName": "Rock Slide",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            }
+          ],
+          "isSelected": true,
+          "actualStats": {
+            "def": 105,
+            "spa": 75,
+            "spd": 77,
+            "hp": 157,
+            "atk": 150,
+            "spe": 63
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Intimidate",
+            "canonicalId": "ability.intimidate",
+            "entityType": "ability",
+            "displayName": "威吓",
+            "source": "user"
+          }
+        }
+      ],
+      "attackerSpecies": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "selectedProfileId": "manual-exact-attacker"
+    },
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "legalMovePoolVersion": "provided-team-v1",
+      "source": "OPPONENT_LEGAL_MOVE_POOL",
+      "moveId": "Rock Slide"
+    },
+    "attackerLegalMovePool": {
+      "learnableMoves": [
+        {
+          "showdownId": "Dragon Claw",
+          "canonicalId": "move.Dragon Claw",
+          "entityType": "move",
+          "displayName": "Dragon Claw",
+          "source": "user"
+        },
+        {
+          "showdownId": "Rock Slide",
+          "canonicalId": "move.Rock Slide",
+          "entityType": "move",
+          "displayName": "Rock Slide",
+          "source": "user"
+        }
+      ],
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "rulesetVersion": "provided-team-v1",
+      "source": "USER_PATCH"
+    },
+    "requestId": "android-manual-1797132205770",
+    "attackerIdentity": {
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OPPONENT_TO_OWN",
+    "defender": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Protect",
+            "canonicalId": "move.Protect",
+            "entityType": "move",
+            "displayName": "Protect",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 120,
+        "spa": 194,
+        "spd": 100,
+        "hp": 161,
+        "atk": 72,
+        "spe": 127
+      },
+      "ability": {
+        "showdownId": "Flash Fire",
+        "canonicalId": "ability.flashfire",
+        "entityType": "ability",
+        "displayName": "引火",
+        "source": "user"
+      }
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "SINGLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OWN",
+    "defenderSide": "OPPONENT",
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "moveId": "Dragon Claw"
+    },
+    "requestId": "android-manual-1797132205772",
+    "attacker": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Dragon Claw",
+            "canonicalId": "move.Dragon Claw",
+            "entityType": "move",
+            "displayName": "Dragon Claw",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        },
+        {
+          "move": {
+            "showdownId": "Rock Slide",
+            "canonicalId": "move.Rock Slide",
+            "entityType": "move",
+            "displayName": "Rock Slide",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 105,
+        "spa": 75,
+        "spd": 77,
+        "hp": 157,
+        "atk": 150,
+        "spe": 63
+      },
+      "ability": {
+        "showdownId": "Intimidate",
+        "canonicalId": "ability.intimidate",
+        "entityType": "ability",
+        "displayName": "威吓",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OWN_TO_OPPONENT",
+    "defenderIdentity": {
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      }
+    },
+    "defenderProfileSet": {
+      "defenderSpecies": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-defender",
+          "isSelected": true,
+          "includedInEnvelope": true,
+          "actualStats": {
+            "def": 120,
+            "spa": 194,
+            "spd": 100,
+            "hp": 161,
+            "atk": 72,
+            "spe": 127
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Flash Fire",
+            "canonicalId": "ability.flashfire",
+            "entityType": "ability",
+            "displayName": "引火",
+            "source": "user"
+          }
+        }
+      ],
+      "selectedProfileId": "manual-exact-defender"
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "SINGLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OWN",
+    "defenderSide": "OPPONENT",
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "moveId": "Rock Slide"
+    },
+    "requestId": "android-manual-1797132205773",
+    "attacker": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Dragon Claw",
+            "canonicalId": "move.Dragon Claw",
+            "entityType": "move",
+            "displayName": "Dragon Claw",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        },
+        {
+          "move": {
+            "showdownId": "Rock Slide",
+            "canonicalId": "move.Rock Slide",
+            "entityType": "move",
+            "displayName": "Rock Slide",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 105,
+        "spa": 75,
+        "spd": 77,
+        "hp": 157,
+        "atk": 150,
+        "spe": 63
+      },
+      "ability": {
+        "showdownId": "Intimidate",
+        "canonicalId": "ability.intimidate",
+        "entityType": "ability",
+        "displayName": "威吓",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OWN_TO_OPPONENT",
+    "defenderIdentity": {
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      }
+    },
+    "defenderProfileSet": {
+      "defenderSpecies": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-defender",
+          "isSelected": true,
+          "includedInEnvelope": true,
+          "actualStats": {
+            "def": 120,
+            "spa": 194,
+            "spd": 100,
+            "hp": 161,
+            "atk": 72,
+            "spe": 127
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Flash Fire",
+            "canonicalId": "ability.flashfire",
+            "entityType": "ability",
+            "displayName": "引火",
+            "source": "user"
+          }
+        }
+      ],
+      "selectedProfileId": "manual-exact-defender"
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "SINGLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OPPONENT",
+    "defenderSide": "OWN",
+    "attackerProfileSet": {
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-attacker",
+          "moves": [
+            {
+              "move": {
+                "showdownId": "Dragon Claw",
+                "canonicalId": "move.Dragon Claw",
+                "entityType": "move",
+                "displayName": "Dragon Claw",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            },
+            {
+              "move": {
+                "showdownId": "Rock Slide",
+                "canonicalId": "move.Rock Slide",
+                "entityType": "move",
+                "displayName": "Rock Slide",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            }
+          ],
+          "isSelected": true,
+          "actualStats": {
+            "def": 105,
+            "spa": 75,
+            "spd": 77,
+            "hp": 157,
+            "atk": 150,
+            "spe": 63
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Intimidate",
+            "canonicalId": "ability.intimidate",
+            "entityType": "ability",
+            "displayName": "威吓",
+            "source": "user"
+          }
+        }
+      ],
+      "attackerSpecies": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "selectedProfileId": "manual-exact-attacker"
+    },
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "legalMovePoolVersion": "provided-team-v1",
+      "source": "OPPONENT_LEGAL_MOVE_POOL",
+      "moveId": "Dragon Claw"
+    },
+    "attackerLegalMovePool": {
+      "learnableMoves": [
+        {
+          "showdownId": "Dragon Claw",
+          "canonicalId": "move.Dragon Claw",
+          "entityType": "move",
+          "displayName": "Dragon Claw",
+          "source": "user"
+        },
+        {
+          "showdownId": "Rock Slide",
+          "canonicalId": "move.Rock Slide",
+          "entityType": "move",
+          "displayName": "Rock Slide",
+          "source": "user"
+        }
+      ],
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "rulesetVersion": "provided-team-v1",
+      "source": "USER_PATCH"
+    },
+    "requestId": "android-manual-1797132205774",
+    "attackerIdentity": {
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OPPONENT_TO_OWN",
+    "defender": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Protect",
+            "canonicalId": "move.Protect",
+            "entityType": "move",
+            "displayName": "Protect",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 120,
+        "spa": 194,
+        "spd": 100,
+        "hp": 161,
+        "atk": 72,
+        "spe": 127
+      },
+      "ability": {
+        "showdownId": "Flash Fire",
+        "canonicalId": "ability.flashfire",
+        "entityType": "ability",
+        "displayName": "引火",
+        "source": "user"
+      }
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "SINGLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OPPONENT",
+    "defenderSide": "OWN",
+    "attackerProfileSet": {
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-attacker",
+          "moves": [
+            {
+              "move": {
+                "showdownId": "Dragon Claw",
+                "canonicalId": "move.Dragon Claw",
+                "entityType": "move",
+                "displayName": "Dragon Claw",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            },
+            {
+              "move": {
+                "showdownId": "Rock Slide",
+                "canonicalId": "move.Rock Slide",
+                "entityType": "move",
+                "displayName": "Rock Slide",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            }
+          ],
+          "isSelected": true,
+          "actualStats": {
+            "def": 105,
+            "spa": 75,
+            "spd": 77,
+            "hp": 157,
+            "atk": 150,
+            "spe": 63
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Intimidate",
+            "canonicalId": "ability.intimidate",
+            "entityType": "ability",
+            "displayName": "威吓",
+            "source": "user"
+          }
+        }
+      ],
+      "attackerSpecies": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "selectedProfileId": "manual-exact-attacker"
+    },
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "legalMovePoolVersion": "provided-team-v1",
+      "source": "OPPONENT_LEGAL_MOVE_POOL",
+      "moveId": "Rock Slide"
+    },
+    "attackerLegalMovePool": {
+      "learnableMoves": [
+        {
+          "showdownId": "Dragon Claw",
+          "canonicalId": "move.Dragon Claw",
+          "entityType": "move",
+          "displayName": "Dragon Claw",
+          "source": "user"
+        },
+        {
+          "showdownId": "Rock Slide",
+          "canonicalId": "move.Rock Slide",
+          "entityType": "move",
+          "displayName": "Rock Slide",
+          "source": "user"
+        }
+      ],
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "rulesetVersion": "provided-team-v1",
+      "source": "USER_PATCH"
+    },
+    "requestId": "android-manual-1797132205776",
+    "attackerIdentity": {
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OPPONENT_TO_OWN",
+    "defender": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Protect",
+            "canonicalId": "move.Protect",
+            "entityType": "move",
+            "displayName": "Protect",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 120,
+        "spa": 194,
+        "spd": 100,
+        "hp": 161,
+        "atk": 72,
+        "spe": 127
+      },
+      "ability": {
+        "showdownId": "Flash Fire",
+        "canonicalId": "ability.flashfire",
+        "entityType": "ability",
+        "displayName": "引火",
+        "source": "user"
+      }
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "DOUBLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OWN",
+    "defenderSide": "OPPONENT",
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "moveId": "Dragon Claw"
+    },
+    "requestId": "android-manual-1797132205780",
+    "attacker": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Dragon Claw",
+            "canonicalId": "move.Dragon Claw",
+            "entityType": "move",
+            "displayName": "Dragon Claw",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        },
+        {
+          "move": {
+            "showdownId": "Rock Slide",
+            "canonicalId": "move.Rock Slide",
+            "entityType": "move",
+            "displayName": "Rock Slide",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 105,
+        "spa": 75,
+        "spd": 77,
+        "hp": 157,
+        "atk": 150,
+        "spe": 63
+      },
+      "ability": {
+        "showdownId": "Intimidate",
+        "canonicalId": "ability.intimidate",
+        "entityType": "ability",
+        "displayName": "威吓",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OWN_TO_OPPONENT",
+    "defenderIdentity": {
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      }
+    },
+    "defenderProfileSet": {
+      "defenderSpecies": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-defender",
+          "isSelected": true,
+          "includedInEnvelope": true,
+          "actualStats": {
+            "def": 120,
+            "spa": 194,
+            "spd": 100,
+            "hp": 161,
+            "atk": 72,
+            "spe": 127
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Flash Fire",
+            "canonicalId": "ability.flashfire",
+            "entityType": "ability",
+            "displayName": "引火",
+            "source": "user"
+          }
+        }
+      ],
+      "selectedProfileId": "manual-exact-defender"
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "DOUBLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OWN",
+    "defenderSide": "OPPONENT",
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "moveId": "Rock Slide"
+    },
+    "requestId": "android-manual-1797132205781",
+    "attacker": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Dragon Claw",
+            "canonicalId": "move.Dragon Claw",
+            "entityType": "move",
+            "displayName": "Dragon Claw",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        },
+        {
+          "move": {
+            "showdownId": "Rock Slide",
+            "canonicalId": "move.Rock Slide",
+            "entityType": "move",
+            "displayName": "Rock Slide",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 105,
+        "spa": 75,
+        "spd": 77,
+        "hp": 157,
+        "atk": 150,
+        "spe": 63
+      },
+      "ability": {
+        "showdownId": "Intimidate",
+        "canonicalId": "ability.intimidate",
+        "entityType": "ability",
+        "displayName": "威吓",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OWN_TO_OPPONENT",
+    "defenderIdentity": {
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      }
+    },
+    "defenderProfileSet": {
+      "defenderSpecies": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-defender",
+          "isSelected": true,
+          "includedInEnvelope": true,
+          "actualStats": {
+            "def": 120,
+            "spa": 194,
+            "spd": 100,
+            "hp": 161,
+            "atk": 72,
+            "spe": 127
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Flash Fire",
+            "canonicalId": "ability.flashfire",
+            "entityType": "ability",
+            "displayName": "引火",
+            "source": "user"
+          }
+        }
+      ],
+      "selectedProfileId": "manual-exact-defender"
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "DOUBLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OPPONENT",
+    "defenderSide": "OWN",
+    "attackerProfileSet": {
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-attacker",
+          "moves": [
+            {
+              "move": {
+                "showdownId": "Dragon Claw",
+                "canonicalId": "move.Dragon Claw",
+                "entityType": "move",
+                "displayName": "Dragon Claw",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            },
+            {
+              "move": {
+                "showdownId": "Rock Slide",
+                "canonicalId": "move.Rock Slide",
+                "entityType": "move",
+                "displayName": "Rock Slide",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            }
+          ],
+          "isSelected": true,
+          "actualStats": {
+            "def": 105,
+            "spa": 75,
+            "spd": 77,
+            "hp": 157,
+            "atk": 150,
+            "spe": 63
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Intimidate",
+            "canonicalId": "ability.intimidate",
+            "entityType": "ability",
+            "displayName": "威吓",
+            "source": "user"
+          }
+        }
+      ],
+      "attackerSpecies": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "selectedProfileId": "manual-exact-attacker"
+    },
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "legalMovePoolVersion": "provided-team-v1",
+      "source": "OPPONENT_LEGAL_MOVE_POOL",
+      "moveId": "Dragon Claw"
+    },
+    "attackerLegalMovePool": {
+      "learnableMoves": [
+        {
+          "showdownId": "Dragon Claw",
+          "canonicalId": "move.Dragon Claw",
+          "entityType": "move",
+          "displayName": "Dragon Claw",
+          "source": "user"
+        },
+        {
+          "showdownId": "Rock Slide",
+          "canonicalId": "move.Rock Slide",
+          "entityType": "move",
+          "displayName": "Rock Slide",
+          "source": "user"
+        }
+      ],
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "rulesetVersion": "provided-team-v1",
+      "source": "USER_PATCH"
+    },
+    "requestId": "android-manual-1797132205781",
+    "attackerIdentity": {
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OPPONENT_TO_OWN",
+    "defender": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Protect",
+            "canonicalId": "move.Protect",
+            "entityType": "move",
+            "displayName": "Protect",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 120,
+        "spa": 194,
+        "spd": 100,
+        "hp": 161,
+        "atk": 72,
+        "spe": 127
+      },
+      "ability": {
+        "showdownId": "Flash Fire",
+        "canonicalId": "ability.flashfire",
+        "entityType": "ability",
+        "displayName": "引火",
+        "source": "user"
+      }
+    }
+  },
+  {
+    "battle": {
+      "attackerSideConditions": {},
+      "defenderSideConditions": {
+        "reflect": false,
+        "lightScreen": false
+      },
+      "weather": "NONE",
+      "isCritical": false,
+      "battleType": "DOUBLE",
+      "terrain": "NONE"
+    },
+    "attackerSide": "OPPONENT",
+    "defenderSide": "OWN",
+    "attackerProfileSet": {
+      "profiles": [
+        {
+          "profileName": "手动精确配置",
+          "statPoints": {},
+          "level": 50,
+          "profileId": "manual-exact-attacker",
+          "moves": [
+            {
+              "move": {
+                "showdownId": "Dragon Claw",
+                "canonicalId": "move.Dragon Claw",
+                "entityType": "move",
+                "displayName": "Dragon Claw",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            },
+            {
+              "move": {
+                "showdownId": "Rock Slide",
+                "canonicalId": "move.Rock Slide",
+                "entityType": "move",
+                "displayName": "Rock Slide",
+                "source": "user"
+              },
+              "source": "PROFILE_PRESET"
+            }
+          ],
+          "isSelected": true,
+          "actualStats": {
+            "def": 105,
+            "spa": 75,
+            "spd": 77,
+            "hp": 157,
+            "atk": 150,
+            "spe": 63
+          },
+          "source": "MANUAL_CURRENT",
+          "ability": {
+            "showdownId": "Intimidate",
+            "canonicalId": "ability.intimidate",
+            "entityType": "ability",
+            "displayName": "威吓",
+            "source": "user"
+          }
+        }
+      ],
+      "attackerSpecies": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "selectedProfileId": "manual-exact-attacker"
+    },
+    "moveSelection": {
+      "mode": "ONE_MOVE",
+      "legalMovePoolVersion": "provided-team-v1",
+      "source": "OPPONENT_LEGAL_MOVE_POOL",
+      "moveId": "Rock Slide"
+    },
+    "attackerLegalMovePool": {
+      "learnableMoves": [
+        {
+          "showdownId": "Dragon Claw",
+          "canonicalId": "move.Dragon Claw",
+          "entityType": "move",
+          "displayName": "Dragon Claw",
+          "source": "user"
+        },
+        {
+          "showdownId": "Rock Slide",
+          "canonicalId": "move.Rock Slide",
+          "entityType": "move",
+          "displayName": "Rock Slide",
+          "source": "user"
+        }
+      ],
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      },
+      "rulesetVersion": "provided-team-v1",
+      "source": "USER_PATCH"
+    },
+    "requestId": "android-manual-1797132205782",
+    "attackerIdentity": {
+      "species": {
+        "showdownId": "Mawile",
+        "canonicalId": "species.mawile",
+        "entityType": "species",
+        "displayName": "大嘴娃",
+        "source": "user"
+      }
+    },
+    "calculationMode": "EXACT",
+    "calculationDirection": "OPPONENT_TO_OWN",
+    "defender": {
+      "statPoints": {},
+      "species": {
+        "showdownId": "Armarouge",
+        "canonicalId": "species.armarouge",
+        "entityType": "species",
+        "displayName": "红莲铠骑",
+        "source": "user"
+      },
+      "level": 50,
+      "moves": [
+        {
+          "move": {
+            "showdownId": "Protect",
+            "canonicalId": "move.Protect",
+            "entityType": "move",
+            "displayName": "Protect",
+            "source": "user"
+          },
+          "source": "OWN_BUILD"
+        }
+      ],
+      "actualStats": {
+        "def": 120,
+        "spa": 194,
+        "spd": 100,
+        "hp": 161,
+        "atk": 72,
+        "spe": 127
+      },
+      "ability": {
+        "showdownId": "Flash Fire",
+        "canonicalId": "ability.flashfire",
+        "entityType": "ability",
+        "displayName": "引火",
+        "source": "user"
+      }
+    }
+  }
+]

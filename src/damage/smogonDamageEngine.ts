@@ -566,6 +566,10 @@ function calculateMoveAgainstTargets(
     suppressPokemonAbility(defender, target.build, request.battle);
     const move = createMove(moveBuild, attackerBuild, request.battle, warnings, attacker.ability);
     const field = createField(request);
+    if (request.battle.attackerSideConditions?.fireBoost === undefined &&
+        attacker.hasAbility('Flash Fire') && attacker.abilityOn) {
+      field.attackerSide.isFireBoost = true;
+    }
     const interruption = activeFieldMoveInterruption(
       request,
       attackerBuild,
@@ -782,7 +786,6 @@ function createMove(
   return new SmogonMove(CHAMPIONS_GENERATION, moveName, {
     ability: attackerAbility,
     item: attacker.item?.showdownId,
-    species: attacker.form?.showdownId || attacker.species.showdownId,
     isCrit: moveBuild.isCritical ?? battle.isCritical,
     isStellarFirstUse: moveBuild.isStellarFirstUse,
     hits: moveBuild.hits,
@@ -987,6 +990,7 @@ function mapSideConditions(side: SideConditions = {}) {
     isForesight: side.foresight,
     isTailwind: side.tailwind,
     isHelpingHand: side.helpingHand,
+    isFireBoost: side.fireBoost,
     isFlowerGift: side.flowerGift,
     isPowerTrick: side.powerTrick,
     isFriendGuard: side.friendGuard,

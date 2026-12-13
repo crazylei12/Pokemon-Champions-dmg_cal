@@ -220,18 +220,66 @@ test('damage follows DOUBLE to SINGLE to DOUBLE on the same request without stal
   }
 });
 
+test('Fire Boost is independent of the current ability and preserves legacy Flash Fire activation', async () => {
+  const engine = await loadEngine();
+  const team = await loadFixture();
+  const attacker = withOnlyMove(team.pokemon[0], 'Flamethrower');
+  attacker.ability = ability('Flash Fire');
+  attacker.abilityOn = false;
+  const defender = structuredClone(team.pokemon[1]);
+  defender.ability = ability('Illuminate');
+  const request = ownOutputRequest(attacker, defender, 'move.flamethrower');
+  const normal = selectedDamageRange(engine, request);
+  request.attacker.abilityOn = true;
+  const boosted = selectedDamageRange(engine, request);
+  assert.ok(boosted[0] > normal[0]);
+  for (const direction of ['OWN_TO_OPPONENT', 'OPPONENT_TO_OWN']) {
+    const current = direction === 'OWN_TO_OPPONENT'
+      ? request
+      : opponentOutputRequest(attacker, defender, 'move.flamethrower');
+    const build = direction === 'OWN_TO_OPPONENT' ? current.attacker : current.attackerProfileSet.profiles[0];
+    build.ability = ability('Illuminate');
+    build.abilityOn = true;
+    assert.deepEqual(selectedDamageRange(engine, current), normal, 'unrelated abilityOn cannot activate Fire Boost');
+    current.battle.attackerSideConditions = {fireBoost: true};
+    assert.deepEqual(selectedDamageRange(engine, current), boosted, `${direction}: retained boost after ability change`);
+    current.battle.attackerSideConditions.fireBoost = false;
+    assert.deepEqual(selectedDamageRange(engine, current), normal, 'explicitly cleared boost must not remain');
+  }
+});
+
+test('retained Fire Boost stacks with Solar Power after Mega evolution in sunlight', async () => {
+  const engine = await loadEngine();
+  const team = await loadFixture();
+  const attacker = withOnlyMove(team.pokemon[0], 'Flamethrower');
+  attacker.species = {entityType: 'species', canonicalId: 'species.houndoommega', showdownId: 'Houndoom-Mega'};
+  delete attacker.actualStats;
+  delete attacker.item;
+  attacker.ability = ability('Solar Power');
+  const defender = structuredClone(team.pokemon[1]);
+  defender.ability = ability('Illuminate');
+  const request = ownOutputRequest(attacker, defender, 'move.flamethrower');
+  request.battle.weather = 'Sun';
+  const normal = selectedDamageRange(engine, request);
+  request.battle.attackerSideConditions = {fireBoost: true};
+  const boosted = selectedDamageRange(engine, request);
+  assert.ok(boosted[0] > normal[0] && boosted[1] > normal[1], `${normal} -> ${boosted}`);
+  request.battle.attackerSideConditions.fireBoost = false;
+  assert.deepEqual(selectedDamageRange(engine, request), normal);
+});
+
 test('generated Android asset exposes engine metadata', async () => {
   const engine = await loadEngine();
   assert.ok(engine);
   const info = JSON.parse(engine.getEngineInfo());
   assert.equal(
     info.version,
-    'pokemon-champions-smogon-0.12.0-eb9c8c1+champions-20261203'
+    'pokemon-champions-smogon-0.12.0-99d9953+champions-20261213'
   );
   assert.equal(info.generation, 'Champions');
   assert.equal(info.offline, true);
-  assert.equal(info.mechanicsExtension.version, '1.0.1');
-  assert.equal(info.mechanicsExtension.upstreamRevision, 'eb9c8c198f731a7ba12f1a2d0453d23e03b0869f');
+  assert.equal(info.mechanicsExtension.version, '1.0.2');
+  assert.equal(info.mechanicsExtension.upstreamRevision, '99d995322262893cbf841b7e11b05c273ea2c807');
 });
 
 test('Champions stat drops use modern stat-stage rounding', () => {
@@ -390,7 +438,7 @@ test('Champions redirection changes the target and preserves Lightning Rod immun
   stormDrainTarget.ability = ability('Storm Drain');
   const directWaterTarget = ownOutputRequest(waterAttacker, stormDrainTarget, 'move.waterpulse');
   directWaterTarget.battle.battleType = 'DOUBLE';
-  assert.deepEqual(selectedDamageRange(engine, directWaterTarget), [34, 42]);
+  assert.deepEqual(selectedDamageRange(engine, directWaterTarget), [0, 0]);
 
   const weatherBallAttacker = withOnlyMove(team.pokemon[0], 'Weather Ball');
   const weatherBall = ownOutputRequest(weatherBallAttacker, team.pokemon[1], 'move.weatherball');

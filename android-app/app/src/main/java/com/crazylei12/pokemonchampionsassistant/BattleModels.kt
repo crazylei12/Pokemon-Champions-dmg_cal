@@ -207,16 +207,32 @@ data class OpponentManualOverride(
 data class BattlePokemonCondition(
     val burned: Boolean = false,
     val stages: BattleStatStages = BattleStatStages(),
+    val fireBoost: Boolean = false,
+    val poisoned: Boolean = false,
 ) {
+    val status: String? get() = when {
+        burned -> "brn"
+        poisoned -> "psn"
+        else -> null
+    }
+
+    fun withBurned(enabled: Boolean) = copy(burned = enabled, poisoned = poisoned && !enabled)
+
+    fun withPoisoned(enabled: Boolean) = copy(poisoned = enabled, burned = burned && !enabled)
+
     fun toJson() = JSONObject().apply {
         put("burned", burned)
         put("stages", stages.toJson())
+        put("fireBoost", fireBoost)
+        put("poisoned", poisoned)
     }
 
     companion object {
         fun fromJson(json: JSONObject?) = if (json == null) BattlePokemonCondition() else BattlePokemonCondition(
             burned = json.optBoolean("burned"),
             stages = BattleStatStages.fromJson(json.optJSONObject("stages")),
+            fireBoost = json.optBoolean("fireBoost"),
+            poisoned = json.optBoolean("poisoned") && !json.optBoolean("burned"),
         )
     }
 }
@@ -487,7 +503,7 @@ data class OpponentPreset(
     val item: EntityValue?,
     val moves: List<MoveValue>,
 ) {
-    fun toProfileJson(stages: BattleStatStages, burned: Boolean) = JSONObject().apply {
+    fun toProfileJson(stages: BattleStatStages, burned: Boolean, poisoned: Boolean = false) = JSONObject().apply {
         put("profileId", profileId)
         put("profileName", profileName)
         put("source", source)
@@ -503,7 +519,7 @@ data class OpponentPreset(
             moves.forEach { move -> put(JSONObject().put("move", move.entity.toJson()).put("source", "PROFILE_PRESET")) }
         })
         if (stages.toJson().length() > 0) put("statStages", stages.toJson())
-        if (burned) put("status", "brn")
+        if (burned) put("status", "brn") else if (poisoned) put("status", "psn")
     }
 }
 
@@ -1404,9 +1420,39 @@ fun buildBattleDamageRequest(
         activeOwnPokemon = activeOwnPokemonEffects(state, ownTeam, presetRepository),
         activeOpponentPokemon = activeOpponentPokemonEffects(session, preset, presetRepository),
     )
+    return assembleBattleDamageRequest(
+        state = state,
+        own = own,
+        opponent = opponent,
+        ownCondition = ownCondition,
+        opponentCondition = opponentCondition,
+        preset = preset,
+        legalMoves = legalMoves,
+        activeAbilityEffects = activeAbilityEffects,
+        legalMovePoolVersion = presetRepository.legalMovePoolVersion,
+        legalMovePoolSource = presetRepository.legalMovePoolSource,
+        legalMovePoolDataDate = presetRepository.legalMovePoolDataDate,
+        allOwnMoves = allOwnMoves,
+    )
+}
+
+internal fun assembleBattleDamageRequest(
+    state: BattleCalculationState,
+    own: PokemonConfig,
+    opponent: EntityValue,
+    ownCondition: BattlePokemonCondition,
+    opponentCondition: BattlePokemonCondition,
+    preset: OpponentPreset,
+    legalMoves: List<MoveValue>,
+    activeAbilityEffects: ActiveBattleAbilityEffects,
+    legalMovePoolVersion: String,
+    legalMovePoolSource: String,
+    legalMovePoolDataDate: String?,
+    allOwnMoves: Boolean = false,
+): String {
     val ownBuild = PokemonEditorState.from(own).toBuildJson("OWN_BUILD").apply {
         if (ownCondition.stages.toJson().length() > 0) put("statStages", ownCondition.stages.toJson())
-        if (ownCondition.burned) put("status", "brn")
+        ownCondition.status?.let { put("status", it) }
         if (state.direction == "OWN_TO_OPPONENT" && activeAbilityEffects.attackingPlusMinus) {
             put("abilityOn", true)
         }
@@ -1445,13 +1491,14 @@ fun buildBattleDamageRequest(
             put("defenderProfileSet", JSONObject().apply {
                 put("defenderSpecies", opponentEntity)
                 put("selectedProfileId", preset.profileId)
-                put("profiles", JSONArray().put(preset.toProfileJson(opponentCondition.stages, opponentCondition.burned)))
+                put("profiles", JSONArray().put(preset.toProfileJson(opponentCondition.stages, opponentCondition.burned, opponentCondition.poisoned)))
             })
             put("moveSelection", JSONObject().apply {
                 put("mode", if (allOwnMoves) "ALL_ATTACKER_MOVES" else "ONE_MOVE")
                 if (!allOwnMoves) state.selectedMoveId?.let { put("moveId", it) }
             })
             battle.put("attackerSideConditions", JSONObject().apply {
+                put("fireBoost", ownCondition.fireBoost)
                 put("helpingHand", state.battleType == "DOUBLE" && state.helpingHand)
                 put("battery", activeAbilityEffects.attackingBattery)
                 put("powerSpot", activeAbilityEffects.attackingPowerSpot)
@@ -1477,16 +1524,16 @@ fun buildBattleDamageRequest(
                 put("attackerSpecies", opponentEntity)
                 put("selectedProfileId", preset.profileId)
                 put("profiles", JSONArray().put(
-                    preset.toProfileJson(opponentCondition.stages, opponentCondition.burned).apply {
+                    preset.toProfileJson(opponentCondition.stages, opponentCondition.burned, opponentCondition.poisoned).apply {
                         if (activeAbilityEffects.attackingPlusMinus) put("abilityOn", true)
                     },
                 ))
             })
             put("attackerLegalMovePool", JSONObject().apply {
                 put("species", opponentEntity)
-                put("rulesetVersion", presetRepository.legalMovePoolVersion)
-                put("source", presetRepository.legalMovePoolSource)
-                presetRepository.legalMovePoolDataDate?.let { put("dataDate", it) }
+                put("rulesetVersion", legalMovePoolVersion)
+                put("source", legalMovePoolSource)
+                legalMovePoolDataDate?.let { put("dataDate", it) }
                 put("learnableMoves", JSONArray().apply { legalMoves.forEach { put(it.entity.toJson()) } })
             })
             put("defender", ownBuild)
@@ -1494,9 +1541,10 @@ fun buildBattleDamageRequest(
                 put("mode", "ONE_MOVE")
                 state.selectedMoveId?.let { put("moveId", it) }
                 put("source", "OPPONENT_LEGAL_MOVE_POOL")
-                put("legalMovePoolVersion", presetRepository.legalMovePoolVersion)
+                put("legalMovePoolVersion", legalMovePoolVersion)
             })
             battle.put("attackerSideConditions", JSONObject().apply {
+                put("fireBoost", opponentCondition.fireBoost)
                 put("helpingHand", state.battleType == "DOUBLE" && state.helpingHand)
                 put("battery", activeAbilityEffects.attackingBattery)
                 put("powerSpot", activeAbilityEffects.attackingPowerSpot)
@@ -1579,7 +1627,7 @@ private fun Map<Int, SpeedPokemonModifiers>.toSpeedModifiersJson() = JSONObject(
     forEach { (slot, modifiers) -> put(slot.toString(), modifiers.toJson()) }
 }
 
-private fun BattlePokemonCondition.isDefault(): Boolean = !burned && stages == BattleStatStages()
+private fun BattlePokemonCondition.isDefault(): Boolean = !burned && !poisoned && !fireBoost && stages == BattleStatStages()
 
 private fun Map<Int, BattlePokemonCondition>.withCondition(
     slot: Int,

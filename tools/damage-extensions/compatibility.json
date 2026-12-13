@@ -1,9 +1,9 @@
 {
-  "version": "1.0.1",
-  "upstreamRevision": "eb9c8c198f731a7ba12f1a2d0453d23e03b0869f",
+  "version": "1.0.2",
+  "upstreamRevision": "99d995322262893cbf841b7e11b05c273ea2c807",
   "sources": {
-    "champions": "d93f27bf742c55e8feb8faca967402329eedd810bbc8681f49e111499658f3bb",
-    "field": "d267150d310cbafd63c4356c5aebfe179540f92a4e5ce6de0af07e590cd186bc"
+    "champions": "bec2852d2a0612ed62dd4a1c63da32a8bfff5aebc22e72d2151a27a50667ed8f",
+    "field": "7acfa4c9a52623af1f04de29ac61c9953e9b7392244dfd89061b9e126a193d0c"
   },
   "rules": [
     "aura-break",
@@ -12,7 +12,8 @@
     "ally-steely-spirit",
     "flower-gift",
     "ruin-field",
-    "partner-unnerve"
+    "partner-unnerve",
+    "independent-fire-boost"
   ],
   "native": [
     "fairy-dark-aura",
@@ -21,6 +22,8 @@
     "punk-rock",
     "air-balloon",
     "normal-gem",
-    "automatic-terrain-seeds"
+    "automatic-terrain-seeds",
+    "toxic-boost",
+    "fire-boost-state"
   ]
 }

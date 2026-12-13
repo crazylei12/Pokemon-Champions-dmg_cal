@@ -2,9 +2,9 @@
 
 This repository is the curated public tree. It was created without the private repository's Git history.
 
-## Current release scope: v1.1.16
+## Current release scope: v1.1.17
 
-This release prepares only the standard Android ARM64 APK and a local commit; pushing, tagging and publishing a GitHub Release require a separate request. Replay and HarmonyOS branches and artifacts are outside this release. Apply the platform-specific checks below only to platforms and variants included in the requested release. This release enables direct public team-code queries using the explicitly authorized dedicated account session, including response session rotation and app-private persistence. Distinguish the earlier debug-build phone acceptance from this release build and complete battle acceptance.
+The user has authorized pushing the release commit and tag and publishing a stable GitHub Release with only the standard Android ARM64 APK. Replay and HarmonyOS branches and artifacts are outside this release. Apply the platform-specific checks below only to platforms and variants included in the requested release. This release updates the Champions kernel and metadata, adds poisoned and independent Fire Boost battle conditions, and verifies both calculation directions across format changes in the production phone WebView. Client Master Data v20, recognition templates and the previously authorized dedicated query session are unchanged. Distinguish the tested native-request/engine path from complete battle GUI acceptance.
 
 ## Every stable release (within its requested scope)
 

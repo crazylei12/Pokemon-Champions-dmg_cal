@@ -149,9 +149,17 @@ moveResult.assumptions
 - `getEngineInfo().mechanicsExtension` 显示实际打包的扩展版本和上游 revision。直接运行未打包的上游计算器不带扩展。
 - 维护与升级步骤见 [独立扩展说明](../tools/damage-extensions/README.md)。
 
-## 6. 2026-12-03 资源跟进（当前来源锁）
+## 6. 2026-12-03 资源跟进（历史来源锁）
 
 - 独立计算器固定为 `eb9c8c198f731a7ba12f1a2d0453d23e03b0869f`，Showdown 元数据快照固定为 `3d2b7c4d040a68d4c7790ba594699fa02ccbf070`；当前客户端目录仍为已核验的游戏 1.3.0 / Master Data v20。
 - 此次独立计算器提交只更新推荐配置；`calc/` 全目录相对上一固定版没有差异。扩展 `rules` / `native` 逐项沿用，两个目标模块的规范化 SHA-256 不变，仅将扩展兼容版本更新为 1.0.1 并核验新 Git revision。
 - 第 4、5 节保留历史过程；当前使用独立机制扩展，不是“没有机制扩展”的构建。毒暴走、引火跨 Mega 的独立状态及坚毅穿替身仍未由此次资源更新实现；Showdown 事件函数不进入元数据快照。
-- 当前引擎标签为 `pokemon-champions-smogon-0.12.0-eb9c8c1+champions-20261203`。资源同步与实机验收分开记录，见 [12 月 3 日维护记录](game_resource_update_2026-12-03_zh.md)。
+- 当时引擎标签为 `pokemon-champions-smogon-0.12.0-eb9c8c1+champions-20261203`。资源同步与实机验收分开记录，见 [12 月 3 日维护记录](game_resource_update_2026-12-03_zh.md)。
+
+## 7. 2026-12-13 当前来源锁与状态接口
+
+- damage-calc 固定为 `99d995322262893cbf841b7e11b05c273ea2c807`，Showdown 为 `24c80eefdadc02bbcac1d3a3e69c9f89dad244f7`，`@pkmn/dex` / `@pkmn/mods` 为 0.11.2；独立机制扩展为 1.0.2。引擎标签为 `pokemon-champions-smogon-0.12.0-99d9953+champions-20261213`。
+- `battle.attackerSideConditions.fireBoost` 显式映射上游 `Side.isFireBoost`，与当前特性独立，供已触发引火且随后 Mega 改变特性的状态使用。显式 false 清除强化；未提供字段时仅兼容旧 Flash Fire + abilityOn，不把其他特性的 abilityOn 当作引火。
+- 毒暴走由上游根据 status=psn/tox 自动应用物理招式 2 倍威力修正。对局 UI 的“中毒/剧毒”写入 psn，足以表达该倍率；不据此模拟剧毒回合递增伤害。
+- 引水现在免疫水招式；Special Order 自动给输入特攻等级增加一级并封顶 +6。调用方若已在现场等级中计入入场效果，应避免重复输入；此规则与上游自动场地种子叠加行为一样需明确区分。
+- 保留七项独立 rules，审计并更新源码摘要和 Slow Start 引入后的注入锚点。源码保持未修改；客户端 v20 目录未变。完整同步与验证结果见 [12 月 13 日维护记录](game_resource_update_2026-12-13_zh.md)。

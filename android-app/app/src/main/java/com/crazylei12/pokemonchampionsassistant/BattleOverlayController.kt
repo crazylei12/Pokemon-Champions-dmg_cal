@@ -1480,8 +1480,21 @@ internal class BattleOverlayController(
         content.addView(checkRow("极光幕", draft.ownAuroraVeil) { draft = draft.copy(ownAuroraVeil = it) })
         content.addView(checkRow("守住", draft.ownProtected) { draft = draft.copy(ownProtected = it) })
         var ownCondition = draft.ownCondition()
-        content.addView(checkRow("烧伤", ownCondition.burned) {
-            ownCondition = ownCondition.copy(burned = it)
+        lateinit var ownPoisonedCheck: CheckBox
+        val ownBurnedCheck = checkRow("烧伤", ownCondition.burned) {
+            ownCondition = ownCondition.withBurned(it)
+            ownPoisonedCheck.isChecked = ownCondition.poisoned
+            draft = draft.withOwnCondition(condition = ownCondition)
+        }
+        content.addView(ownBurnedCheck)
+        ownPoisonedCheck = checkRow("中毒/剧毒", ownCondition.poisoned) {
+            ownCondition = ownCondition.withPoisoned(it)
+            ownBurnedCheck.isChecked = ownCondition.burned
+            draft = draft.withOwnCondition(condition = ownCondition)
+        }
+        content.addView(ownPoisonedCheck)
+        content.addView(checkRow("引火增益已触发", ownCondition.fireBoost) {
+            ownCondition = ownCondition.copy(fireBoost = it)
             draft = draft.withOwnCondition(condition = ownCondition)
         })
         val ownStageHolder = arrayOf(ownCondition.stages)
@@ -1495,8 +1508,21 @@ internal class BattleOverlayController(
         content.addView(checkRow("极光幕", draft.opponentAuroraVeil) { draft = draft.copy(opponentAuroraVeil = it) })
         content.addView(checkRow("守住", draft.opponentProtected) { draft = draft.copy(opponentProtected = it) })
         var opponentCondition = draft.opponentCondition()
-        content.addView(checkRow("烧伤", opponentCondition.burned) {
-            opponentCondition = opponentCondition.copy(burned = it)
+        lateinit var opponentPoisonedCheck: CheckBox
+        val opponentBurnedCheck = checkRow("烧伤", opponentCondition.burned) {
+            opponentCondition = opponentCondition.withBurned(it)
+            opponentPoisonedCheck.isChecked = opponentCondition.poisoned
+            draft = draft.withOpponentCondition(condition = opponentCondition)
+        }
+        content.addView(opponentBurnedCheck)
+        opponentPoisonedCheck = checkRow("中毒/剧毒", opponentCondition.poisoned) {
+            opponentCondition = opponentCondition.withPoisoned(it)
+            opponentBurnedCheck.isChecked = opponentCondition.burned
+            draft = draft.withOpponentCondition(condition = opponentCondition)
+        }
+        content.addView(opponentPoisonedCheck)
+        content.addView(checkRow("引火增益已触发", opponentCondition.fireBoost) {
+            opponentCondition = opponentCondition.copy(fireBoost = it)
             draft = draft.withOpponentCondition(condition = opponentCondition)
         })
         val opponentStageHolder = arrayOf(opponentCondition.stages)

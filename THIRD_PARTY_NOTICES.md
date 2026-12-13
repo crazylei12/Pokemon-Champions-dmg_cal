@@ -14,7 +14,7 @@ The project MIT License applies only to material the project copyright holder ha
 
 - Upstream: <https://github.com/smogon/damage-calc>
 - Location: `external/smogon-damage-calc/` Git submodule
-- Pinned revision: `eb9c8c198f731a7ba12f1a2d0453d23e03b0869f`
+- Pinned revision: `99d995322262893cbf841b7e11b05c273ea2c807`
 - License: MIT
 - License copy: `third_party/licenses/smogon-damage-calc-MIT.txt`
 
@@ -23,16 +23,16 @@ The generated `android-app/app/src/main/assets/damage-engine.js` bundle and the 
 ## pkmn/ps (`@pkmn/dex` and `@pkmn/mods`)
 
 - Upstream: <https://github.com/pkmn/ps>
-- Packages: `@pkmn/dex` and `@pkmn/mods`, both version `0.11.0`
-- Referenced package revision: `2316008ce2fad7680a4491f1d07a740d9b4dc7b2`
+- Packages: `@pkmn/dex` and `@pkmn/mods`, both version `0.11.2`, with exact npm tarball integrity hashes retained in `package-lock.json`
+- Reviewed source revision: [`627408b1e3f2775da06442d87eb4f78ee0792338`](https://github.com/pkmn/ps/commit/627408b1e3f2775da06442d87eb4f78ee0792338), which sets both package versions to `0.11.2`; the published npm metadata does not declare a `gitHead`, so this source reference is not an npm-attested build revision
 - License: MIT
-- License copy: `third_party/licenses/pkmn-ps-MIT.txt`
+- License copies: `third_party/licenses/pkmn-ps-MIT.txt` and `third_party/licenses/pkmn-mods-MIT.txt`
 
-`tools/android/export-champions-presets.mjs` applies the `@pkmn/mods/champions` data to `@pkmn/dex` to obtain the pinned Pokémon Showdown Champions learnsets. Those results are included in the generated `src/data/damage/champions-presets.json` file, so the license is retained even though the packages themselves are not copied into the APK as standalone modules.
+`tools/android/export-champions-presets.mjs` applies the `@pkmn/mods/champions` data to `@pkmn/dex` to obtain the pinned Pokémon Showdown Champions learnsets. Those results are included in the generated `src/data/damage/champions-presets.json` file, so the license is retained even though the packages themselves are not copied into the APK as standalone modules. The reviewed repository-root MIT license is unchanged and credits `Copyright (c) 2020-2026 pkmn contributors`. The published `@pkmn/mods` package also carries a source-local MIT license with the separate notice `Copyright (c) 2011-2021 Guangcong Luo and other contributors http://pokemonshowdown.com/`; that notice remains applicable to its Showdown-derived data.
 
 ## Pokémon Showdown Champions supplement
 
-The Champions December data supplements in `src/data/damage/champions-showdown-snapshot.json` and `src/data/damage/champions-upstream-update.json` are derived directly from Pokémon Showdown (<https://github.com/smogon/pokemon-showdown>), revision `3d2b7c4d040a68d4c7790ba594699fa02ccbf070`, under the MIT license. Its license is retained in `third_party/licenses/pokemon-showdown-MIT.txt`. `tools/generate-champions-snapshot.mjs` records the source revision and regenerates metadata and learnset differences against the pinned @pkmn packages. Simulator event functions are not copied into these metadata snapshots. `tools/android/prepare-champions-calc.mjs` applies the supplements only to generated Champions calculator data; the upstream submodule source remains untouched. Named upstream additions do not assert verification of new client numeric IDs.
+The Champions December data supplements in `src/data/damage/champions-showdown-snapshot.json` and `src/data/damage/champions-upstream-update.json` are derived directly from Pokémon Showdown (<https://github.com/smogon/pokemon-showdown>), revision `24c80eefdadc02bbcac1d3a3e69c9f89dad244f7` (2026-12-10), under the MIT license. Its license is retained in `third_party/licenses/pokemon-showdown-MIT.txt`. `tools/generate-champions-snapshot.mjs` records the source revision and regenerates metadata and learnset differences against the pinned @pkmn packages. Simulator event functions are not copied into these metadata snapshots. `tools/android/prepare-champions-calc.mjs` applies the supplements only to generated Champions calculator data; the upstream submodule source remains untouched. Named upstream additions do not assert verification of new client numeric IDs.
 
 ## 42arch Pokémon Chinese dataset
 

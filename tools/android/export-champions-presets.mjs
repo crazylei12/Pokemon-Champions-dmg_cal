@@ -259,6 +259,7 @@ const output = {
   licenseAssets: [
     'licenses/smogon-damage-calc-MIT.txt',
     'licenses/pkmn-ps-MIT.txt',
+    'licenses/pkmn-mods-MIT.txt',
     'licenses/pokemon-showdown-MIT.txt',
   ],
   speciesCount: species.length,

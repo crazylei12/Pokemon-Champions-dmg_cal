@@ -34,6 +34,120 @@ class BattleStateAndReadinessTest {
     }
 
     @Test
+    fun fireBoostOnlyConditionsSurvivePersistenceAndRemainSlotLocal() {
+        val state = BattleCalculationState(ownSlot = 2, opponentSlot = 4)
+            .withOwnCondition(condition = BattlePokemonCondition(fireBoost = true))
+            .withOpponentCondition(condition = BattlePokemonCondition(fireBoost = true))
+        val saved = state.toJson()
+        assertTrue(saved.getJSONObject("ownConditions").getJSONObject("2").getBoolean("fireBoost"))
+        assertTrue(saved.getJSONObject("opponentConditions").getJSONObject("4").getBoolean("fireBoost"))
+
+        val restored = BattleCalculationState.fromJson(JSONObject(saved.toString()))
+        assertTrue(restored.ownCondition().fireBoost)
+        assertTrue(restored.opponentCondition().fireBoost)
+        assertEquals(BattlePokemonCondition(), restored.ownCondition(0))
+        assertEquals(BattlePokemonCondition(), restored.opponentCondition(0))
+        assertTrue(restored.withOwnCondition(condition = BattlePokemonCondition()).ownConditions.isEmpty())
+        assertTrue(restored.withOpponentCondition(condition = BattlePokemonCondition()).opponentConditions.isEmpty())
+        assertFalse(BattlePokemonCondition.fromJson(JSONObject().put("burned", true)).fireBoost)
+        assertFalse(BattlePokemonCondition.fromJson(JSONObject()).poisoned)
+    }
+
+    @Test
+    fun poisonAndBurnSelectionAreMutuallyExclusiveWithoutClearingFireBoostOrStages() {
+        val base = BattlePokemonCondition(fireBoost = true, stages = BattleStatStages(spa = 2))
+        val poisoned = base.withBurned(true).withPoisoned(true)
+        assertTrue(poisoned.poisoned)
+        assertFalse(poisoned.burned)
+        assertEquals("psn", poisoned.status)
+        val burned = poisoned.withBurned(true)
+        assertTrue(burned.burned)
+        assertFalse(burned.poisoned)
+        assertEquals("brn", burned.status)
+        assertEquals(base, burned.withBurned(false))
+        assertEquals(base, poisoned.withPoisoned(false))
+        assertEquals(poisoned, BattlePokemonCondition.fromJson(JSONObject(poisoned.toJson().toString())))
+        val restored = BattleCalculationState.fromJson(BattleCalculationState()
+            .withOpponentCondition(condition = BattlePokemonCondition(poisoned = true)).toJson())
+        assertTrue(restored.opponentCondition().poisoned)
+        val conflicting = BattlePokemonCondition.fromJson(JSONObject().put("burned", true).put("poisoned", true))
+        assertFalse(conflicting.burned && conflicting.poisoned)
+    }
+
+    @Test
+    fun battleRequestsUseOnlyTheCurrentAttackersFireBoostAndKeepStatusDirection() {
+        for (battleType in listOf("SINGLE", "DOUBLE")) {
+            for (direction in listOf("OWN_TO_OPPONENT", "OPPONENT_TO_OWN")) {
+                for (ownBoost in listOf(false, true)) {
+                    for (opponentBoost in listOf(false, true)) {
+                        for (ownPoisoned in listOf(false, true)) {
+                            val ownCondition = BattlePokemonCondition(fireBoost = ownBoost)
+                                .withBurned(!ownPoisoned).withPoisoned(ownPoisoned)
+                            val opponentCondition = BattlePokemonCondition(fireBoost = opponentBoost)
+                                .withBurned(ownPoisoned).withPoisoned(!ownPoisoned)
+                            val state = BattleCalculationState(
+                                direction = direction, battleType = battleType, ownSlot = 1, opponentSlot = 2,
+                            ).withOwnCondition(condition = ownCondition)
+                                .withOpponentCondition(condition = opponentCondition)
+                            val request = battleRequest(state)
+                            val ownAttacks = direction == "OWN_TO_OPPONENT"
+                            val ownBuild = request.getJSONObject(if (ownAttacks) "attacker" else "defender")
+                            val opponentProfile = request.getJSONObject(if (ownAttacks) "defenderProfileSet" else "attackerProfileSet")
+                                .getJSONArray("profiles").getJSONObject(0)
+                            assertEquals(if (ownPoisoned) "psn" else "brn", ownBuild.getString("status"))
+                            assertEquals(if (ownPoisoned) "brn" else "psn", opponentProfile.getString("status"))
+                            val battle = request.getJSONObject("battle")
+                            assertEquals(battleType, battle.getString("battleType"))
+                            assertEquals(if (ownAttacks) ownBoost else opponentBoost,
+                                battle.getJSONObject("attackerSideConditions").getBoolean("fireBoost"))
+                            assertFalse(battle.getJSONObject("defenderSideConditions").has("fireBoost"))
+                            assertFalse(ownBuild.has("abilityOn"))
+                            assertFalse(opponentProfile.has("abilityOn"))
+                        }
+                    }
+                }
+            }
+        }
+        val noStatus = battleRequest(BattleCalculationState())
+        assertFalse(noStatus.getJSONObject("attacker").has("status"))
+        assertFalse(noStatus.getJSONObject("defenderProfileSet").getJSONArray("profiles").getJSONObject(0).has("status"))
+    }
+
+    @Test
+    fun fireBoostSurvivesMegaAndAbilityChangesWithoutBecomingPlusMinusAbilityOn() {
+        val mega = EntityValue("species.houndoommega", "Houndoom-Mega", "超级黑鲁加", "species")
+        val changedAbility = EntityValue("ability.solarpower", "Solar Power", "太阳之力", "ability")
+        val changedPreset = battlePreset().copy(ability = changedAbility)
+        val state = BattleCalculationState(
+            ownFormOverrides = mapOf(0 to mega), opponentFormOverrides = mapOf(0 to mega),
+            opponentManualOverrides = mapOf(0 to OpponentManualOverride("test", StatFields(), null,
+                EntityValue("ability.flashfire", "Flash Fire", "引火", "ability"))),
+        ).withOwnCondition(condition = BattlePokemonCondition(fireBoost = true))
+            .withOpponentCondition(condition = BattlePokemonCondition(fireBoost = true))
+        val changed = retainOpponentFormConfiguration(state, 0, listOf(changedPreset), true) { manual, profileId ->
+            adaptSharedOpponentManualOverride(manual, profileId, listOf(changedAbility), changedAbility)
+        }
+        val restored = BattleCalculationState.fromJson(JSONObject(changed.toJson().toString()))
+        assertEquals("Solar Power", restored.opponentManualOverrides[0]?.ability?.showdownId)
+        assertTrue(restored.ownCondition().fireBoost)
+        assertTrue(restored.opponentCondition().fireBoost)
+        for (direction in listOf("OWN_TO_OPPONENT", "OPPONENT_TO_OWN")) {
+            val request = battleRequest(restored.copy(direction = direction),
+                own = pokemon(listOf(move("Flamethrower"))).copy(species = mega, ability = changedAbility),
+                opponent = mega, preset = changedPreset)
+            assertTrue(request.getJSONObject("battle").getJSONObject("attackerSideConditions").getBoolean("fireBoost"))
+            val ownBuild = request.getJSONObject(if (direction == "OWN_TO_OPPONENT") "attacker" else "defender")
+            assertEquals("Houndoom-Mega", ownBuild.getJSONObject("species").getString("showdownId"))
+            assertEquals("Solar Power", ownBuild.getJSONObject("ability").getString("showdownId"))
+            assertFalse(ownBuild.has("abilityOn"))
+        }
+        val plus = battleRequest(BattleCalculationState().withOwnCondition(condition = BattlePokemonCondition(fireBoost = true)),
+            attackingPlusMinus = true)
+        assertTrue(plus.getJSONObject("attacker").getBoolean("abilityOn"))
+        assertTrue(plus.getJSONObject("battle").getJSONObject("attackerSideConditions").getBoolean("fireBoost"))
+    }
+
+    @Test
     fun readinessRequiresStatsAbilityAndAtLeastOneMove() {
         val ready = pokemon(moves = listOf(move("Protect")))
 
@@ -548,6 +662,30 @@ class BattleStateAndReadinessTest {
         } finally {
             filesDir.deleteRecursively()
         }
+    }
+
+    private fun battlePreset() = OpponentPreset(
+        profileId = "test", profileName = "测试", source = "OPEN_SOURCE_PRESET", level = 50,
+        statPoints = StatFields(), actualStats = StatFields("100", "100", "100", "100", "100", "100"),
+        statAlignment = null, ability = EntityValue("ability.test", "Test Ability", "测试特性", "ability"),
+        item = null, moves = listOf(move("Flamethrower")),
+    )
+
+    private fun battleRequest(
+        state: BattleCalculationState,
+        own: PokemonConfig = pokemon(listOf(move("Flamethrower"))),
+        opponent: EntityValue = EntityValue("species.test", "Test", "测试", "species"),
+        preset: OpponentPreset = battlePreset(),
+        attackingPlusMinus: Boolean = false,
+    ): JSONObject {
+        val effects = resolveActiveBattleAbilityEffects(state.battleType, state.direction, state.ownSlot,
+            state.opponentSlot, emptyMap(), emptyMap()).copy(attackingPlusMinus = attackingPlusMinus)
+        return JSONObject(assembleBattleDamageRequest(
+            state = state, own = own, opponent = opponent,
+            ownCondition = state.ownCondition(), opponentCondition = state.opponentCondition(),
+            preset = preset, legalMoves = preset.moves, activeAbilityEffects = effects,
+            legalMovePoolVersion = "test", legalMovePoolSource = "test", legalMovePoolDataDate = null,
+        ))
     }
 
     private fun pokemon(moves: List<MoveValue>) = PokemonConfig(

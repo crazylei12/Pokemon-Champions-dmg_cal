@@ -8,9 +8,9 @@ const read = file => JSON.parse(fs.readFileSync(new URL(`../../${file}`, import.
 
 test('December data uses the reviewed Showdown revision and updated package baseline', () => {
   const snapshot = read('src/data/damage/champions-showdown-snapshot.json');
-  assert.equal(snapshot.dataDate, '2026-12-02');
-  assert.equal(snapshot.basePackages, '0.11.0');
-  assert.equal(snapshot.revision, '3d2b7c4d040a68d4c7790ba594699fa02ccbf070');
+  assert.equal(snapshot.dataDate, '2026-12-10');
+  assert.equal(snapshot.basePackages, '0.11.2');
+  assert.equal(snapshot.revision, '24c80eefdadc02bbcac1d3a3e69c9f89dad244f7');
 });
 
 test('December refresh replaces both Porygon-Z fallback images with Champions sprites', () => {
@@ -28,8 +28,8 @@ test('December refresh replaces both Porygon-Z fallback images with Champions sp
 
 test('December refresh exports the reviewed upstream recommendation set', () => {
   const presets = read('src/data/damage/champions-presets.json');
-  assert.equal(presets.profileCount, 449);
-  assert.equal(presets.upstreamUpdate.revision, '3d2b7c4d040a68d4c7790ba594699fa02ccbf070');
+  assert.equal(presets.profileCount, 453);
+  assert.equal(presets.upstreamUpdate.revision, '24c80eefdadc02bbcac1d3a3e69c9f89dad244f7');
   assert.equal(presets.learnsetClientCatalog.masterDataVersion, 20);
   assert.equal(presets.learnsetClientCatalog.forms, 428);
 });
@@ -96,7 +96,7 @@ test('upstream coverage rejects incorrect new stats and unverified client claims
   assert.throws(() => validateCatalogCoverage({...input, currentUpdate: {...input.currentUpdate, clientMappingVerified: false}}), /Unverified upstream data mislabeled/);
 });
 
-test('packaged new species calculate and Special Order preserves explicit current stages', async () => {
+test('packaged new species calculate and Special Order stacks one entry boost on supplied stages', async () => {
   const {currentUpdate} = await import('../champions-current-data.mjs');
   const context = {window: {}, console};
   vm.runInNewContext(fs.readFileSync(new URL('../../android-app/app/src/main/assets/damage-engine.js', import.meta.url), 'utf8'), context);
@@ -115,5 +115,6 @@ test('packaged new species calculate and Special Order preserves explicit curren
   for (const row of currentUpdate.species) assert.ok(calculate(row.showdownId, row.abilities[0]) > 0);
   const boosted = calculate('Tatsugiri-Curly-Mega', 'Special Order', 1);
   assert.ok(boosted > calculate('Tatsugiri-Curly-Mega', 'Special Order', 0));
-  assert.equal(boosted, calculate('Tatsugiri-Curly-Mega', 'Illuminate', 1));
+  assert.equal(boosted, calculate('Tatsugiri-Curly-Mega', 'Illuminate', 2));
+  assert.equal(calculate('Tatsugiri-Curly-Mega', 'Special Order', 6), calculate('Tatsugiri-Curly-Mega', 'Illuminate', 6));
 });
