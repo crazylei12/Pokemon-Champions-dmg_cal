@@ -169,6 +169,26 @@ internal object TeamCodeProtocolCrypto {
         throw TeamCodeDataException("无法解密官方队伍响应", lastError)
     }
 
+    fun decryptApiSessionId(
+        encrypted: String,
+        dummy: String,
+        token: String,
+        requestSessionId: String,
+        responseUserDataVersion: Long,
+    ): String {
+        try {
+            val first = md5("$requestSessionId\$$token\$$dummy")
+            val rotated = first.rotateLeft((dummy.toLong() % 32).toInt())
+            val key = first + md5("$responseUserDataVersion$rotated")
+            val iv = md5("$requestSessionId=$dummy=$token")
+            val sid = decryptRaw(encrypted, key, iv).toString(Charsets.UTF_8)
+            if (sid.length != 60) throw IllegalArgumentException()
+            return sid
+        } catch (_: Exception) {
+            throw TeamCodeDataException("官方队伍响应的轮换会话编号无效")
+        }
+    }
+
     private fun encrypt(text: String, keyHex: String, ivHex: String): String {
         val zipped = ByteArrayOutputStream().use { output ->
             GZIPOutputStream(output).use { it.write(text.toByteArray(Charsets.UTF_8)) }
@@ -184,14 +204,18 @@ internal object TeamCodeProtocolCrypto {
     }
 
     private fun decrypt(pmc: String, keyHex: String, ivHex: String): String {
+        val zipped = decryptRaw(pmc, keyHex, ivHex)
+        return GZIPInputStream(ByteArrayInputStream(zipped)).use { it.readBytes().toString(Charsets.UTF_8) }
+    }
+
+    private fun decryptRaw(pmc: String, keyHex: String, ivHex: String): ByteArray {
         val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
         cipher.init(
             Cipher.DECRYPT_MODE,
             SecretKeySpec(keyHex.hexBytes(), "AES"),
             IvParameterSpec(ivHex.hexBytes()),
         )
-        val zipped = cipher.doFinal(Base64.getDecoder().decode(pmc))
-        return GZIPInputStream(ByteArrayInputStream(zipped)).use { it.readBytes().toString(Charsets.UTF_8) }
+        return cipher.doFinal(Base64.getDecoder().decode(pmc))
     }
 
     private fun md5(value: String): String = digest("MD5", value)
@@ -332,6 +356,7 @@ internal class PokemonChampionsOfficialTeamCodeClient(
     private val randomInt: (origin: Int, bound: Int) -> Int = secureRandomInt(),
     private val clientVersionResolver: TeamCodeClientVersionResolver? = null,
     private val clientVersionStore: TeamCodeClientVersionStore? = null,
+    private val sessionStore: TeamCodeSavedSessionStore? = null,
 ) : TeamCodeLookup {
     init {
         require(identityUuid.matches(Regex("[A-Za-z0-9]{42}"))) {
@@ -343,6 +368,13 @@ internal class PokemonChampionsOfficialTeamCodeClient(
         val code = normalizeTeamCode(rawCode)
             ?: throw TeamCodeDataException("队伍码必须是 10 位英文字母或数字")
         return try {
+            val savedStore = sessionStore
+            if (savedStore != null) {
+                val savedResult = savedStore.withSession { session ->
+                    session?.let { resolveWithSavedSession(code, it, savedStore) }
+                }
+                if (savedResult != null) return savedResult
+            }
             val initialVersion = clientVersionStore?.load()
                 ?.takeIf(::isSupportedClientVersionFormat)
                 ?: OFFICIAL_CLIENT_VERSION
@@ -506,6 +538,64 @@ internal class PokemonChampionsOfficialTeamCodeClient(
         return entityMap.mapOfficialTeam(code, payload)
     }
 
+    private fun resolveWithSavedSession(
+        code: String,
+        session: TeamCodeSavedSession,
+        store: TeamCodeSavedSessionStore,
+    ): ResolvedTeamCode {
+        val requestSid = session.sid
+        val requestVersion = session.version
+        val dummy = nextDummy()
+        val outer = JSONObject(session.body.toString())
+        val pmp = outer.getJSONObject("pmp").put("udVer", requestVersion).put("code", code)
+        val pmc = TeamCodeProtocolCrypto.encryptApiPayload(pmp.toString(), dummy, session.token, requestSid, requestVersion)
+        outer.put("sid", requestSid).put("pmc", pmc)
+            .put("hsh", TeamCodeProtocolCrypto.createApiRequestHash(pmc, dummy, session.token, requestSid, nextHashRandom()))
+        val excludedHeaders = setOf("host", "cookie", "content-length", "connection", "x-pkb-dmy-val")
+        val headers = session.headers.filterKeys { it.lowercase() !in excludedHeaders }.toMutableMap()
+        headers["X-PKB-DMY-VAL"] = dummy
+        headers["Cookie"] = session.cookieHeader()
+        val response = transport.post(OfficialHttpRequest("/api/trainingcode/search", headers, outer.toString()))
+        session.mergeCookies(response.allHeaders("Set-Cookie"))
+        try {
+            if (response.status in MISSING_CODE_HTTP_STATUSES) throw TeamCodeNotFoundException()
+            requireHttpSuccess(response.status)
+            val responseOuter = parseObject(response.body, "官方队伍响应")
+            val responseCode = responseOuter.requiredApiCode()
+            if (responseCode in MISSING_CODE_API_CODES) throw TeamCodeNotFoundException()
+            if (responseCode != 0) {
+                throw TeamCodeResolverUnavailableException("已有会话查询失败（代码 $responseCode），请更新会话配置；不会自动重新登录")
+            }
+            val encrypted = responseOuter.optString("pmc").takeIf(String::isNotBlank)
+                ?: throw TeamCodeNotFoundException()
+            val responseDummy = response.firstHeader("X-PKB-DMY-VAL")
+                ?: throw TeamCodeDataException("官方队伍响应缺少解密参数")
+            // Both pmc and the raw (not gzipped) sid use this request's OLD sid/token.
+            val decrypted = TeamCodeProtocolCrypto.decryptApiPayload(encrypted, responseDummy, session.token, requestSid, requestVersion)
+            val payload = parseObject(decrypted.text, "官方队伍内容")
+            val nextSid = responseOuter.nonNull("sid")?.let {
+                if (it !is String) throw TeamCodeDataException("官方队伍响应的轮换会话编号无效")
+                TeamCodeProtocolCrypto.decryptApiSessionId(it, responseDummy, session.token, requestSid, decrypted.userDataVersion)
+            } ?: requestSid
+            val nextVersion = try {
+                val userData = payload.nonNull("UD")
+                if (userData != null && userData !is JSONObject) throw IllegalArgumentException()
+                if (userData is JSONObject && userData.has("udVer")) {
+                    TeamCodeSavedSession.validVersion(userData.get("udVer"))
+                } else decrypted.userDataVersion
+            } catch (_: Exception) {
+                throw TeamCodeDataException("官方队伍响应的数据版本无效")
+            }
+            session.sid = nextSid
+            session.version = nextVersion
+            responseOuter.nonNull("sexp")?.let { session.sexp = it }
+            return entityMap.mapOfficialTeam(code, payload)
+        } finally {
+            // Mapping may reject an unsupported team after the server has already rotated the session.
+            store.save(session)
+        }
+    }
+
     private fun authRequest(
         path: String,
         pmp: JSONObject,
@@ -608,11 +698,16 @@ internal class PokemonChampionsOfficialTeamCodeClient(
     }
 
     companion object {
-        fun fromContext(context: Context): PokemonChampionsOfficialTeamCodeClient =
+        fun fromContext(
+            context: Context,
+            transport: OfficialTeamCodeTransport = PokemonChampionsOfficialTransport(),
+        ): PokemonChampionsOfficialTeamCodeClient =
             PokemonChampionsOfficialTeamCodeClient(
                 identityUuid = BuildConfig.TEAM_CODE_GUEST_UUID,
                 entityMap = TeamCodeEntityMap.fromContext(context.applicationContext),
                 integrityProvider = PlayTeamCodeIntegrityProvider(context.applicationContext),
+                transport = transport,
+                sessionStore = TeamCodeSavedSessionStore.fromContext(context.applicationContext),
                 deviceName = Build.MANUFACTURER.uppercase() + " " + Build.MODEL,
                 osName = "Android OS ${Build.VERSION.RELEASE} / API-${Build.VERSION.SDK_INT}",
                 clientVersionResolver = PokemonChampionsAppStoreVersionResolver(),

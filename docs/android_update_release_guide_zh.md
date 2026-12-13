@@ -1,8 +1,16 @@
 # Android 版本、检查更新与发布渠道
 
-日期：2026-12-03
+日期：2026-12-13
 
 维护约定：此后只维护 Android 标准版（`main`）；鸿蒙版和录屏/回放版均停止维护，不再要求同步修改、测试、构建或发布。旧分支和发布包保留为历史存档。此约定取代旧的多平台、双分支发布要求。
+
+## 1.1.16 标准版本地构建记录
+
+- 版本 1.1.16 (21)，正式启用已授权分发的专用查询会话、响应 sid 轮换与私有状态持久化。
+- ARM64 正式签名包从 1.1.15 覆盖升级；真实 release 连续直查和 UI 预览通过，未保存或覆盖队伍，未执行完整对战验收。
+- 71 项引擎/目录、10 项协议、debug/release 各 187 项 JVM 测试、release lint 与包校验通过；生产依赖审计 0 vulnerabilities。
+- 本地产物 `Pokemon-Champions-Assistant-v1.1.16-arm64.apk`，72,334,578 字节，SHA-256 `2D602E51B89D9F39BDC9E98BA4309F801EDDD36EF0500C683CC37A16F01A673F`。
+- 本次只做本地提交与 main 合并，不推送、打 tag、上传或创建 GitHub Release。共享会话长期、多安装并发可用性未验证。详见 [1.1.16 发布说明](release_1.1.16_zh.md)。
 
 ## 1.1.15 标准版发布记录
 
@@ -69,7 +77,7 @@ Android App 从 `package.json` 读取统一版本：
 - `version`：用户可见的语义化版本，例如 `1.0.0`。
 - `androidVersionCode`：Android 安装系统使用的正整数，每次发布必须严格递增。
 
-当前正式版本为 `1.1.15 (20)`，后续只维护和发布 Android 标准版，正式 Release 提供 ARM64 APK。录屏版与 HarmonyOS 已停止维护，仅保留历史版本。App 设置页会显示这两个值。每次冷启动 App 会在后台检查一次更新，设置页也可主动点击“检查更新”；两种方式均访问下面的发布源：
+当前本地正式版本为 `1.1.16 (21)`，后续只维护和发布 Android 标准版，正式 Release 提供 ARM64 APK。录屏版与 HarmonyOS 已停止维护，仅保留历史版本。App 设置页会显示这两个值。每次冷启动 App 会在后台检查一次更新，设置页也可主动点击“检查更新”；两种方式均访问下面的发布源：
 
 ```text
 https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases

@@ -1,6 +1,5 @@
 package com.crazylei12.pokemonchampionsassistant
 
-import android.os.Build
 import android.os.Bundle
 import androidx.test.platform.app.InstrumentationRegistry
 import org.json.JSONArray
@@ -13,7 +12,7 @@ import org.junit.Test
 /** Explicit opt-in network check; never launches an Activity or the game. */
 class TeamCodeLiveQueryTest {
     @Test
-    fun queriesPublicCodesWithFreshAppAuthentication() {
+    fun queriesPublicCodesThroughAppClient() {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("liveTeamCodeCheck") == "true")
         val codes = args.getString("teamCodes")?.split(',').orEmpty()
@@ -31,18 +30,15 @@ class TeamCodeLiveQueryTest {
                 }
             }
             try {
-                val client = PokemonChampionsOfficialTeamCodeClient(
-                    identityUuid = BuildConfig.TEAM_CODE_GUEST_UUID,
-                    entityMap = TeamCodeEntityMap.fromContext(context),
-                    integrityProvider = PlayTeamCodeIntegrityProvider(context),
-                    transport = transport,
-                    deviceName = Build.MANUFACTURER.uppercase() + " " + Build.MODEL,
-                    osName = "Android OS ${Build.VERSION.RELEASE} / API-${Build.VERSION.SDK_INT}",
-                )
+                val client = PokemonChampionsOfficialTeamCodeClient.fromContext(context, transport)
                 val team = client.resolve(code)
                 assertEquals(normalizeTeamCode(code), team.code)
                 assertEquals(6, team.members.size)
                 assertTrue(team.members.all { it.moveIds.size in 1..4 })
+                if (args.getString("savedSessionOnly") == "true") {
+                    assertEquals(1, steps.length())
+                    assertEquals("/api/trainingcode/search", steps.getJSONObject(0).getString("path"))
+                }
                 report.put("success", true).put("trainerName", team.trainerName)
                     .put("members", JSONArray(team.members.map { member ->
                         JSONObject().put("speciesId", member.speciesId).put("natureId", member.natureId)

@@ -213,6 +213,21 @@ try {
     throw "Generated damage preset attribution is incomplete in the APK."
   }
 
+  $sessionSeedEntry = $zip.GetEntry("assets/team_code_session_seed.json")
+  if ($null -eq $sessionSeedEntry -or $sessionSeedEntry.Length -eq 0) {
+    throw "Missing authorized team-code session seed in APK."
+  }
+  $sessionSeedStream = $sessionSeedEntry.Open()
+  try {
+    $apkSessionSeedHash = [BitConverter]::ToString($sha.ComputeHash($sessionSeedStream)).Replace("-", "")
+  } finally {
+    $sessionSeedStream.Dispose()
+  }
+  $sourceSessionSeedPath = Join-Path $repoRoot "android-app\app\src\main\assets\team_code_session_seed.json"
+  if ($apkSessionSeedHash -ne (Get-Sha256Hex $sourceSessionSeedPath)) {
+    throw "Packaged team-code session seed differs from its authorized source."
+  }
+
   $teamCodeEntityMapEntry = $zip.GetEntry("assets/team-code/champions-entity-map.v20.json")
   if ($null -eq $teamCodeEntityMapEntry -or $teamCodeEntityMapEntry.Length -eq 0) {
     throw "Missing or empty Pokemon Champions team-code entity map in APK."

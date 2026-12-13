@@ -99,6 +99,9 @@ check(requestedAndroidAbis.isNotEmpty() && requestedAndroidAbis.all(supportedAnd
 android {
     namespace = "com.crazylei12.pokemonchampionsassistant"
     compileSdk = 36
+    testBuildType = providers.gradleProperty("androidTestBuildType").orElse("debug").get().also {
+        require(it in listOf("debug", "release")) { "androidTestBuildType must be debug or release" }
+    }
 
     defaultConfig {
         applicationId = "com.crazylei12.pokemonchampionsassistant"
@@ -306,4 +309,5 @@ dependencies {
     testImplementation("org.json:json:20250517")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
 }
