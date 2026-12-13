@@ -215,19 +215,73 @@ try {
     throw "Generated damage preset attribution is incomplete in the APK."
   }
 
-  $sessionSeedEntry = $zip.GetEntry("assets/team_code_session_seed.json")
-  if ($null -eq $sessionSeedEntry -or $sessionSeedEntry.Length -eq 0) {
-    throw "Missing authorized team-code session seed in APK."
+  if (@($zip.Entries | Where-Object { $_.FullName -match '(?i)(team_code_session_seed|state_private|access-token|\.private/)' }).Count -ne 0) {
+    throw "Forbidden official session seed or private configuration in APK."
   }
-  $sessionSeedStream = $sessionSeedEntry.Open()
+  $resourceTable = (& $aapt2 dump resources $resolvedApkPath | Out-String)
+  if ($LASTEXITCODE -ne 0) { throw "Could not inspect APK resource table." }
+  # Release optimization shortens resource paths; resolve by stable resource name, not ZIP path.
+  $caResource = [regex]::Match($resourceTable, 'resource (0x[0-9a-fA-F]+) raw/team_code_proxy_ca\s+\(\) \(file\) (\S+)')
+  if (-not $caResource.Success) { throw "Missing proxy CA resource in APK." }
+  $proxyCaEntry = $zip.GetEntry($caResource.Groups[2].Value)
+  if ($null -eq $proxyCaEntry -or $proxyCaEntry.Length -eq 0) {
+    throw "Missing dedicated team-code proxy CA certificate in APK."
+  }
+  $proxyCaStream = $proxyCaEntry.Open()
   try {
-    $apkSessionSeedHash = [BitConverter]::ToString($sha.ComputeHash($sessionSeedStream)).Replace("-", "")
+    $proxyCaHash = [BitConverter]::ToString($sha.ComputeHash($proxyCaStream)).Replace("-", "")
   } finally {
-    $sessionSeedStream.Dispose()
+    $proxyCaStream.Dispose()
   }
-  $sourceSessionSeedPath = Join-Path $repoRoot "android-app\app\src\main\assets\team_code_session_seed.json"
-  if ($apkSessionSeedHash -ne (Get-Sha256Hex $sourceSessionSeedPath)) {
-    throw "Packaged team-code session seed differs from its authorized source."
+  if ($proxyCaHash -ne (Get-Sha256Hex (Join-Path $repoRoot "android-app\app\src\main\res\raw\team_code_proxy_ca.crt"))) {
+    throw "Packaged proxy CA differs from reviewed public certificate."
+  }
+  $hasProxyEndpoint = $false
+  $hasProxyClient = $false
+  foreach ($dexEntry in @($zip.Entries | Where-Object { $_.FullName -match '^classes\d*\.dex$' })) {
+    $dexStream = $dexEntry.Open()
+    $memory = [System.IO.MemoryStream]::new()
+    try {
+      $dexStream.CopyTo($memory)
+      $dexText = [System.Text.Encoding]::UTF8.GetString($memory.ToArray())
+      $hasProxyEndpoint = $hasProxyEndpoint -or $dexText.Contains("https://47.103.153.110/v1/team-code/resolve")
+      $hasProxyClient = $hasProxyClient -or $dexText.Contains("TeamCodeProxyClient;")
+    } finally {
+      $dexStream.Dispose()
+      $memory.Dispose()
+      $dexText = $null
+    }
+  }
+  if (-not $hasProxyEndpoint -or -not $hasProxyClient) {
+    throw "APK is missing the fixed production proxy endpoint or client."
+  }
+  $isDebug = $expectedVersionName.EndsWith("-debug")
+  $networkConfigName = if ($isDebug) { "network_security_config_debug" } else { "network_security_config" }
+  $manifestTree = (& $aapt2 dump xmltree $resolvedApkPath --file AndroidManifest.xml | Out-String)
+  if ($LASTEXITCODE -ne 0) { throw "Could not inspect APK manifest TLS policy." }
+  $configResource = [regex]::Match($resourceTable, "resource (0x[0-9a-fA-F]+) xml/$networkConfigName\s+\(\) \(file\) (\S+)")
+  if (-not $configResource.Success -or
+      $manifestTree -notmatch "networkSecurityConfig[^`r`n]*@$($configResource.Groups[1].Value)") {
+    throw "APK manifest does not select the expected network security configuration."
+  }
+  $expectedCleartext = if ($isDebug) { "true" } else { "false" }
+  if ($manifestTree -notmatch "usesCleartextTraffic[^`r`n]*=$expectedCleartext(?:\s|$)") {
+    throw "APK manifest cleartext policy is incorrect for this build type."
+  }
+  $networkTree = (& $aapt2 dump xmltree $resolvedApkPath --file $configResource.Groups[2].Value | Out-String)
+  if ($LASTEXITCODE -ne 0) { throw "Could not inspect proxy domain TLS policy." }
+  $domainPolicy = [regex]::Match($networkTree, '(?s)E: domain-config.*')
+  if ($networkTree -notmatch "T: '47\.103\.153\.110'" -or
+      -not $caResource.Success -or -not $domainPolicy.Success -or
+      $domainPolicy.Value -notmatch 'cleartextTrafficPermitted=false' -or
+      $domainPolicy.Value -notmatch 'includeSubdomains=false' -or
+      $domainPolicy.Value -notmatch "src[^`r`n]*@$($caResource.Groups[1].Value)" -or
+      $domainPolicy.Value -match '"system"|"user"') {
+    throw "Proxy must trust only the dedicated CA for its exact IP and forbid cleartext."
+  }
+  if ($networkTree -notmatch "(?s)E: base-config.*?cleartextTrafficPermitted=$expectedCleartext" -or
+      $networkTree -notmatch '"system"') {
+    throw "Default TLS policy must retain system trust and the expected cleartext setting."
   }
 
   $teamCodeEntityMapEntry = $zip.GetEntry("assets/team-code/champions-entity-map.v20.json")
@@ -253,4 +307,4 @@ try {
 $apk = Get-Item -LiteralPath $resolvedApkPath
 $abiSummary = if ($ExpectedAbi) { ", ABI $ExpectedAbi" } else { "" }
 $signerSummary = if ($ExpectedSignerSha256) { ", production signer verified" } else { "" }
-Write-Output "APK release check passed: $($apk.Name) ($($apk.Length) bytes), version $expectedVersionName ($expectedVersionCode)$abiSummary$signerSummary, $expectedReleaseVariant variant identity, recognition and team-code data plus licenses present, update and official team-code network permission verified."
+Write-Output "APK release check passed: $($apk.Name) ($($apk.Length) bytes), version $expectedVersionName ($expectedVersionCode)$abiSummary$signerSummary, $expectedReleaseVariant variant identity, recognition and team-code data plus licenses present, proxy-only endpoint and dedicated CA/cleartext policy verified, official seed forbidden."

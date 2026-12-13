@@ -14,7 +14,7 @@
 
 Pokémon Champions Assistant 是一款原生 Android 对战辅助应用。它可以导入用户主动输入的游戏内公开队伍码，也可以通过用户主动授权的屏幕截图在本机识别队伍信息、保存我方完整配置与自定义对手配置，并以悬浮面板或可选战斗 HUD 提供双方伤害范围、击倒次数和速度线等结果。
 
-截图识别、队伍存储和伤害计算均在设备本地完成。只有用户点击解析公开队伍码时，App 才会使用维护者经用户明确授权分发的专用账号已有会话，直接向 Pokémon Champions 官方 HTTPS 服务查询该十位公开码。正式版与调试版均使用随包提供的初始会话种子，并在应用私有文件中保存后续会话状态；不会发起新登录或后台续租。游戏无需启动，也不需要电脑端服务、代理或抓包证书。项目不会修改、注入或 Hook 游戏进程，不读取游戏内存，不拦截游戏网络，也不会自动操作游戏。
+截图识别、队伍存储和伤害计算均在设备本地完成。只有用户点击解析公开队伍码时，App 才会向维护者运营的固定 HTTPS 代理服务提交该十位公开码，由服务端查询并返回队伍配置；业务请求体仅含公开码，不上传截图、本地队伍库或计算数据。客户端不再读取或随包提供官方会话种子，不发起官方登录、自动重试或官方直连回退。游戏无需启动，手机无需安装抓包证书。项目不会修改、注入或 Hook 游戏进程，不读取游戏内存，不拦截游戏网络，也不会自动操作游戏。
 
 > 本项目与 Nintendo、Creatures、GAME FREAK、The Pokémon Company 或 Pokémon Champions 官方无关。自动识别结果必须由用户确认，计算中的对方配置属于战术假设，不应视为对手真实配置或官方赛事裁定。
 
@@ -22,22 +22,22 @@ Pokémon Champions Assistant 是一款原生 Android 对战辅助应用。它可
 
 自 **2026-09-10** 起，项目只维护 **Android 标准版（`main`）**。鸿蒙版和录屏/回放版均停止维护，后续不再同步功能、修复、数据、测试或发布；旧分支与历史 Release 保留为存档。开发约定见 [AGENTS.md](AGENTS.md)。
 
-## 1.1.17 更新
+## 1.1.19 更新
 
-同步上游 Champions 计算公式、Showdown 数据和 @pkmn 0.11.2，推荐配置增至 453 条，保留游戏 1.3.0 / Master Data v20 精确目录。对局条件新增中毒与独立引火增益，修复晴天太阳之力与保留引火的叠加。正式签名手机包通过双方方向的“双打 → 单打 → 双打”伤害验收，单体招式不误减伤，范围招式按模式自动修正。详见 [1.1.17 发布说明](docs/release_1.1.17_zh.md)。公开队伍码沿用 1.1.16 的已有会话方案，长期多设备使用仍未验证。
+当前版本为 **1.1.19 (24)**，正式 ARM64 包已完成构建与包级校验。自 1.1.17 之后，公开队伍码查询改用固定 HTTPS 代理，官方会话仅由服务端维护，APK 不再打包或读取官方会话种子。1.1.19 区分明确不存在（404）、单次结果无法识别（502）与维护/繁忙（503），不再把一次无法识别误报为服务整体不可用；仅接受状态匹配的白名单业务错误码，不展示服务端原始正文，不自动重试或回退官方直查。沿用 1.1.17 的计算公式、453 条推荐配置及游戏 1.3.0 / Master Data v20 目录。构建结果与验收边界见 [1.1.19 公开发布说明](docs/release_1.1.19_public_zh.md)，变更见 [更新日志](CHANGELOG.md)。
 
 ## 核心功能
 
 ### 1. 导入游戏内公开队伍码
 
-**公开队伍码目录已同步游戏 1.3.0 / Master Data v20；已有会话方案已通过正式签名手机包的直连查询与 UI 预览。** 无需启动游戏或 Google Play 完整性服务；手机只需能够连接 Pokémon Champions 官方服务。各安装共享初始会话种子，不保证多个安装并发轮换隔离或会话永久有效；失效后需更新会话配置或助手版本。查询失败时仍可使用截图识别或手动配置。
+**公开队伍码目录已同步游戏 1.3.0 / Master Data v20；当前查询使用维护者运营的固定 HTTPS 代理服务。** 无需启动游戏或 Google Play 完整性服务；手机需能连接该代理。代理可接触用户提交的公开码及网络连接信息，服务可用性受维护、负载及上游会话状态影响，不承诺永久在线。查询失败时仍可使用截图识别或手动配置。
 
 在首页点击“导入队伍码”，输入 Pokémon Champions 的十位公开码并解析。核对六只宝可梦的性格、能力点、特性、道具和招式后，可为这份配置命名并选择：
 
 - 保存为一支完整的“我的队伍”；
 - 把六只宝可梦一次性保存到“我保存的宝可梦配置”，六只使用同一个配置名称。
 
-官方服务不可用与公开码不存在会分别提示；保存六个对手配置采用一次性写入，不会留下半支导入结果。会话的 sid、token、version 和 Cookie 保存在应用私有文件中；读取、查询、响应轮换处理与原子持久化全程持有进程内共享锁，响应 sid 按 raw AES 解密处理。会话配置与用户队伍记录分开保存，不写入队伍导出内容。
+只有 `404 + TEAM_NOT_FOUND` 才提示公开码不存在；`502 + UPSTREAM_PROTOCOL_ERROR` 提示本次结果暂时无法识别，`503 + SESSION_UNAVAILABLE / SERVICE_BUSY` 分别提示维护或繁忙。未知或格式错误的错误体按 HTTP 状态保守提示，不显示服务端 message、requestId 或原始正文，也不会因一次失败锁住后续手动查询。保存六个对手配置采用一次性写入，不会留下半支导入结果。
 
 <p align="center"><img src="docs/assets/readme/team-code-import.jpg" alt="手机实机：输入公开队伍码后解析并预览宝可梦配置" width="420"></p>
 
@@ -131,10 +131,10 @@ Pokémon Champions Assistant 是一款原生 Android 对战辅助应用。它可
 ### 下载正式版
 
 1. 打开 [Latest Release](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/latest)。
-2. 下载 `Pokemon-Champions-Assistant-v1.1.16-arm64.apk`；本次只发布 Android 标准版。
+2. 下载 [Pokemon-Champions-Assistant-v1.1.19-arm64.apk](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/download/v1.1.19/Pokemon-Champions-Assistant-v1.1.19-arm64.apk)；本次仅提供 Android 标准版。
 3. 在 Android 13 或更高版本的 64 位 ARM 手机、平板上安装。
 
-本次正式版本为 **1.1.16 (21)**，仅提供 `arm64-v8a` 标准版。沿用原有包名和生产签名，可覆盖旧标准版；旧录屏版用户安装后会切换为标准版，录屏功能不包含在本包中。录屏版和 HarmonyOS 已停止维护，旧版仍可在历史 Release 查看。升级前可在设置中导出 JSON 备份。APK 下载和安装由系统浏览器与 Android 安装器确认。
+本轮正式版本为 **1.1.19 (24)**，仅提供 `arm64-v8a` 标准版，已完成构建与包级校验；本轮未进行设备重装或真实队伍码查询。沿用原有包名和生产签名，可覆盖旧标准版；旧录屏版用户安装后会切换为标准版，录屏功能不包含在本包中。录屏版和 HarmonyOS 已停止维护，旧版仍可在历史 Release 查看。升级前可在设置中导出 JSON 备份。APK 下载和安装由系统浏览器与 Android 安装器确认。
 
 ### 截图识别注意事项
 
@@ -152,9 +152,10 @@ Pokémon Champions Assistant 是一款原生 Android 对战辅助应用。它可
 | 屏幕内容 | 仅在用户启动 MediaProjection 并点击悬浮按钮后读取当前帧 |
 | 识别与计算 | 截图识别与伤害计算完全在 Android 本机离线完成 |
 | 队伍与对局 | 保存在应用私有目录，不写入公共下载目录 |
-| 队伍码会话 | 正式版与调试版均内置经授权分发的专用账号初始会话种子；轮换后的 sid、token、version 和 Cookie 原子保存到私有文件，不写入队伍导出内容；不后台续租、不自动新登录 |
+| 队伍码查询 | 仅用户主动解析时向固定 HTTPS 代理发送十位公开码；官方会话由服务端维护，客户端不打包或读取官方会话种子，不官方直查、不自动重试、不后台续租或登录 |
+| 旧会话数据 | 升级后旧版私有会话文件可能仍在，但当前查询不读取；停用不等于安全擦除、凭据撤销或旧 APK 失效 |
 | 备份与迁移 | 支持 Android 加密备份/设备迁移，以及设置页主动导出和恢复不含截图的 JSON 整包 |
-| 网络访问 | 每次冷启动后台检查一次更新，也可手动检查；检查时访问 GitHub；用户主动解析队伍码时，App 直接连接 Pokémon Champions 官方 HTTPS 服务并查询该公开码，不上传截图、本地队伍库或计算数据；系统备份开启时，Android 可加密同步所选 JSON 数据 |
+| 网络访问 | 每次冷启动后台检查一次更新，也可手动检查；检查时访问 GitHub；解析公开队伍码时代理可接触该码和连接信息，不上传截图、本地队伍库或计算数据；系统备份开启时，Android 可加密同步所选 JSON 数据 |
 | 游戏交互 | 不注入、不 Hook、不读内存、不拦截网络、不自动点击或代打 |
 | 自动识别 | 只提供候选；关键结果由用户确认或修正 |
 
@@ -182,9 +183,9 @@ android-app/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
 android-app/app/build/outputs/apk/debug/app-x86_64-debug.apk
 ```
 
-Release 构建还需要仓库外保存的固定签名密钥。版本、签名、ABI、许可证资产和更新权限的完整发布约定见 [Android 版本与发布指南](docs/android_update_release_guide_zh.md)。
+Release 构建还需要仓库外保存的固定签名密钥与外部提供的代理访问授权配置；不得将授权值写入源码或文档。版本、签名、ABI、许可证资产和更新权限的完整发布约定见 [Android 版本与发布指南](docs/android_update_release_guide_zh.md)。
 
-公开队伍码直连协议、授权专用账号已有会话、数字映射和设备验收边界见 [公开队伍码 App 直连说明](docs/team_code_resolver_contract_zh.md)。
+当前代理查询契约、数字映射和验收边界见 [公开队伍码查询说明](docs/team_code_resolver_contract_zh.md)。历史版本中的官方直连与随包会话种子说明不适用于当前客户端。
 
 只构建正式手机版 APK：
 
@@ -220,8 +221,9 @@ external/smogon-damage-calc/    固定提交的上游 Git 子模块
 ## 文档
 
 - [更新日志](CHANGELOG.md)
-- [1.1.17 发布说明（Android 标准版）](docs/release_1.1.17_zh.md)
-- [1.1.16 发布说明（Android 标准版）](docs/release_1.1.16_zh.md)
+- [1.1.19 公开发布说明（Android 标准版）](docs/release_1.1.19_public_zh.md)
+- [1.1.17 历史发布说明（Android 标准版）](docs/release_1.1.17_zh.md)
+- [1.1.16 历史发布说明（Android 标准版）](docs/release_1.1.16_zh.md)
 - [1.1.8 历史发布说明（Android / HarmonyOS）](docs/release_1.1.8_zh.md)
 - [产品需求与功能边界](docs/pokemon_champions_damage_assistant_prd_zh.md)
 - [Android 双方队伍 ROI 识别功能说明](docs/android_team_preview_roi_usage_zh.md)

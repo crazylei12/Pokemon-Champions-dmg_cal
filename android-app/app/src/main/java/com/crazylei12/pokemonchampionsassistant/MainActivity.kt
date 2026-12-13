@@ -556,7 +556,7 @@ private fun TeamCodeImportScreen(
 ) {
     val context = LocalContext.current
     val repository = remember(context) { OpponentPresetRepository(context) }
-    val worker = remember(context) { TeamCodeImportWorker(context.applicationContext) }
+    val worker = remember { TeamCodeImportWorker() }
     var code by rememberSaveable { mutableStateOf("") }
     var name by rememberSaveable { mutableStateOf("") }
     var resolved by remember { mutableStateOf<ResolvedTeamCode?>(null) }
@@ -578,7 +578,7 @@ private fun TeamCodeImportScreen(
             OutlinedButton(onClick = onClose, enabled = !saving) { Text("返回") }
             Column {
                 Text("导入队伍码", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text("App 直接查询官方公开队伍", color = MaterialTheme.colorScheme.primary)
+                Text("通过中转服务查询公开队伍", color = MaterialTheme.colorScheme.primary)
             }
         }
         OutlinedTextField(
@@ -633,7 +633,7 @@ private fun TeamCodeImportScreen(
             Text(if (resolving) "正在解析…" else "解析并预览")
         }
         Text(
-            "无需启动游戏。App 使用专用查询账号的预置会话直连官方服务；更新后的会话及 Cookie 保存在应用私有目录。会话失效时需更新配置或版本。截图、本地队伍和计算数据不会上传。",
+            "无需启动游戏。App 通过 HTTPS 中转服务查询官方公开队伍，仅发送输入的队伍码。官方查询会话由服务端管理，App 不读取手机上的旧官方会话。截图、本地队伍和计算数据不会上传。",
             style = MaterialTheme.typography.bodySmall,
         )
         if (errorMessage.isNotBlank()) {

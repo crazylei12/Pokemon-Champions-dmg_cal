@@ -50,6 +50,29 @@ val stableSigningStore = stableSigningStorePath?.let(::file)
 val expectedStableSignerSha256 = rootProject.file("../config/release-signing-certificate.sha256")
     .readText(Charsets.UTF_8).trim().uppercase()
 val requestedReleaseBuild = gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }
+// Supply via local Gradle user properties or the build process environment; never commit a token.
+// This extractable app token is only an abuse gate, not a strong client identity.
+val teamCodeProxyAccessToken = providers.gradleProperty("teamCodeProxyAccessToken")
+    .orElse(providers.environmentVariable("TEAM_CODE_PROXY_ACCESS_TOKEN"))
+    .orElse("").get()
+check(teamCodeProxyAccessToken.isEmpty() || teamCodeProxyAccessToken.all { it > ' ' && it < '\u007f' }) {
+    "TEAM_CODE_PROXY_ACCESS_TOKEN must contain printable non-whitespace ASCII only"
+}
+val teamCodeProxyTokenBuildConfigValue = teamCodeProxyAccessToken
+    .replace("\\", "\\\\").replace("\"", "\\\"")
+val validateTeamCodeProxyReleaseToken by tasks.registering {
+    val tokenConfigured = teamCodeProxyAccessToken.isNotBlank()
+    doLast {
+        check(tokenConfigured) {
+            "Release requires TEAM_CODE_PROXY_ACCESS_TOKEN or teamCodeProxyAccessToken"
+        }
+    }
+}
+tasks.configureEach {
+    if (name.contains("Release") && (name.startsWith("generate") || name.startsWith("pre"))) {
+        dependsOn(validateTeamCodeProxyReleaseToken)
+    }
+}
 val hasStableSigningStore = stableSigningStore?.isFile == true
 
 check(!requestedReleaseBuild || hasStableSigningStore) {
@@ -112,6 +135,7 @@ android {
         versionName = appVersionName
         buildConfigField("String", "RELEASE_VARIANT", "\"$releaseVariant\"")
         buildConfigField("String", "TEAM_CODE_GUEST_UUID", "\"$teamCodeGuestUuidBuildConfigValue\"")
+        buildConfigField("String", "TEAM_CODE_PROXY_ACCESS_TOKEN", "\"$teamCodeProxyTokenBuildConfigValue\"")
     }
 
     val stableUpdateSigning = if (hasStableSigningConfiguration && hasStableSigningStore) {

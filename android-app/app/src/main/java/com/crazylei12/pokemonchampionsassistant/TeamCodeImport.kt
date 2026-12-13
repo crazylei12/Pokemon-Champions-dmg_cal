@@ -1,6 +1,5 @@
 package com.crazylei12.pokemonchampionsassistant
 
-import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import org.json.JSONObject
@@ -31,7 +30,7 @@ class TeamCodeNotFoundException(message: String = "没有找到这个公开队�
     TeamCodeImportException(message)
 
 class TeamCodeResolverUnavailableException(
-    message: String = "Pokemon Champions 官方服务暂不可用，请稍后重试",
+    message: String = "队伍查询服务暂不可用，请稍后重试",
     cause: Throwable? = null,
 ) : TeamCodeImportException(message, cause)
 
@@ -58,9 +57,10 @@ internal fun parseTeamCodeResponse(body: String, requestedCode: String): Resolve
     val code = normalizeTeamCode(root.optString("code"))
         ?: throw TeamCodeDataException("解析结果缺少有效队伍码")
     if (code != requested) throw TeamCodeDataException("解析结果与请求的队伍码不一致")
-    val trainerName = root.optString("trainerName")
-        .trim()
-        .takeIf(String::isNotBlank)
+    // Android optString(JSONObject.NULL) yields the literal "null"; guard nullable fields first.
+    fun JSONObject.optionalText(key: String): String? =
+        if (isNull(key)) null else optString(key).trim().takeIf(String::isNotBlank)
+    val trainerName = root.optionalText("trainerName")
         ?.also { if (it.length > 80) throw TeamCodeDataException("解析结果中的训练家名称过长") }
     val membersJson = root.optJSONArray("members")
         ?: throw TeamCodeDataException("解析结果缺少队伍成员")
@@ -110,7 +110,7 @@ internal fun parseTeamCodeResponse(body: String, requestedCode: String): Resolve
         }
         val level = member.optInt("level", 50)
         if (level != 50) throw TeamCodeDataException("第 $position 只宝可梦不是 Champions 对战使用的 50 级配置")
-        val gender = member.optString("gender").trim().takeIf(String::isNotBlank)
+        val gender = member.optionalText("gender")
         if (gender != null && gender.length > 24) {
             throw TeamCodeDataException("第 $position 只宝可梦的性别字段无效")
         }
@@ -120,7 +120,7 @@ internal fun parseTeamCodeResponse(body: String, requestedCode: String): Resolve
             gender = gender,
             natureId = requiredId("natureId", "性格"),
             abilityId = requiredId("abilityId", "特性"),
-            itemId = member.optString("itemId").trim().takeIf(String::isNotBlank),
+            itemId = member.optionalText("itemId"),
             statPoints = statPoints,
             moveIds = moveIds,
         )
@@ -131,7 +131,7 @@ internal fun parseTeamCodeResponse(body: String, requestedCode: String): Resolve
 internal class TeamCodeImportWorker(
     private val lookup: TeamCodeLookup,
 ) : AutoCloseable {
-    constructor(context: Context) : this(PokemonChampionsOfficialTeamCodeClient.fromContext(context))
+    constructor() : this(createProductionTeamCodeLookup())
 
     private val executor = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())

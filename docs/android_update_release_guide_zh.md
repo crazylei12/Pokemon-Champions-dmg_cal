@@ -4,7 +4,34 @@
 
 维护约定：此后只维护 Android 标准版（`main`）；鸿蒙版和录屏/回放版均停止维护，不再要求同步修改、测试、构建或发布。旧分支和发布包保留为历史存档。此约定取代旧的多平台、双分支发布要求。
 
-## 1.1.17 标准版发布记录
+## 1.1.19 标准版发布记录
+
+- 正式版本 **1.1.19 (24)**，仅 Android 标准版 / Android 13+ / ARM64，已完成本轮构建与包级校验。源码以 `v1.1.19` 标签为准。
+- 自 1.1.17 后，公开队伍码改由固定 HTTPS 代理查询，业务请求体仅含十位公开码；官方会话由服务端维护，客户端不再打包或读取官方会话种子，不官方直查、不自动重试或回退。
+- 1.1.19 仅接受 HTTP 状态匹配的白名单业务错误码：`404 + TEAM_NOT_FOUND` 明确不存在，`502 + UPSTREAM_PROTOCOL_ERROR` 为本次结果无法识别，`503 + SESSION_UNAVAILABLE / SERVICE_BUSY` 分别为维护/繁忙。未知或畸形错误体保守提示，不显示服务器 message、requestId 或原始正文，也不阻断后续手动查询。
+- 代理可接触用户提交的公开码及连接信息，不接收截图、本地队伍库或计算数据；不承诺永久在线。旧版私有会话文件可能仍在，但当前查询不读取，停用不等于安全擦除或凭据撤销。
+- 公开摘要见 [1.1.19 公开发布说明](release_1.1.19_public_zh.md)。不将私有诊断记录中的设备标识、用户队伍码、内部运维信息或授权值复制到公开发布内容。
+
+| 本轮发布项目 | 当前记录 |
+| --- | --- |
+| 源码标签 | `v1.1.19` |
+| 标准 APK | `Pokemon-Champions-Assistant-v1.1.19-arm64.apk` |
+| 大小（字节） | 72,353,561 |
+| APK SHA-256 | `35c07bbc32401f47a22e7d1650543aca5a7b8cac6dced5ed6985ea97b20bf202` |
+| 生产证书 SHA-256 | `671b45190a9dac81a2747355cb9f10703503f1302eaf3e59582a282dd827eef8` |
+| 构建与校验 | 正式 ARM64 构建、自动化测试、lintRelease、APK checker 及依赖审计通过；详情见公开发布说明 |
+| 实机边界 | 本轮未进行设备重装或真实队伍码查询，不以历史记录代替本轮验收 |
+| GitHub Release | 发布入口见下方链接；公开下载及资产摘要以 GitHub 页面为准 |
+
+首次构建因未加载代理访问授权而失败；加载既有私有输入后通过，未改用空值或跳过授权检查。完整测试结果与边界见 [1.1.19 公开发布说明](release_1.1.19_public_zh.md)。
+
+发布页：[v1.1.19](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/tag/v1.1.19)；下载：[ARM64 APK](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/download/v1.1.19/Pokemon-Champions-Assistant-v1.1.19-arm64.apk)。
+
+## 历史归档说明
+
+下列旧版本发布、构建和验收记录仅说明当时状态，不代表本轮构建或验收通过。旧版共享会话种子、官方直连、登录和重试说明不适用于当前代理客户端；旧录屏版与 HarmonyOS 记录不代表恢复维护。
+
+## 1.1.17 标准版发布记录（历史）
 
 - 版本 1.1.17 (22)，接入上游计算公式、Showdown 与 @pkmn 0.11.2，推荐配置 453 条；客户端 v20 目录不变。
 - 新增对局引火独立增益与中毒条件，验证单双打切换时单体/范围伤害与双方方向；构建、手机验收及产物哈希见 [1.1.17 发布说明](release_1.1.17_zh.md)。
@@ -83,7 +110,7 @@ Android App 从 `package.json` 读取统一版本：
 - `version`：用户可见的语义化版本，例如 `1.0.0`。
 - `androidVersionCode`：Android 安装系统使用的正整数，每次发布必须严格递增。
 
-当前本地正式版本为 `1.1.17 (22)`，后续只维护和发布 Android 标准版，正式 Release 提供 ARM64 APK。录屏版与 HarmonyOS 已停止维护，仅保留历史版本。App 设置页会显示这两个值。每次冷启动 App 会在后台检查一次更新，设置页也可主动点击“检查更新”；两种方式均访问下面的发布源：
+当前正式版本为 `1.1.19 (24)`，本轮构建与包级校验已完成；后续只维护和发布 Android 标准版，正式 Release 提供 ARM64 APK。录屏版与 HarmonyOS 已停止维护，仅保留历史版本。App 设置页会显示这两个值。每次冷启动 App 会在后台检查一次更新，设置页也可主动点击“检查更新”；两种方式均访问下面的发布源：
 
 ```text
 https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases
@@ -105,7 +132,7 @@ https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases
 - 读取最近的 Releases，同时接受正式版本和标记为 Pre-release 的版本。
 - 按语义化版本比较并选择最高版本；Draft 和无法解析的标签不会进入更新候选。
 
-两个频道均在每次冷启动时后台检查一次，也支持手动检查。Activity 重建、切换页面和返回前台不重复启动检查。App 不保存 GitHub Token，也不会主动上传截图、队伍、对局状态或伤害计算输入；用户系统启用 Android 加密云备份时，系统服务可按备份规则同步所选 JSON 数据，这不经过 App 的 GitHub 更新通道。GitHub 公共 REST API 的未认证请求有频率限制，因此不做定时轮询；启动检查遇到网络错误或频率限制时静默结束，用户仍可在设置页手动重试。
+两个频道均在每次冷启动时后台检查一次，也支持手动检查。Activity 重建、切换页面和返回前台不重复启动检查。App 不保存 GitHub Token，更新检查不上传截图、队伍、对局状态或伤害计算输入；独立的用户主动队伍码查询会向固定 HTTPS 代理发送公开码，不上传本地队伍库；用户系统启用 Android 加密云备份时，系统服务可按备份规则同步所选 JSON 数据，这不经过 App 的 GitHub 更新通道。GitHub 公共 REST API 的未认证请求有频率限制，因此不做定时轮询；启动检查遇到网络错误或频率限制时静默结束，用户仍可在设置页手动重试。
 
 ## 3. 用户更新流程
 
@@ -126,14 +153,14 @@ https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases
 
 ## 4. 准备新版本
 
-本次从 `1.1.16 (21)` 提升到 `1.1.17 (22)`（已提升的工作区不重复执行版本命令）：
+本次目标为 `1.1.19 (24)`；相较 1.1.17 (22)，1.1.18 使用版本码 23，本版递增至 24（已提升的工作区不重复执行版本命令）：
 
 ```powershell
-npm.cmd run version:set -- 1.1.17 22
+npm.cmd run version:set -- 1.1.19 24
 npm.cmd run check
 ```
 
-`version:set` 会同步修改 `package.json` 和 `package-lock.json`，并拒绝不递增的 `androidVersionCode`。随后至少执行：
+`version:set` 会同步修改 `package.json` 和 `package-lock.json`，并拒绝不递增的 `androidVersionCode`。正式构建还需从外部环境提供代理访问授权配置，不得在命令示例、日志、源码或公开文档中填写其值。此应用访问门槛可撤销，但 APK 内凭据可被提取，不能视为强身份认证；代理仍需限流并隔离官方会话。客户端必须验证专用 CA 与服务端身份，不得关闭 TLS 校验、跟随重定向或降级 HTTP。随后至少执行：
 
 ```powershell
 npm.cmd test
@@ -146,7 +173,7 @@ npm.cmd run android:assemble-release-arm64
 android-app/app/build/outputs/apk/release/app-arm64-v8a-release.apk
 ```
 
-`android:assemble-release-arm64` 会先运行许可证检查、生成离线资源、执行 Android 单元测试和 release lint，再只构建并验证 ARM64 APK 的版本、生产签名、单一 ABI、队伍识别核心特征包与打包许可证。确实需要同时验证本地模拟器产物时，维护者仍可运行 `android:assemble-release`；开发调试可运行 `android:assemble`，默认生成分别用于真机与模拟器的两个 debug APK。
+`android:assemble-release-arm64` 会先运行许可证检查、生成离线资源、执行 Android 单元测试和 release lint，再只构建并验证 ARM64 APK 的版本、生产签名、单一 ABI、队伍识别核心特征包、打包许可证及代理专用 CA、禁明文、proxy-only 与禁 seed 边界。确实需要同时验证本地模拟器产物时，维护者仍可运行 `android:assemble-release`；开发调试可运行 `android:assemble`，默认生成分别用于真机与模拟器的两个 debug APK。
 
 构建完成后应使用 Android SDK 构建工具核对 APK 本身的版本和 ABI；不要仅根据文件名判断：
 
@@ -159,15 +186,16 @@ android-app/app/build/outputs/apk/release/app-arm64-v8a-release.apk
 发布标签必须与 App 版本一致：
 
 ```text
-version = 1.1.15
-tag     = v1.1.15
+version = 1.1.19
+tag     = v1.1.19
 ```
 
 - 稳定版：创建普通 Release，不勾选 “Set as a pre-release”。
 - 预览版：版本可使用 `0.3.0-beta.1`，标签使用 `v0.3.0-beta.1`，并勾选 Pre-release。
 - 不要把 Draft 当作可测试更新；GitHub 公共接口不会向普通用户提供 Draft。
-- 标准 APK 文件名采用 `Pokemon-Champions-Assistant-v1.1.15-arm64.apk`；仅发布标准 ARM64 资产。
-- Release 正文应至少说明主要变化、数据迁移、已知问题和最低 Android 版本。
+- 标准 APK 文件名采用 `Pokemon-Champions-Assistant-v1.1.19-arm64.apk`；仅发布标准 ARM64 资产。
+- Release 正文以 [1.1.19 公开发布说明](release_1.1.19_public_zh.md) 为公开入口，应说明主要变化、代理查询与隐私边界、数据迁移、已知问题和最低 Android 版本。
+- 发布前核对本页产物记录与本轮最终 APK 一致，不照抄旧包大小、哈希或历史通过结果；发布后核对实际标签、资产名和下载链接，再更新发布状态。
 
 ## 6. 发布签名是硬性要求
 
@@ -211,7 +239,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/android/backup-release
 - Android 生产签名证书 SHA-256：`671B45190A9DAC81A2747355CB9F10703503F1302EAF3E59582A282DD827EEF8`；HarmonyOS 项目发布证书 SHA-256：`087C36F8FBCAB8EAE749E01BA11D9312D1C7347547D5548FDC32E40E56DB55FB`。
 - 源码：Android 标准版由 `main` 的提交 `d0d1f7de5d5abadc5de5a87492f7b0d875f7019f` 构建；Android 录屏功能版由 `feature/battle-replay-phase-4` 的提交 `61ba09bd8e9b1cc8c8447cbdc3cf891b622645ab` 构建；HarmonyOS 双版本由 `feature/harmonyos-port` 的提交 `a520ab3c334e4e064da4bf9dd5504aa1b1a0120f` 构建。
 - 验证：Android 标准版 Node `11/11`、JVM `124/124`，录屏功能版 Node `11/11`、JVM `159/159`；两边的 `lintRelease`、许可证、依赖审计（`0 vulnerabilities`）、生产签名和双单 ABI Release 校验通过。HarmonyOS 综合测试 `82/84` 通过，双版本完成 Release 构建、签名验签、包结构、变体隔离和双 ABI 校验；另外两项分别因旧审计证据锁按设计失效、未连接 HarmonyOS x86 目标而不通过。
-- Android 录屏功能版已在物理 `RMX3820`（ADB `6465e08`）从 `1.1.7 (12)` 原地覆盖升级到 `1.1.8 (13)`，设备内 APK 哈希与本地产物一致并完成冷启动。Android `x86_64` APK 只用于本地模拟器构建校验，不上传 Release。
+- Android 录屏功能版已在物理 `RMX3820`从 `1.1.7 (12)` 原地覆盖升级到 `1.1.8 (13)`，设备内 APK 哈希与本地产物一致并完成冷启动。Android `x86_64` APK 只用于本地模拟器构建校验，不上传 Release。
 - 发布截图来自物理手机相册第一张图，原始 MediaStore ID `1000012630`；公开资产 `docs/assets/readme/type-matchup-hud-v1.1.8.jpg` 只遮挡双方游戏昵称。
 - **HarmonyOS 标准版和录屏功能版均未经过真实设备安装、升级或功能测试；若遇到安装、权限、识别、浮窗、录屏或界面问题，请及时反馈。没有 E5 ARM64 真机证据，不得把源码或包级校验写成实机 PASS。**
 
@@ -242,7 +270,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/android/backup-release
 - Android 生产签名证书 SHA-256：`671B45190A9DAC81A2747355CB9F10703503F1302EAF3E59582A282DD827EEF8`；HarmonyOS 项目发布证书 SHA-256：`087C36F8FBCAB8EAE749E01BA11D9312D1C7347547D5548FDC32E40E56DB55FB`。
 - 源码：Android 标准版由 `main` 的提交 `94047cf8176c5e76f0493de40774a53c4dd4440a` 构建；Android 录屏功能版由 `feature/battle-replay-phase-4` 的提交 `3304eee0d7f9596bc558cdcf8c0414907bed763a` 构建；HarmonyOS 双版本由 `feature/harmonyos-port` 的提交 `5ba0a9caa27bffd80d9e524ce34c47ff8a6d4fba` 构建。
 - 验证：Android 标准版 Node `11/11`、JVM `118/118`，录屏功能版 Node `11/11`、JVM `153/153`；两边的 `lintRelease`、许可证、依赖审计、生产签名和双单 ABI Release 校验通过。HarmonyOS 综合测试 `81/83` 通过，双版本完成 Release 构建、签名验签、包结构、变体隔离和双 ABI 校验；另外两项分别因旧审计证据锁按设计失效、未连接 HarmonyOS 模拟器而不通过。
-- 发布边界：Android `x86_64` APK 只用于模拟器构建校验，不上传 Release；HarmonyOS HAP 同时包含 `arm64-v8a` 与 `x86_64`。本轮 Android 真机 `6465e08` 处于离线状态，HarmonyOS 没有连接目标，因此没有新增安装、覆盖升级或真机功能 PASS。
+- 发布边界：Android `x86_64` APK 只用于模拟器构建校验，不上传 Release；HarmonyOS HAP 同时包含 `arm64-v8a` 与 `x86_64`。当时 Android 真机处于离线状态，HarmonyOS 没有连接目标，因此没有新增安装、覆盖升级或真机功能 PASS。
 - **HarmonyOS 标准版和录屏功能版均未经过真实设备安装、升级或功能测试；若遇到安装、权限、识别、浮窗、录屏或界面问题，请及时反馈。没有 E5 ARM64 真机证据，不得把源码或包级校验写成实机 PASS。**
 
 完整选择、变化、安装边界、验证结果和反馈信息见 [1.1.6 发布说明（Android / HarmonyOS）](release_1.1.6_zh.md)。

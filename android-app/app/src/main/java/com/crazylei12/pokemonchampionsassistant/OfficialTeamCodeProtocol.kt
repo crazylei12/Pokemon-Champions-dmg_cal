@@ -1,7 +1,6 @@
 package com.crazylei12.pokemonchampionsassistant
 
 import android.content.Context
-import android.os.Build
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
@@ -698,21 +697,15 @@ internal class PokemonChampionsOfficialTeamCodeClient(
     }
 
     companion object {
+        // Retained only so historical diagnostic sources still compile. Never read old phone state.
+        @Deprecated("Official Android entry point disabled; production uses the team-code proxy")
+        @Suppress("UNUSED_PARAMETER")
         fun fromContext(
             context: Context,
             transport: OfficialTeamCodeTransport = PokemonChampionsOfficialTransport(),
-        ): PokemonChampionsOfficialTeamCodeClient =
-            PokemonChampionsOfficialTeamCodeClient(
-                identityUuid = BuildConfig.TEAM_CODE_GUEST_UUID,
-                entityMap = TeamCodeEntityMap.fromContext(context.applicationContext),
-                integrityProvider = PlayTeamCodeIntegrityProvider(context.applicationContext),
-                transport = transport,
-                sessionStore = TeamCodeSavedSessionStore.fromContext(context.applicationContext),
-                deviceName = Build.MANUFACTURER.uppercase() + " " + Build.MODEL,
-                osName = "Android OS ${Build.VERSION.RELEASE} / API-${Build.VERSION.SDK_INT}",
-                clientVersionResolver = PokemonChampionsAppStoreVersionResolver(),
-                clientVersionStore = PokemonChampionsClientVersionPreferences(context.applicationContext),
-            )
+        ): PokemonChampionsOfficialTeamCodeClient = throw TeamCodeResolverUnavailableException(
+            "手机直连官方查询已停用，请使用中转查询服务",
+        )
 
         private fun secureRandomInt(): (Int, Int) -> Int {
             val random = SecureRandom()

@@ -2,9 +2,9 @@
 
 This repository is the curated public tree. It was created without the private repository's Git history.
 
-## Current release scope: v1.1.17
+## Current release scope: v1.1.19
 
-The user has authorized pushing the release commit and tag and publishing a stable GitHub Release with only the standard Android ARM64 APK. Replay and HarmonyOS branches and artifacts are outside this release. Apply the platform-specific checks below only to platforms and variants included in the requested release. This release updates the Champions kernel and metadata, adds poisoned and independent Fire Boost battle conditions, and verifies both calculation directions across format changes in the production phone WebView. Client Master Data v20, recognition templates and the previously authorized dedicated query session are unchanged. Distinguish the tested native-request/engine path from complete battle GUI acceptance.
+The user has authorized publishing the latest stable release with only the standard Android ARM64 APK, including its matching source commit and tag. Replay and HarmonyOS branches and artifacts are outside this release. Apply the platform-specific checks below only to platforms and variants included in the requested release. This release moves Android team-code queries to the fixed HTTPS proxy and distinguishes single-query protocol failures from maintenance, busy and not-found responses. The formerly distributed official session seed is no longer packaged or read by the production client. Client Master Data v20, damage calculations and recognition templates are unchanged from v1.1.17. Keep device identifiers, diagnostic records, server operations files and private configuration outside the public release commit. Distinguish historical device acceptance from the checks rerun for this release.
 
 ## Every stable release (within its requested scope)
 
@@ -13,7 +13,11 @@ The user has authorized pushing the release commit and tag and publishing a stab
 - [ ] Update `CHANGELOG.md`, `README.md`, the Android README, release notes, release guide and any changed third-party notices.
 - [ ] Run `npm.cmd test`, release lint, third-party license checks and `npm.cmd audit --omit=dev --audit-level=high`.
 - [ ] Build the requested release ABI set from a clean output directory. For a public phone-only release, use `npm.cmd run android:assemble-release-arm64` and confirm no emulator or universal APK was generated.
-- [ ] Verify the APK version, single production signer, exact ABI, recognition feature/ROI hashes, packaged license assets, authorized session seed and declared update and team-code network permissions.
+- [ ] Verify the APK version, single production signer, exact ABI, recognition feature/ROI hashes, packaged license assets and declared update and team-code network permissions. Reject any official session seed/private configuration in the APK; verify the fixed proxy endpoint, dedicated public CA and release cleartext prohibition.
+- [ ] Supply `TEAM_CODE_PROXY_ACCESS_TOKEN` or local Gradle property `teamCodeProxyAccessToken` only through private build configuration; release builds must fail when absent. Never print the value or commit it. The token is extractable from the APK and is only an abuse gate, not strong identity.
+- [ ] Verify proxy HTTPS uses the dedicated CA only for `47.103.153.110`, preserves normal IP SAN validation, retains system trust for other hosts, rejects redirects, and never falls back to official login/private phone session state. Never use trust-all or permissive hostname verification.
+- [ ] Run fake-transport JVM and Android platform tests for successful schema, code mismatch, status-matched business errors, HTTP 404/429/502/503/504 and authorization failures, malformed/unknown error bodies, TLS/I/O/timeout failures, response size limit and failure-then-success without retry/fallback. Only 404 + TEAM_NOT_FOUND may claim not found; a single unrecognized result must not claim global maintenance. Never display server-provided messages or raw bodies. Run live checks only when explicitly authorized; metadata must exclude headers, tokens, session data and server bodies.
+- [ ] On each of the two release phones, record `AppStorageUpgradeFingerprintTest#readOnlyAppStorageFingerprint` before and after the same-signer in-place upgrade while idle. Compare file count, sizes and SHA-256 without exporting file bodies or user filenames. Retain old private official state without reading it in production. Reuse the existing public-team preview UI test; mark all unrun device checks unverified.
 - [ ] If one Release contains optional APK variants, give every asset an unambiguous name, verify each artifact independently, record the exact source commit/tag, and prove each installed build prefers its matching variant while still offering the other.
 - [ ] If variants are intended to replace one another while preserving data, verify the same application ID, version code and production signer; state clearly that they cannot be installed side by side.
 - [ ] Record the APK byte size and SHA-256 in the release notes and release guide, then confirm the uploaded GitHub asset digest matches.
@@ -34,13 +38,14 @@ The user has authorized pushing the release commit and tag and publishing a stab
 - The finalized Android v2 recognition feature pack and verification metadata required for offline runtime use; source images and intermediate datasets remain excluded.
 - Core architecture and data-contract documents.
 - A synthetic test fixture that contains no captured user team.
-- The dedicated query-account session seed explicitly authorized for distribution with v1.1.16; ordinary personal account sessions remain excluded.
+- The public dedicated proxy CA certificate (not its private key); app production queries post only the requested public team code to `https://47.103.153.110/v1/team-code/resolve`.
 - Five curated README demonstration images with no user-identifying data; the v1.1.8 phone-gallery image masks both game nicknames, and any third-party game content is shown only to document interoperability and is excluded from the project license.
 
 ## Intentionally excluded
 
 - `.git` history from the private maintenance repository.
 - Personal teams, test exports and app-private backups.
+- Official session seeds, private official query state, server credentials, CA/leaf private keys and service-token build input files. Historical v1.1.16 seed distribution does not authorize it in new APKs.
 - Private or raw game screenshots, OCR samples, evaluation datasets and contact sheets.
 - Downloaded Pokémon image assets and local labeled crops.
 - Complete upstream localization snapshots containing unused scraped descriptions and metadata.

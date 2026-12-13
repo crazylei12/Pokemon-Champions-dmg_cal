@@ -2,7 +2,7 @@
 
 The Android app is a native Kotlin and Jetpack Compose project targeting Android 13+.
 
-It provides a local manual damage calculator, private saved-team storage, a user-authorized MediaProjection session, a draggable overlay or opt-in battle HUD, and optional screenshot recognition. Damage calculations run inside a local WebView against the generated JavaScript engine. Network access supports user-triggered GitHub update checks and public team-code queries to the official service. Version 1.1.16 queries with an authorized dedicated account session bundled in the APK. Updated session IDs, data versions and cookies are saved in app-private storage. Queries need network access to the official service, but do not launch the game or perform a new login; an expired session requires an updated seed or app version. See the team-code screenshot and usage guide in the root README. Screenshots and calculations remain local.
+It provides a local manual damage calculator, private saved-team storage, a user-authorized MediaProjection session, a draggable overlay or opt-in battle HUD, and optional screenshot recognition. Damage calculations run inside a local WebView against the generated JavaScript engine. Network access supports a GitHub update check on cold start, manual update checks, and user-triggered public team-code queries through a fixed, maintainer-operated HTTPS proxy. The query body contains only the ten-character public code; the proxy can see that code and connection metadata, but receives no screenshots, saved-team library or calculation inputs. Official sessions stay on the server. The current client neither bundles nor reads an official session seed, logs in, automatically retries, nor falls back to the official service. Old private session files may remain after upgrading but are not read by the current query path; retirement does not imply secure erasure or credential revocation. Queries do not launch the game or require a user-installed interception certificate. Proxy availability is not guaranteed. See the root README for usage. Screenshots and calculations remain local.
 
 ## Build on Windows
 
@@ -22,19 +22,23 @@ android-app/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
 android-app/app/build/outputs/apk/debug/app-x86_64-debug.apk
 ```
 
-For a signed phone-only production build, set the next version and run:
+For this signed phone-only production build, use the following version (skip `version:set` on an already-versioned checkout):
 
 ```powershell
-npm.cmd run version:set -- 1.1.17 22
+npm.cmd run version:set -- 1.1.19 24
 npm.cmd test
 npm.cmd run android:assemble-release-arm64
 ```
 
-The phone release APK is written to `android-app/app/build/outputs/apk/release/app-arm64-v8a-release.apk`. The `android:assemble-release-arm64` command compiles only `arm64-v8a`; it does not create an emulator or universal APK. The default `android:assemble-release` command remains available when maintainers intentionally need both the ARM64 phone artifact and the local `x86_64` emulator artifact. Release builds require the stable signing key outside the repository.
+The phone release APK is written to `android-app/app/build/outputs/apk/release/app-arm64-v8a-release.apk`. The `android:assemble-release-arm64` command compiles only `arm64-v8a`; it does not create an emulator or universal APK. The default `android:assemble-release` command remains available when maintainers intentionally need both the ARM64 phone artifact and the local `x86_64` emulator artifact. Release builds require the stable signing key and externally supplied proxy access authorization. Never put authorization values in source or documentation. The embedded app access credential is extractable and revocable, not strong user authentication. TLS validates the dedicated CA and server identity; queries do not follow redirects or downgrade to HTTP.
 
-The app version and Android version code come from the root `package.json`. Version 1.1.17 (22) builds only the standard ARM64 APK; replay and HarmonyOS are outside this release. The application ID and production signer are unchanged. Installing this package over an older replay build switches to the standard feature set. `config/android-release-variant.txt` identifies the build. Settings can manually check the stable or preview channel from `crazylei12/Pokemon-Champions-dmg_cal`. See `docs/release_1.1.17_zh.md` and `docs/android_update_release_guide_zh.md` for release details. The version-setting command above documents this release's bump; on an already-versioned checkout, skip it or choose a strictly higher version code for a future release.
+The app version and Android version code come from the root `package.json`. The current release is standard Android 1.1.19 (24), ARM64 only. The production build, automated tests and APK checks passed. No device reinstall or live team-code query was performed in this round. Source is identified by tag `v1.1.19`. Replay and HarmonyOS are outside this release. The application ID and production signer are unchanged. Installing this package over an older replay build switches to the standard feature set. `config/android-release-variant.txt` identifies the build. Settings can manually check the stable or preview channel from `crazylei12/Pokemon-Champions-dmg_cal`. See the [public 1.1.19 release notes](../docs/release_1.1.19_public_zh.md) and [release guide](../docs/android_update_release_guide_zh.md) for release status. Download [Pokemon-Champions-Assistant-v1.1.19-arm64.apk](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/download/v1.1.19/Pokemon-Champions-Assistant-v1.1.19-arm64.apk) from [v1.1.19](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/tag/v1.1.19). Future releases must use a strictly higher version code.
 
 Android Studio is optional. If it is installed separately, open `android-app/`; `local.properties` remains local and is ignored by Git.
+
+Version 1.1.19 distinguishes status-matched allowlisted errors: `404 + TEAM_NOT_FOUND` means explicitly not found, `502 + UPSTREAM_PROTOCOL_ERROR` means this query result could not be recognized, and `503 + SESSION_UNAVAILABLE / SERVICE_BUSY` means maintenance or busy. Unknown, malformed or mismatched errors use conservative fixed messages, never server messages, request IDs or raw bodies. A failed query does not lock out a later manual query; there is no automatic retry or official fallback. This changes client messaging, not server-side existence detection.
+
+Historical changes below describe their original versions and verification, not this release's acceptance results.
 
 Version 1.1.14 removes the global spread-damage toggle and its saved/request fields. Single-target attacks no longer receive an incorrect doubles spread penalty; actual spread moves retain automatic handling. Double-to-single-to-double transitions are covered in both calculation directions. See the root README and release notes for verification details.
 
