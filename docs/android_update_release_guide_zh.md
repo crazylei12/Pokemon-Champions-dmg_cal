@@ -1,10 +1,15 @@
 # Android 版本、检查更新与发布渠道
 
-日期：2026-12-13
+日期：2026-12-14
 
 维护约定：此后只维护 Android 标准版（`main`）；鸿蒙版和录屏/回放版均停止维护，不再要求同步修改、测试、构建或发布。旧分支和发布包保留为历史存档。此约定取代旧的多平台、双分支发布要求。
 
-## 1.1.19 标准版发布记录
+## 1.1.20 标准版发布记录
+
+- 已发布 [v1.1.20](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/tag/v1.1.20)（版本码 25），优化队伍截图文字识别和选人图标识别。
+- 仅提供 Android 13+ 的 [ARM64 APK](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/download/v1.1.20/Pokemon-Champions-Assistant-v1.1.20-arm64.apk)。文件大小、SHA-256、签名和验证范围见 [1.1.20 发布说明](release_1.1.20_public_zh.md)。
+
+## 1.1.19 标准版发布记录（历史）
 
 - 正式版本 **1.1.19 (24)**，仅 Android 标准版 / Android 13+ / ARM64，已完成本轮构建与包级校验。源码以 `v1.1.19` 标签为准。
 - 自 1.1.17 后，公开队伍码改由固定 HTTPS 代理查询，业务请求体仅含十位公开码；官方会话由服务端维护，客户端不再打包或读取官方会话种子，不官方直查、不自动重试或回退。
@@ -110,7 +115,7 @@ Android App 从 `package.json` 读取统一版本：
 - `version`：用户可见的语义化版本，例如 `1.0.0`。
 - `androidVersionCode`：Android 安装系统使用的正整数，每次发布必须严格递增。
 
-当前正式版本为 `1.1.19 (24)`，本轮构建与包级校验已完成；后续只维护和发布 Android 标准版，正式 Release 提供 ARM64 APK。录屏版与 HarmonyOS 已停止维护，仅保留历史版本。App 设置页会显示这两个值。每次冷启动 App 会在后台检查一次更新，设置页也可主动点击“检查更新”；两种方式均访问下面的发布源：
+当前正式版本为 `1.1.20 (25)`，本轮构建与包级校验已完成；后续只维护和发布 Android 标准版，正式 Release 提供 ARM64 APK。录屏版与 HarmonyOS 已停止维护，仅保留历史版本。App 设置页会显示这两个值。每次冷启动 App 会在后台检查一次更新，设置页也可主动点击“检查更新”；两种方式均访问下面的发布源：
 
 ```text
 https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases
@@ -153,10 +158,10 @@ https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases
 
 ## 4. 准备新版本
 
-本次目标为 `1.1.19 (24)`；相较 1.1.17 (22)，1.1.18 使用版本码 23，本版递增至 24（已提升的工作区不重复执行版本命令）：
+以从 `1.1.19 (24)` 升级到 `1.1.20 (25)` 为例，已更新版本号的工作区跳过 `version:set`：
 
 ```powershell
-npm.cmd run version:set -- 1.1.19 24
+npm.cmd run version:set -- 1.1.20 25
 npm.cmd run check
 ```
 
@@ -186,15 +191,15 @@ android-app/app/build/outputs/apk/release/app-arm64-v8a-release.apk
 发布标签必须与 App 版本一致：
 
 ```text
-version = 1.1.19
-tag     = v1.1.19
+version = 1.1.20
+tag     = v1.1.20
 ```
 
 - 稳定版：创建普通 Release，不勾选 “Set as a pre-release”。
 - 预览版：版本可使用 `0.3.0-beta.1`，标签使用 `v0.3.0-beta.1`，并勾选 Pre-release。
 - 不要把 Draft 当作可测试更新；GitHub 公共接口不会向普通用户提供 Draft。
-- 标准 APK 文件名采用 `Pokemon-Champions-Assistant-v1.1.19-arm64.apk`；仅发布标准 ARM64 资产。
-- Release 正文以 [1.1.19 公开发布说明](release_1.1.19_public_zh.md) 为公开入口，应说明主要变化、代理查询与隐私边界、数据迁移、已知问题和最低 Android 版本。
+- 标准 APK 文件名采用 `Pokemon-Champions-Assistant-v1.1.20-arm64.apk`；仅发布标准 ARM64 资产。
+- 旧客户端直接显示 Release 正文。本次正文用两句话说明截图导入和选人识别的变化，安装、隐私和验证详情见 [1.1.20 发布说明](release_1.1.20_public_zh.md)。
 - 发布前核对本页产物记录与本轮最终 APK 一致，不照抄旧包大小、哈希或历史通过结果；发布后核对实际标签、资产名和下载链接，再更新发布状态。
 
 ## 6. 发布签名是硬性要求

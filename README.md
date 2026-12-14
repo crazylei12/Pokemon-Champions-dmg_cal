@@ -22,9 +22,14 @@ Pokémon Champions Assistant 是一款原生 Android 对战辅助应用。它可
 
 自 **2026-09-10** 起，项目只维护 **Android 标准版（`main`）**。鸿蒙版和录屏/回放版均停止维护，后续不再同步功能、修复、数据、测试或发布；旧分支与历史 Release 保留为存档。开发约定见 [AGENTS.md](AGENTS.md)。
 
-## 1.1.19 更新
+## 1.1.20 更新
 
-当前版本为 **1.1.19 (24)**，正式 ARM64 包已完成构建与包级校验。自 1.1.17 之后，公开队伍码查询改用固定 HTTPS 代理，官方会话仅由服务端维护，APK 不再打包或读取官方会话种子。1.1.19 区分明确不存在（404）、单次结果无法识别（502）与维护/繁忙（503），不再把一次无法识别误报为服务整体不可用；仅接受状态匹配的白名单业务错误码，不展示服务端原始正文，不自动重试或回退官方直查。沿用 1.1.17 的计算公式、453 条推荐配置及游戏 1.3.0 / Master Data v20 目录。构建结果与验收边界见 [1.1.19 公开发布说明](docs/release_1.1.19_public_zh.md)，变更见 [更新日志](CHANGELOG.md)。
+[下载最新正式版](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/latest) · Android 13 及以上 · ARM64 · **1.1.20 (25)**
+
+- 导入队伍截图时，能更准确地区分宝可梦形态，减少招式和特性的漏识别。
+- 对战选人时，识别双方宝可梦图标更快、更准。
+
+[1.1.20 发布说明](docs/release_1.1.20_public_zh.md) · [更新日志](CHANGELOG.md)
 
 ## 核心功能
 
@@ -131,10 +136,10 @@ Pokémon Champions Assistant 是一款原生 Android 对战辅助应用。它可
 ### 下载正式版
 
 1. 打开 [Latest Release](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/latest)。
-2. 下载 [Pokemon-Champions-Assistant-v1.1.19-arm64.apk](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/download/v1.1.19/Pokemon-Champions-Assistant-v1.1.19-arm64.apk)；本次仅提供 Android 标准版。
+2. 下载 [Pokemon-Champions-Assistant-v1.1.20-arm64.apk](https://github.com/crazylei12/Pokemon-Champions-dmg_cal/releases/download/v1.1.20/Pokemon-Champions-Assistant-v1.1.20-arm64.apk)；本次仅提供 Android 标准版。
 3. 在 Android 13 或更高版本的 64 位 ARM 手机、平板上安装。
 
-本轮正式版本为 **1.1.19 (24)**，仅提供 `arm64-v8a` 标准版，已完成构建与包级校验；本轮未进行设备重装或真实队伍码查询。沿用原有包名和生产签名，可覆盖旧标准版；旧录屏版用户安装后会切换为标准版，录屏功能不包含在本包中。录屏版和 HarmonyOS 已停止维护，旧版仍可在历史 Release 查看。升级前可在设置中导出 JSON 备份。APK 下载和安装由系统浏览器与 Android 安装器确认。
+沿用原有包名和生产签名，可直接覆盖安装，无需卸载。升级前可在设置中导出 JSON 备份。旧录屏版用户安装后将切换为标准版，不再提供录屏功能。
 
 ### 截图识别注意事项
 
@@ -221,7 +226,8 @@ external/smogon-damage-calc/    固定提交的上游 Git 子模块
 ## 文档
 
 - [更新日志](CHANGELOG.md)
-- [1.1.19 公开发布说明（Android 标准版）](docs/release_1.1.19_public_zh.md)
+- [1.1.20 发布说明](docs/release_1.1.20_public_zh.md)（Android 标准版）
+- [1.1.19 历史发布说明（Android 标准版）](docs/release_1.1.19_public_zh.md)
 - [1.1.17 历史发布说明（Android 标准版）](docs/release_1.1.17_zh.md)
 - [1.1.16 历史发布说明（Android 标准版）](docs/release_1.1.16_zh.md)
 - [1.1.8 历史发布说明（Android / HarmonyOS）](docs/release_1.1.8_zh.md)
