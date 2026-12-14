@@ -165,6 +165,7 @@ data class TeamPreviewRecognitionResult(
         put("imageSize", JSONObject().put("width", width).put("height", height))
         put("backend", "android_opencv_4.13.0")
         put("templateAsset", "team-preview-templates-v2.bin")
+        put("gridAsset", "preview-grid.bin")
         put("roiMapping", JSONObject().apply {
             put("asset", "team-preview.safe-zone-roi.zh-Hans.v2.json")
             put("mode", roiMappingMode)
@@ -237,6 +238,7 @@ class TeamPreviewRecognitionEngine(private val context: Context) : AutoCloseable
     private val tasks = CloseSafeSerialExecutor()
     private var assets: TemplateAsset? = null
     private val regions by lazy { loadRegions() }
+    private val grid by lazy { PreviewGrid(context) }
 
     fun prepare() {
         tasks.submit {
@@ -305,6 +307,14 @@ class TeamPreviewRecognitionEngine(private val context: Context) : AutoCloseable
         val results = try {
             activeRegions.map { region ->
                 val cropStarted = System.nanoTime()
+                val direct = grid.rank(bgr, region.side == "own", region.slotIndex)
+                if (direct != null) {
+                    slotPerformance += TeamPreviewSlotPerformance(
+                        region.id, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false,
+                        nanosToMillis(System.nanoTime() - cropStarted), grid.size, 0,
+                    )
+                    return@map TeamPreviewSlotResult(region.side, region.slotIndex, region.id, direct)
+                }
                 val rect = region.scaledRect(bitmap.width, bitmap.height)
                 val crop = bgr.submat(rect).clone()
                 val cropMs = nanosToMillis(System.nanoTime() - cropStarted)

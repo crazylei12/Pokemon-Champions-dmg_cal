@@ -7,6 +7,8 @@ import android.graphics.Rect
 import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.TextRecognizer
+import com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import org.json.JSONArray
@@ -36,6 +38,14 @@ private val STAT_CELLS = mapOf(
     "spd" to doubleArrayOf(0.71, 0.86, 0.43, 0.64),
     "spe" to doubleArrayOf(0.71, 0.86, 0.66, 0.90),
 )
+
+internal fun selectStatCropCandidates(values: List<Int?>): Int? {
+    val wide = values[2]
+    if (wide != null && wide >= 10 && wide == values[3] &&
+        values.take(2).all { it == null || it < 10 || it == wide / 10 || it == wide }
+    ) return wide
+    return selectStatValueCandidates(values)
+}
 
 internal fun selectStatValueCandidates(candidates: List<Int?>): Int? {
     val values = candidates.mapIndexedNotNull { index, value -> value?.let { index to it } }
@@ -289,7 +299,13 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
     private val tasks = CloseSafeSerialExecutor()
     private val recognizer = TextRecognition.getClient(ChineseTextRecognizerOptions.Builder().build())
     private val statRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-    private val catalog = EntityCatalog(appContext)
+    private val japanese = lazy { TextRecognition.getClient(JapaneseTextRecognizerOptions.Builder().build()) }
+    private val catalog = OwnTeamEntityCatalog(
+        JSONArray(appContext.assets.open("recognition/zh-Hans.json").bufferedReader().use { it.readText() }),
+        JSONObject(appContext.assets.open("own-ja.json").bufferedReader().use { it.readText() }),
+    )
+    private val icons by lazy { OwnTeamIcons(appContext) }
+    private val fieldTemplates = mutableMapOf<String, OwnFieldText>()
 
     fun recognize(
         bitmap: Bitmap,
@@ -312,22 +328,31 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
         val cardResults = cards.map { card ->
             val crop = Bitmap.createBitmap(bitmap, card.left, card.top, card.width(), card.height())
             try {
-                val text = Tasks.await(
-                    recognizer.process(InputImage.fromBitmap(crop, 0)),
-                    30,
-                    TimeUnit.SECONDS,
-                )
-                val lines = text.textBlocks.flatMap { block -> block.lines }.mapNotNull { line ->
-                    val rect = line.boundingBox ?: return@mapNotNull null
-                    OcrLine(
-                        text = normalizeText(line.text),
-                        rect = rect,
-                        tokens = line.elements.mapNotNull { element ->
-                            element.boundingBox?.let { Token(normalizeText(element.text), it) }
-                        }.filter { it.text.isNotBlank() },
-                    )
-                }.filter { it.text.isNotBlank() }
-                OcrCard(card.width(), card.height(), lines)
+                fun readLines(client: TextRecognizer): List<OcrLine> {
+                    val text = Tasks.await(client.process(InputImage.fromBitmap(crop, 0)), 30, TimeUnit.SECONDS)
+                    return text.textBlocks.flatMap { it.lines }.mapNotNull { line ->
+                        val rect = line.boundingBox ?: return@mapNotNull null
+                        OcrLine(
+                            text = normalizeText(line.text),
+                            rect = rect,
+                            tokens = line.elements.mapNotNull { element ->
+                                element.boundingBox?.let { Token(normalizeText(element.text), it) }
+                            }.filter { it.text.isNotBlank() },
+                        )
+                    }.filter { it.text.isNotBlank() }
+                }
+                val primary = OcrCard(card.width(), card.height(), readLines(recognizer))
+                val needsName = pickField(primary, "species", "species")?.confidence != 1.0
+                val stats = STAT_IDS.count { pickNumber(primary, STAT_CELLS.getValue(it), it) != null } >= 3
+                val needsFields = !stats && (0..3).count { pickField(primary, "move$it", "move")?.confidence == 1.0 } < 3
+                if (!needsName && !needsFields) primary else {
+                    // Keep secondary OCR out of the numeric vote and page classifier's stat evidence.
+                    val extra = readLines(japanese.value).filter { line ->
+                        val (x, y) = relativeCenter(line.rect, primary)
+                        (needsName && isFieldPosition("species", x, y)) || (needsFields && line.text.any { it in 'ぁ'..'ヿ' })
+                    }
+                    primary.copy(lines = primary.lines + extra)
+                }
             } finally {
                 crop.recycle()
             }
@@ -364,16 +389,26 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
     }
 
     private fun parseMoveItemSlot(index: Int, card: OcrCard, source: Bitmap, cardRect: Rect): RecognizedSlot {
+        val japaneseFields = (0..3).count { index ->
+            val move = pickField(card, "move$index", "move")
+            move?.confidence == 1.0 && move.originalText.any { it in 'ぁ'..'ヿ' }
+        } >= 2
         fun field(name: String, type: String): RecognitionEntity? {
             val cardCandidate = pickField(card, name, type)
             if (cardCandidate?.confidence == 1.0) return cardCandidate
-            val cropCandidate = recognizeEntityCrop(source, cardRect, name, type)
+            val cropCandidate = recognizeEntityCrop(source, cardRect, name, type, japaneseFields)
+            if (cardCandidate == null && cropCandidate == null && !japaneseFields &&
+                card.lines.count { line -> line.text.any { it in '一'..'鿿' } } >= 2
+            ) {
+                val templates = fieldTemplates.getOrPut(type) { OwnFieldText(catalog.entries(type)) }
+                return templates.match(source, cardRect, name)
+            }
             return selectUnambiguousRecognitionEntity(listOfNotNull(cardCandidate, cropCandidate))
         }
         val indexedMoves = (0..3).map { moveIndex -> moveIndex to field("move$moveIndex", "move") }
         return RecognizedSlot(
             slotIndex = index,
-            species = field("species", "species"),
+            species = recognizeSpecies(card, source, cardRect),
             ability = field("ability", "ability"),
             item = field("item", "item"),
             moves = indexedMoves.mapNotNull { it.second },
@@ -386,7 +421,9 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
         card: Rect,
         field: String,
         entityType: String,
+        useJapanese: Boolean = false,
     ): RecognitionEntity? {
+        val client = if (useJapanese) japanese.value else recognizer
         fun recognizeRegion(region: DoubleArray): RecognitionEntity? {
             val leftRatio = (region[0] - 0.01).coerceAtLeast(0.0)
             val rightRatio = (region[1] + 0.01).coerceAtMost(1.0)
@@ -400,7 +437,7 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
             return try {
                 fun recognizeCandidates(bitmap: Bitmap): List<RecognitionEntity> {
                     val text = Tasks.await(
-                        recognizer.process(InputImage.fromBitmap(bitmap, 0)),
+                        client.process(InputImage.fromBitmap(bitmap, 0)),
                         20,
                         TimeUnit.SECONDS,
                     )
@@ -419,10 +456,22 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
 
         val regions = entityCropRegions(field)
         val primary = recognizeRegion(regions.first())
+        if (primary == null && field == "species") {
+            return recognizeRegion(doubleArrayOf(0.115, 0.45, 0.015, 0.25))
+        }
+        if (primary == null && field == "ability") {
+            return recognizeRegion(doubleArrayOf(0.118, 0.54, 0.266, 0.478))
+        }
+        if (primary == null && field == "item") {
+            return recognizeRegion(doubleArrayOf(0.118, 0.55, 0.51, 0.75))
+        }
         if (regions.size == 1 || (primary != null && primary.confidence >= 0.90)) return primary
-        return selectUnambiguousRecognitionEntity(
-            listOfNotNull(primary, recognizeRegion(regions[1])),
-        )
+        val retry = recognizeRegion(regions[1])
+        if (retry != null || primary != null) return selectUnambiguousRecognitionEntity(listOfNotNull(primary, retry))
+        // A single move row is shorter than the broad OCR crop, especially on tablets.
+        val row = field.removePrefix("move").toInt()
+        val center = 0.14 + 0.233 * row
+        return recognizeRegion(doubleArrayOf(0.665, 0.985, center - 0.103, center + 0.103))
     }
 
     private fun recognizeSpecies(
@@ -435,9 +484,15 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
             if (pos.first >= 0.58 || pos.second >= 0.28) null
             else catalog.resolve(line.text, "species")
         }.let(::selectUnambiguousRecognitionEntity)
+        val visual = icons.identify(source, cardRect)?.let(catalog::speciesById)
+        if (visual != null) {
+            val text = cardCandidate?.originalText.orEmpty()
+            return visual.copy(originalText = text, confidence = if (visual.canonicalId == cardCandidate?.canonicalId) 1.0 else 0.98)
+        }
         if (cardCandidate?.confidence == 1.0) return cardCandidate
         return selectUnambiguousRecognitionEntity(
-            listOfNotNull(cardCandidate, recognizeEntityCrop(source, cardRect, "species", "species")),
+            listOfNotNull(cardCandidate, recognizeEntityCrop(source, cardRect, "species", "species",
+                card.lines.any { line -> line.text.any { it in 'ぁ'..'ヿ' } })),
         )
     }
 
@@ -448,7 +503,7 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
         stat: String,
         wholeCardValue: Int?,
     ): Int? {
-        val cropValue = recognizeStatCrop(source, card, region, stat)
+        val cropValue = recognizeStatCrop(source, card, region, stat, wholeCardValue)
         val correctedWholeCardValue = wholeCardValue?.let { value ->
             correctStatValueFromSource(value, source, card, region, stat)
         }
@@ -465,13 +520,14 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
         return RecognizedSlot(index, species = species, actualStats = stats)
     }
 
-    private fun recognizeStatCrop(source: Bitmap, card: Rect, region: DoubleArray, stat: String): Int? {
+    private fun recognizeStatCrop(source: Bitmap, card: Rect, region: DoubleArray, stat: String, whole: Int?): Int? {
         val topRatio = (region[2] - 0.025).coerceAtLeast(0.0)
         val bottomRatio = (region[3] + 0.025).coerceAtMost(1.0)
         val top = (card.top + card.height() * topRatio).toInt().coerceIn(0, source.height - 1)
         val bottom = (card.top + card.height() * bottomRatio).toInt().coerceIn(top + 1, source.height)
         val values = mutableListOf<Int?>()
-        statCropHorizontalRanges(region).forEach { (leftRatio, rightRatio) ->
+        var wideDigits = 0
+        statCropHorizontalRanges(region).asReversed().forEach { (leftRatio, rightRatio) ->
             val left = (card.left + card.width() * leftRatio).toInt().coerceIn(0, source.width - 1)
             val right = (card.left + card.width() * rightRatio).toInt().coerceIn(left + 1, source.width)
             val crop = Bitmap.createBitmap(source, left, top, right - left, bottom - top)
@@ -484,21 +540,50 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
                 }
             }
             try {
+                if (values.isEmpty()) wideDigits = statDigitHoleYs(crop, 3).size
                 val smoothValue = readStatValue(smooth, stat)
                     ?.let { correctCommonDigitConfusions(it, crop) }
                     ?.takeIf { isPlausibleStatValue(it, stat) }
+                // Only the wider crop contains the final digit on right-aligned cards.
+                if (values.isEmpty() && smoothValue != null && smoothValue == whole) return smoothValue
                 val thresholdValue = readStatValue(thresholded, stat)
                     ?.let { correctCommonDigitConfusions(it, crop) }
                     ?.takeIf { isPlausibleStatValue(it, stat) }
-                values += smoothValue
-                values += thresholdValue
+                if (values.isEmpty() && thresholdValue != null && thresholdValue == whole) return thresholdValue
+                values.add(0, thresholdValue)
+                values.add(0, smoothValue)
             } finally {
                 crop.recycle()
                 smooth.recycle()
                 thresholded.recycle()
             }
         }
-        return selectStatValueCandidates(values)
+        // A third connected digit in the wide crop rules out a clipped two-digit prefix.
+        if (wideDigits == 3) {
+            val full = values.takeLast(2).filterNotNull().filter { it >= 100 }.distinct().singleOrNull()
+            if (full != null && values.take(2).any { it == full / 10 }) return full
+        }
+        val selected = selectStatCropCandidates(values)
+        if (selected == null || selected.toString().length < wideDigits || selected < 10) {
+            val (start, end) = statCropHorizontalRanges(region).last()
+            val left = card.left + (card.width() * start).toInt()
+            val right = card.left + (card.width() * (end + 0.018)).toInt()
+            val rowTop = top + (bottom - top) / 4
+            val crop = Bitmap.createBitmap(source, left, rowTop, right - left, bottom - rowTop)
+            val enlarged = Bitmap.createScaledBitmap(crop, crop.width * 3, crop.height * 3, true)
+            try {
+                val retry = readStatValue(enlarged, stat)
+                if (retry != null && isPlausibleStatValue(retry, stat) &&
+                    retry.toString().length == wideDigits &&
+                    (retry == whole || retry in values || retry / 10 == selected || retry == readStatValue(crop, stat))
+                ) return retry
+            } finally {
+                enlarged.recycle()
+                crop.recycle()
+            }
+        }
+        if (selected != null && selected.toString().length < wideDigits) return null
+        return selected
     }
 
     private fun correctStatValueFromSource(
@@ -522,6 +607,7 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
                 crop.recycle()
             }
         }
+        if (candidates.last() == value && candidates.first() == value / 10) return value
         return selectStatValueCandidates(candidates)
     }
 
@@ -734,6 +820,7 @@ class OwnTeamOcrEngine(context: Context) : AutoCloseable {
         tasks.closeAfterPending {
             recognizer.close()
             statRecognizer.close()
+            if (japanese.isInitialized()) japanese.value.close()
         }
     }
 }
@@ -786,23 +873,26 @@ private fun pickNumber(card: OcrCard, region: DoubleArray, stat: String): Int? {
         .thenBy { it.third }.thenByDescending { it.first }).firstOrNull()?.first
 }
 
-private class EntityCatalog(context: Context) {
+internal class OwnTeamEntityCatalog(array: JSONArray, japanese: JSONObject) {
     private data class Alias(val normalized: String, val exactLocalized: Boolean, val entity: RecognitionEntity)
     private val byType: Map<String, List<Alias>>
+    private val exact: Map<Pair<String, String>, List<Alias>>
 
     init {
-        val array = JSONArray(context.assets.open("recognition/zh-Hans.json").bufferedReader().use { it.readText() })
         val mutable = mutableMapOf<String, MutableList<Alias>>()
         for (index in 0 until array.length()) {
             val entry = array.getJSONObject(index)
             val type = entry.getString("entityType")
             val localized = entry.optJSONObject("localizedNames")?.optJSONArray("zh-Hans") ?: JSONArray()
             val localizedNames = (0 until localized.length()).map(localized::getString)
+            val official = localizedNames + listOfNotNull(
+                japanese.optString(entry.getString("canonicalId")).takeIf(String::isNotBlank),
+                entry.optString("englishName").takeIf(String::isNotBlank),
+            )
             val aliases = entry.optJSONArray("aliases") ?: JSONArray()
             val names = buildList {
-                addAll(localizedNames)
+                addAll(official)
                 for (i in 0 until aliases.length()) add(aliases.getString(i))
-                entry.optString("englishName").takeIf(String::isNotBlank)?.let(::add)
                 entry.optString("showdownId").takeIf(String::isNotBlank)?.let(::add)
             }.distinct()
             val display = localizedNames.firstOrNull() ?: entry.optString("englishName", entry.getString("showdownId"))
@@ -810,25 +900,42 @@ private class EntityCatalog(context: Context) {
                 mutable.getOrPut(type, ::mutableListOf).add(
                     Alias(
                         normalizeLookup(name),
-                        name in localizedNames,
+                        name in official,
                         RecognitionEntity(type, entry.getString("canonicalId"), entry.getString("showdownId"), display, name, 1.0),
                     )
                 )
             }
         }
         byType = mutable
+        exact = mutable.values.flatten().groupBy { it.entity.entityType to it.normalized }
     }
 
+    fun entries(type: String): List<RecognitionEntity> =
+        byType.getValue(type).map { it.entity }.distinctBy { it.canonicalId }
+
+    fun speciesById(id: String): RecognitionEntity? =
+        byType["species"]?.firstOrNull { it.entity.canonicalId == id }?.entity
+
     fun resolve(rawText: String, type: String): RecognitionEntity? {
-        val input = normalizeLookup(rawText)
+        val input = normalizeLookup(rawText).replace('黃', '黄')
         if (input.isBlank()) return null
+        exact[type to input]?.let { hits ->
+            return selectUnambiguousRecognitionEntity(hits.map {
+                it.entity.copy(originalText = rawText, confidence = if (it.exactLocalized) 1.0 else 0.96)
+            })
+        }
+        val inputs = buildList {
+            add(input)
+            if (type == "species" && '-' in input) add(input.trimStart { it.isDigit() })
+            input.filter { it.code > 127 }.takeIf { it.length >= 2 }?.let(::add)
+        }.distinct()
         val candidates = byType[type].orEmpty().mapNotNull { alias ->
-            val inputs = buildList {
-                add(input)
-                input.filter { it.code > 127 }.takeIf { it.length >= 2 }?.let(::add)
-            }.distinct()
+            if (alias.normalized.isBlank()) return@mapNotNull null
+            if (alias.normalized.any { it in 'ぁ'..'ヿ' } && input.none { it in 'ぁ'..'ヿ' }) return@mapNotNull null
             val confidence = inputs.maxOf { candidate -> when {
                 candidate == alias.normalized -> if (alias.exactLocalized) 1.0 else 0.96
+                type == "species" && '-' in candidate && candidate.length >= 5 &&
+                    candidate.length == alias.normalized.length && levenshteinWithinOne(candidate, alias.normalized) -> 0.93
                 candidate.length >= 2 && alias.normalized.contains(candidate) ->
                     0.78 + 0.08 * candidate.length / alias.normalized.length
                 candidate.length >= 2 && candidate.contains(alias.normalized) ->
@@ -838,13 +945,12 @@ private class EntityCatalog(context: Context) {
             } }
             if (confidence == 0.0) null else alias.entity.copy(originalText = rawText, confidence = confidence)
         }
-        return candidates.firstOrNull { it.confidence == 1.0 }
-            ?: selectUnambiguousRecognitionEntity(candidates)
+        return selectUnambiguousRecognitionEntity(candidates)
     }
 }
 
 private object TeamCardDetector {
-    fun detect(bitmap: Bitmap): List<Rect> {
+    fun detect(bitmap: Bitmap, separateRows: Boolean = false): List<Rect> {
         val scale = min(1.0, 900.0 / bitmap.width)
         val width = (bitmap.width * scale).toInt().coerceAtLeast(1)
         val height = (bitmap.height * scale).toInt().coerceAtLeast(1)
@@ -869,6 +975,15 @@ private object TeamCardDetector {
                 if (hue < 0) hue += 360
                 val saturation = if (maxValue == 0.0) 0.0 else delta / maxValue
                 mask[index] = hue in 220.0..280.0 && saturation >= 0.18 && maxValue >= 0.20
+            }
+            // A purple sprite can bridge the narrow gutter between two cards.
+            if (separateRows) {
+                for (y in 0 until height) {
+                    val start = y * width
+                    if ((start until start + width).count { mask[it] } < width / 8) {
+                        mask.fill(false, start, start + width)
+                    }
+                }
             }
             val visited = BooleanArray(mask.size)
             val queue = IntArray(mask.size)
@@ -915,6 +1030,7 @@ private object TeamCardDetector {
                 area > sourceArea * 0.003 && rect.width() > bitmap.width * 0.15 && rect.width() < bitmap.width * 0.48 &&
                     rect.height() > bitmap.height * 0.05 && rect.height() < bitmap.height * 0.25
             }.sortedByDescending { it.second }.take(SLOT_COUNT).map { it.first }
+            if (candidates.size != SLOT_COUNT && !separateRows) return detect(bitmap, separateRows = true)
             if (candidates.size != SLOT_COUNT) error("应检测到 6 个队伍卡片，实际检测到 ${candidates.size} 个")
             return normalizeTeamCardRows(candidates)
         } finally {

@@ -7,6 +7,15 @@ import org.junit.Test
 
 class OwnTeamRecognitionTest {
     @Test
+    fun clippedPrefixDoesNotBeatTwoFullWidthReadings() {
+        assertEquals(30, selectStatCropCandidates(listOf(3, 3, 30, 30)))
+        assertEquals(67, selectStatCropCandidates(listOf(9, 9, 67, 67)))
+        assertEquals(330, selectStatCropCandidates(listOf(33, 33, 330, 330)))
+        assertEquals(33, selectStatCropCandidates(listOf(33, 33, 330, null)))
+        assertEquals(182, selectStatCropCandidates(listOf(182, 182, 183, 183)))
+    }
+
+    @Test
     fun statCandidateSelectionUsesAgreementInsteadOfLargestValue() {
         assertEquals(182, selectStatValueCandidates(listOf(182, 183, 182, null)))
         assertEquals(182, selectStatValueCandidates(listOf(182, 183)))

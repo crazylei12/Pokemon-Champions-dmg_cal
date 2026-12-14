@@ -104,6 +104,11 @@ val mlKitLicenseArtifacts by configurations.creating {
     isCanBeResolved = true
 }
 
+val mlKitJapaneseLicenseArtifacts by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+
 val mlKitLatinLicenseArtifacts by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
@@ -296,6 +301,10 @@ val syncLegalAssets by tasks.registering(Sync::class) {
         include("third_party_licenses.json", "third_party_licenses.txt")
         into("licenses/ml-kit")
     }
+    from({ mlKitJapaneseLicenseArtifacts.files.map { zipTree(it) } }) {
+        include("third_party_licenses.json", "third_party_licenses.txt")
+        into("licenses/ml-kit/japanese")
+    }
     from({ mlKitLatinLicenseArtifacts.files.map { zipTree(it) } }) {
         include("third_party_licenses.json", "third_party_licenses.txt")
         into("licenses/ml-kit/latin")
@@ -323,6 +332,8 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+    add(mlKitJapaneseLicenseArtifacts.name, "com.google.mlkit:text-recognition-japanese:16.0.1@aar")
     implementation("org.opencv:opencv:4.13.0")
     add(mlKitLicenseArtifacts.name, "com.google.mlkit:text-recognition-chinese:16.0.1@aar")
     add(mlKitLatinLicenseArtifacts.name, "com.google.mlkit:text-recognition:16.0.1@aar")
